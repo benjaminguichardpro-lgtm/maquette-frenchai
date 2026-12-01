@@ -155,7 +155,7 @@ footer a:hover{color:var(--red)}
 const {L,t,img}=FAT;
 const ARROW=`<svg viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M140 10 C 110 70, 60 80, 18 62"/><path d="M34 48 L16 62 L36 76"/></svg>`;
 const rot=i=>[-4,3,-2,5,-3,2][i%6];
-const header=()=>`<header><div class="w hd"><a class="logo" href="#/">French AI<br>Talents <small>✿ Paris</small></a>
+const header=()=>`<header><div class="w hd"><a class="logo" href="#home">French AI<br>Talents <small>✿ Paris</small></a>
 <nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
 <div style="display:flex;gap:12px;align-items:center"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="burger" data-menu>≡ ${t("menu")}</button></div></div></header>`;
 const footer=()=>`<footer><div class="w"><p class="big">${L({fr:"À très vite ✌️",en:"See you soon ✌️"})}</p><nav>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}<a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a></nav><p>${FAT.email} · © 2026 French AI Talents · ${t("made_in")} · ${t("legal")}</p></div></footer>`;

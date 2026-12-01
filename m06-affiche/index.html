@@ -178,7 +178,7 @@ footer a:hover{color:var(--ochre)}
 <script>
 const {L,t,img}=FAT;
 const TOWER=`<svg viewBox="0 0 100 200" fill="currentColor"><rect x="49" y="0" width="2" height="16"/><polygon points="46,16 54,16 57,62 43,62"/><rect x="39" y="62" width="22" height="5"/><polygon points="41,67 59,67 66,112 34,112"/><rect x="29" y="112" width="42" height="6"/><path d="M32 118 L68 118 L86 200 L70 200 Q50 150 30 200 L14 200 Z"/></svg>`;
-const header=()=>`<header><div class="w hd"><a class="logo" href="#/"><span class="m">F</span><b>French AI Talents</b></a>
+const header=()=>`<header><div class="w hd"><a class="logo" href="#home"><span class="m">F</span><b>French AI Talents</b></a>
 <nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}"><i></i>${n.label}</a>`).join("")}<a href="${FAT.link("join")}"><i></i>${t("nav_join")}</a></nav>
 <div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
 const footer=()=>`<footer><div class="w"><div style="width:80px;margin:0 auto 20px;color:var(--ochre)">${TOWER}</div><h2>French AI Talents</h2><p class="serif" style="font-style:italic;font-size:22px;margin-top:6px">${L({fr:"Paris, depuis 2026",en:"Paris, since 2026"})}</p>

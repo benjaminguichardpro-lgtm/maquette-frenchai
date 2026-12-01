@@ -1,12 +1,13 @@
 /* French AI Talents mockups: tiny shared engine (i18n, hash router, helpers). */
 (function () {
   const F = window.FAT;
-  F.lang = localStorage.getItem("fat-lang") || "fr";
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  F.lang = store.get("fat-lang") || "fr";
 
   F.L = (v) => (v && typeof v === "object" && ("fr" in v || "en" in v) ? v[F.lang] ?? v.fr : v);
   F.t = (k) => F.ui[F.lang][k] ?? k;
-  F.img = (key, w = 1200, h) =>
-    `https://images.unsplash.com/photo-${F.photos[key] || key}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ""}&q=70`;
+  /* Placeholder photos are bundled locally (assets/photos/<key>.jpg); w/h args kept for call compatibility */
+  F.img = (key) => `../assets/photos/${key}.jpg`;
   F.type = (t) => F.L(F.types[t]);
   F.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -66,11 +67,13 @@
   };
 
   /* Router */
+  /* Hash routes: #home, #events, #podcast, #about, #join, #contact, #e-<event-id> */
   F.route = () => {
-    const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-    return { name: parts[0] || "home", id: parts[1] };
+    const h = location.hash.replace(/^#\/?/, "");
+    if (h.startsWith("e-")) return { name: "event", id: h.slice(2) };
+    return { name: h || "home" };
   };
-  F.link = (name, id) => (name === "home" ? "#/" : `#/${name}${id ? "/" + id : ""}`);
+  F.link = (name, id) => (name === "event" ? `#e-${id}` : `#${name}`);
   F.nav = () => {
     const cur = F.route().name;
     return ["home", "events", "podcast", "about", "contact"].map((n) => ({
@@ -92,9 +95,9 @@
     window.addEventListener("hashchange", () => run());
     document.addEventListener("click", (e) => {
       const l = e.target.closest("[data-lang]");
-      if (l) { e.preventDefault(); F.lang = l.dataset.lang; localStorage.setItem("fat-lang", F.lang); run(false); }
+      if (l) { e.preventDefault(); F.lang = l.dataset.lang; store.set("fat-lang", F.lang); run(false); }
       const lt = e.target.closest("[data-lang-toggle]");
-      if (lt) { e.preventDefault(); F.lang = F.lang === "fr" ? "en" : "fr"; localStorage.setItem("fat-lang", F.lang); run(false); }
+      if (lt) { e.preventDefault(); F.lang = F.lang === "fr" ? "en" : "fr"; store.set("fat-lang", F.lang); run(false); }
       if (e.target.closest("[data-menu]")) document.body.classList.toggle("menu-open");
       const f = e.target.closest("[data-filter]");
       if (f) {

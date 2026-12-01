@@ -177,10 +177,10 @@ footer a:hover{color:#fff}
 <script src="../shared/core.js"></script>
 <script>
 const {L,t,img}=FAT;
-const header=()=>`<header id="hd"><div class="w hd"><a class="logo" href="#/"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a>
+const header=()=>`<header id="hd"><div class="w hd"><a class="logo" href="#home"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a>
 <nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
 <div class="hr"><span class="lang"><button data-lang="fr">FR</button>/<button data-lang="en">EN</button></span><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
-const footer=()=>`<footer><div class="w"><div class="g"><div><a class="logo" href="#/"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a><p style="margin-top:16px;color:#cfd5e6;max-width:360px">${L(FAT.text.mission)}</p></div>
+const footer=()=>`<footer><div class="w"><div class="g"><div><a class="logo" href="#home"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a><p style="margin-top:16px;color:#cfd5e6;max-width:360px">${L(FAT.text.mission)}</p></div>
 <div><h4>${L({fr:"Le club",en:"The club"})}</h4>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div>
 <div><h4>${t("follow")}</h4><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="#">Strava</a><a href="${FAT.socials.discord}">Discord</a></div>
 <div><h4>Contact</h4><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><a href="#">${t("privacy")}</a></div></div>

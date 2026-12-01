@@ -1,9 +1,5 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>French AI Talents · 10 directions pour le nouveau site</title>
+<title>Maquettes French AI Talents</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +7,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-.w{max-width:1400px;margin:0 auto;padding:0 28px}
+.w{max-width:1400px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
 header h1{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;max-width:900px}
 header p{color:var(--mute);max-width:760px;margin-top:14px;font-size:17px}
@@ -36,14 +32,12 @@ header p{color:var(--mute);max-width:760px;margin-top:14px;font-size:17px}
 .btn.k{background:var(--ink);color:#fff}
 .modal{position:fixed;inset:0;background:rgba(20,20,20,.7);z-index:50;display:none;place-items:center;padding:20px}
 .modal.on{display:grid}
-.phone{width:390px;height:min(844px,calc(100vh - 80px));border-radius:44px;border:12px solid #111;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone{width:390px;max-width:100%;height:min(844px,calc(100vh - 80px));border-radius:44px;border:12px solid #111;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .phone iframe{width:100%;height:100%;border:0}
 .close{position:fixed;top:18px;right:22px;color:#fff;font-size:30px;background:none;border:0;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);font-size:13px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 </style>
-</head>
-<body>
 <header><div class="w">
 <p style="font-weight:600;color:var(--ink);margin:0 0 12px">French AI Talents · Refonte du site</p>
 <h1>10 directions artistiques pour le nouveau site</h1>
@@ -67,13 +61,11 @@ const M=[
  ["m10-orbit","Orbite","Un réseau de particules en 3D qui se transforme en Tour Eiffel au scroll. Verre dépoli et dégradé tricolore : le futur de l'IA française.",["Futuriste","3D","Immersif"],["#04050B","#4D7CFF","#F2F4FF","#FF4D5E"]],
 ];
 const g=document.getElementById("grid");
-g.innerHTML=M.map(([dir,name,desc,tags,sw],i)=>`<article class="card"><div class="prev"><span class="num">${String(i+1).padStart(2,"0")}</span><iframe loading="lazy" src="${dir}/index.html#/" title="${name}" tabindex="-1"></iframe><a href="${dir}/index.html" aria-label="${name}"></a></div>
+g.innerHTML=M.map(([dir,name,desc,tags,sw],i)=>`<article class="card"><div class="prev"><span class="num">${String(i+1).padStart(2,"0")}</span><iframe loading="lazy" src="${dir}/index.html#home" title="${name}" tabindex="-1"></iframe><a href="${dir}/index.html" aria-label="${name}"></a></div>
 <div class="body"><h2>${name}</h2><p>${desc}</p><div class="tags">${tags.map(t=>`<span>${t}</span>`).join("")}</div>
 <div class="row"><div class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="btns"><button class="btn" data-phone="${dir}">Aperçu mobile</button><a class="btn k" href="${dir}/index.html">Ouvrir →</a></div></div></div></article>`).join("");
 const fit=()=>document.querySelectorAll(".prev").forEach(p=>{p.querySelector("iframe").style.transform=`scale(${p.clientWidth/1440})`});
 fit();addEventListener("resize",fit);
 const modal=document.getElementById("modal"),phone=document.getElementById("phone");
-document.addEventListener("click",e=>{const b=e.target.closest("[data-phone]");if(b){phone.src=b.dataset.phone+"/index.html#/";modal.classList.add("on")}if(e.target.id==="close"||e.target===modal){modal.classList.remove("on");phone.src="about:blank"}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-phone]");if(b){phone.src=b.dataset.phone+"/index.html#home";modal.classList.add("on")}if(e.target.id==="close"||e.target===modal){modal.classList.remove("on");phone.src="about:blank"}});
 </script>
-</body>
-</html>

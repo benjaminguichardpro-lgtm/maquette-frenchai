@@ -176,7 +176,7 @@ footer a:hover{color:var(--yel)}
 <script>
 const {L,t,img}=FAT;
 const header=()=>`<header><div class="wrap hd">
-  <a class="logo" href="#/"><i>FR</i><span>French AI<br>Talents</span></a>
+  <a class="logo" href="#home"><i>FR</i><span>French AI<br>Talents</span></a>
   <nav class="links">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
   <div class="right"><div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div><a class="btn" href="${FAT.link("join")}">${t("cta_join_short")} ↗</a><button class="burger" data-menu>☰</button></div>
 </div></header>`;

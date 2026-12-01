@@ -178,7 +178,7 @@ const header=()=>`
 <div class="wrap">
   <div class="topbar mono"><span>${issue()}</span><span class="lang"><button data-lang="fr">FR</button>/<button data-lang="en">EN</button></span></div>
   <div class="mast">
-    <a href="#/"><h1>French <em>AI</em> Talents</h1></a>
+    <a href="#home"><h1>French <em>AI</em> Talents</h1></a>
     <div class="sub mono"><span>${L({fr:"N° 12 · Édition de Paris",en:"No. 12 · Paris edition"})}</span><span>${L(FAT.text.tagline)}</span><span>${L({fr:"Gratuit, toujours",en:"Free, always"})}</span></div>
   </div>
   <nav class="main">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}<a href="${FAT.link("join")}" style="color:var(--red)">→ ${t("nav_join")}</a></nav>

@@ -146,7 +146,7 @@ const EIFFEL=String.raw`
 ███▀         ▀███`;
 const cmdmap={help:null,events:"events",agenda:"events",podcast:"podcast",about:"about",team:"about",join:"join",whatsapp:"join",contact:"contact",home:"home",ls:"events"};
 const header=()=>`<div class="bar"><div class="wrap">
-<a href="#/" class="am" style="white-space:nowrap">▌fat<span class="dim">@</span>paris</a>
+<a href="#home" class="am" style="white-space:nowrap">▌fat<span class="dim">@</span>paris</a>
 <nav class="tabs">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">./${n.name}</a>`).join("")}<a href="${FAT.link("join")}" class="am">./join</a></nav>
 <span class="lang"><button data-lang="fr">fr</button><button data-lang="en">en</button></span></div></div>`;
 const footer=()=>`<footer><div class="wrap"><p>// French AI Talents · ${L(FAT.text.tagline)} · Paris, FR</p><p style="margin-top:6px"><a href="${FAT.socials.linkedin}">linkedin</a> · <a href="#">instagram</a> · <a href="${FAT.socials.discord}">discord</a> · <a href="mailto:${FAT.email}">${FAT.email}</a> · <a href="#">${t("legal")}</a></p><p style="margin-top:6px">© 2026 — <span class="bl">██</span><span class="wh">██</span><span class="rd">██</span> ${t("made_in")} <span class="blk"></span></p></div></footer>`;

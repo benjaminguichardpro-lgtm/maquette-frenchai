@@ -178,7 +178,7 @@ footer nav a:hover{color:var(--gold)}
 <script>
 const {L,t,img}=FAT;
 const header=()=>`<header id="hd"><div class="w hd"><nav>${FAT.nav().slice(1).map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
-<a class="mono" href="#/"><span class="c">F</span><span>French AI Talents</span></a>
+<a class="mono" href="#home"><span class="c">F</span><span>French AI Talents</span></a>
 <div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><a class="btn" href="${FAT.link("join")}">${L({fr:"Le cercle",en:"The circle"})}</a><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
 const footer=()=>`<footer><div class="w"><p class="lbl">${L({fr:"Maison fondée à Paris en 2026",en:"House founded in Paris in 2026"})}</p><p class="big" style="margin-top:20px">French <em>AI</em> Talents</p>
 <nav>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}<a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a></nav>
