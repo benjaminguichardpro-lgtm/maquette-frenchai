@@ -28,7 +28,9 @@ FAT.photos = {
   stairs: "1476480862126-209bfaa8edc8",
   climbOutdoor: "1522163182402-834f871fd851",
   bouldering: "1564769662533-4f00a87b4056",
-  paddle: "1517176118179-65244903d13c",
+  padel: "1612534847738-b3af9bc31f0c",
+  padelCourt: "1658491830143-72808ca237e3",
+  padelBalls: "1646649853703-7645147474ba",
   concert: "1514525253161-7a46d19cd819",
   friends: "1529156069898-49953e39b3ac",
   bar: "1543007630-9710e4a00a20",
@@ -115,8 +117,8 @@ FAT.text = {
   name: "French AI Talents",
   tagline: { fr: "La communauté des passionnés d'IA", en: "The community for AI enthusiasts" },
   pitch: {
-    fr: "Étudiant, dev, juriste, boulangère ou CEO : si l'IA te passionne, de près ou de loin, tu es chez toi. On se retrouve en vrai, à Paris, pour courir, grimper, pagayer, trinquer et parler d'IA.",
-    en: "Student, developer, lawyer, baker or CEO: if you're into AI, even a little, you belong here. We meet in real life, in Paris, to run, climb, paddle, have a drink and talk AI.",
+    fr: "Étudiant, dev, juriste, boulangère ou CEO : si l'IA te passionne, de près ou de loin, tu es chez toi. On se retrouve en vrai, à Paris, pour courir, grimper, jouer au padel, trinquer et parler d'IA.",
+    en: "Student, developer, lawyer, baker or CEO: if you're into AI, even a little, you belong here. We meet in real life, in Paris, to run, climb, play padel, have a drink and talk AI.",
   },
   mission: {
     fr: "Réunir toutes celles et ceux qui s'intéressent à l'IA, sans condition de diplôme ni de parcours, et faire rayonner le talent français dans l'IA, depuis Paris jusqu'au reste du monde.",
@@ -150,7 +152,7 @@ FAT.types = {
   afterwork: { fr: "Afterwork", en: "Afterwork", emoji: "🥂", color: "#E4572E" },
   run: { fr: "Run club", en: "Run club", emoji: "🏃", color: "#2E86AB" },
   climb: { fr: "Escalade", en: "Climbing", emoji: "🧗", color: "#F2A541" },
-  paddle: { fr: "Paddle", en: "Paddle", emoji: "🏄", color: "#1B998B" },
+  padel: { fr: "Padel", en: "Padel", emoji: "🎾", color: "#1B998B" },
   podcast: { fr: "Podcast live", en: "Live podcast", emoji: "🎙️", color: "#8E44AD" },
 };
 
@@ -158,26 +160,26 @@ FAT.formats = [
   { type: "afterwork", photo: "bar", freq: { fr: "Chaque mois", en: "Every month" }, text: { fr: "Un bar, des passionnés, des conversations qui débordent. Le meilleur réseau de Paris se fait un verre à la main.", en: "A bar, enthusiasts, conversations that run late. The best network in Paris is built with a drink in hand." } },
   { type: "run", photo: "runners", freq: { fr: "Un dimanche sur deux", en: "Every other Sunday" }, text: { fr: "5 à 10 km dans Paris, tous niveaux. On court, on parle IA, on finit au café.", en: "5 to 10 km across Paris, all levels. We run, talk AI, and end up at a café." } },
   { type: "climb", photo: "bouldering", freq: { fr: "Chaque trimestre", en: "Every quarter" }, text: { fr: "Du bloc en salle, encadré, pour débutants comme grimpeurs confirmés.", en: "Indoor bouldering with coaches, for beginners and seasoned climbers." } },
-  { type: "paddle", photo: "paddle", freq: { fr: "Nouveau !", en: "New!" }, text: { fr: "Notre dernière idée : explorer la Seine en paddle. Première session mi-décembre.", en: "Our latest idea: exploring the Seine by paddleboard. First session mid-December." } },
+  { type: "padel", photo: "padelBalls", freq: { fr: "Nouveau !", en: "New!" }, text: { fr: "Notre dernière idée : des matchs de padel en double, débutants bienvenus. Premier tournoi mi-décembre.", en: "Our latest idea: doubles padel matches, beginners welcome. First tournament mid-December." } },
   { type: "podcast", photo: "mic", freq: { fr: "Chaque mois", en: "Every month" }, text: { fr: "Un fondateur ou une dirigeante répond à vos questions, enregistré en public.", en: "A founder or executive answers your questions, recorded in front of an audience." } },
 ];
 
 FAT.events = [
   {
-    id: "paddle-seine", type: "paddle", status: "upcoming", date: null, window: ["2026-12-12", "2026-12-20"], photo: "paddle", photo2: "seineAerial",
-    title: { fr: "Paddle sur la Seine", en: "Paddle on the Seine" },
-    short: { fr: "On troque le clavier contre une pagaie.", en: "Swapping keyboards for paddles." },
-    place: null, time: "10:00 – 13:00", level: { fr: "Tous niveaux, moniteurs inclus", en: "All levels, instructors included" }, spots: 30,
+    id: "padel-decembre", type: "padel", status: "upcoming", date: null, window: ["2026-12-12", "2026-12-20"], photo: "padel", photo2: "padelCourt",
+    title: { fr: "Tournoi de padel", en: "Padel tournament" },
+    short: { fr: "Raquettes en main, cerveaux en marche.", en: "Rackets up, brains on." },
+    place: null, time: "10:00 – 13:00", level: { fr: "Tous niveaux, initiation incluse", en: "All levels, intro session included" }, spots: 32,
     desc: {
-      fr: "Notre tout premier événement nautique. Une matinée sur l'eau pour découvrir Paris autrement, encadrée par des moniteurs diplômés, suivie d'un brunch pour refaire le monde de l'IA. Combinaisons et planches fournies. Aucune expérience nécessaire : savoir nager suffit.",
-      en: "Our very first water event. A morning on the river to see Paris differently, led by certified instructors, followed by a brunch to talk about everything AI. Wetsuits and boards provided. No experience needed: you just need to be able to swim.",
+      fr: "Notre tout premier tournoi de padel. Des matchs en double avec des équipes tirées au sort pour mélanger les profils, une initiation par des coachs pour celles et ceux qui n'ont jamais tenu une raquette, puis un verre au club-house pour refaire le monde de l'IA. Raquettes et balles fournies.",
+      en: "Our very first padel tournament. Doubles matches with randomly drawn teams to mix people up, an intro from coaches for anyone who has never held a racket, then a drink at the clubhouse to talk about everything AI. Rackets and balls provided.",
     },
     program: [
-      { t: "10:00", fr: "Accueil, café et briefing sécurité", en: "Welcome, coffee and safety briefing" },
-      { t: "10:30", fr: "Session paddle encadrée (1 h 30)", en: "Guided paddle session (1.5 h)" },
-      { t: "12:00", fr: "Brunch et discussions IA", en: "Brunch and AI talk" },
+      { t: "10:00", fr: "Accueil, café et initiation pour les débutants", en: "Welcome, coffee and intro for beginners" },
+      { t: "10:30", fr: "Matchs en double, équipes tirées au sort", en: "Doubles matches, randomly drawn teams" },
+      { t: "12:30", fr: "Finale, remise des prix et verre au club-house", en: "Final, prizes and drinks at the clubhouse" },
     ],
-    bring: { fr: ["Une tenue de sport", "Des affaires de rechange", "Une serviette", "Ta bonne humeur"], en: ["Sportswear", "A change of clothes", "A towel", "Good vibes"] },
+    bring: { fr: ["Une tenue de sport", "Des baskets propres", "Une gourde", "Ta bonne humeur"], en: ["Sportswear", "Clean sneakers", "A water bottle", "Good vibes"] },
   },
   {
     id: "afterwork-janvier", type: "afterwork", status: "upcoming", date: "2027-01-08", photo: "bar", photo2: "friends",
@@ -298,10 +300,10 @@ FAT.testimonials = [
 ];
 
 FAT.faq = [
-  { q: { fr: "C'est payant ?", en: "Does it cost anything?" }, a: { fr: "Non. L'adhésion est gratuite, et la plupart des événements aussi. Pour certaines activités (paddle, escalade), on négocie les meilleurs tarifs.", en: "No. Membership is free, and so are most events. For some activities (paddle, climbing), we negotiate the best rates." } },
+  { q: { fr: "C'est payant ?", en: "Does it cost anything?" }, a: { fr: "Non. L'adhésion est gratuite, et la plupart des événements aussi. Pour certaines activités (padel, escalade), on négocie les meilleurs tarifs.", en: "No. Membership is free, and so are most events. For some activities (padel, climbing), we negotiate the best rates." } },
   { q: { fr: "Faut-il être expert en IA ?", en: "Do I need to be an AI expert?" }, a: { fr: "Pas du tout. Il suffit d'être curieux. On accueille des chercheurs comme des gens qui ont ouvert ChatGPT pour la première fois la semaine dernière.", en: "Not at all. Curiosity is enough. We welcome researchers as well as people who opened ChatGPT for the first time last week." } },
   { q: { fr: "Comment rejoindre l'association ?", en: "How do I join?" }, a: { fr: "Rejoins le groupe WhatsApp : c'est là que tout se passe, des annonces aux inscriptions.", en: "Join the WhatsApp group: everything happens there, from announcements to sign-ups." } },
-  { q: { fr: "Où ont lieu les événements ?", en: "Where do events take place?" }, a: { fr: "À Paris pour l'instant, dans des bars, des salles de sport, sur la Seine ou chez nos partenaires. D'autres villes arrivent bientôt.", en: "In Paris for now: bars, gyms, on the Seine or at partners' offices. Other cities are coming soon." } },
+  { q: { fr: "Où ont lieu les événements ?", en: "Where do events take place?" }, a: { fr: "À Paris pour l'instant, dans des bars, des salles de sport, sur des terrains de padel ou chez nos partenaires. D'autres villes arrivent bientôt.", en: "In Paris for now: bars, gyms, padel courts or at partners' offices. Other cities are coming soon." } },
   { q: { fr: "Je peux proposer un événement ?", en: "Can I suggest an event?" }, a: { fr: "Avec plaisir ! Écris-nous via le formulaire de contact ou directement sur le WhatsApp.", en: "Please do! Write to us through the contact form or directly on WhatsApp." } },
   { q: { fr: "Mon entreprise peut devenir partenaire ?", en: "Can my company become a partner?" }, a: { fr: "Oui : accueillir un événement, intervenir au podcast, offrir des Golden Tickets… Contacte-nous.", en: "Yes: host an event, speak on the podcast, offer Golden Tickets… Get in touch." } },
 ];
@@ -309,14 +311,14 @@ FAT.faq = [
 FAT.steps = [
   { title: { fr: "Rejoins le WhatsApp", en: "Join the WhatsApp" }, text: { fr: "Un clic, c'est gratuit et sans engagement.", en: "One click, free and no strings attached." } },
   { title: { fr: "Présente-toi", en: "Say hi" }, text: { fr: "Ton prénom, ce que tu fais, ce qui te passionne dans l'IA.", en: "Your name, what you do, what excites you about AI." } },
-  { title: { fr: "Viens au prochain event", en: "Come to the next event" }, text: { fr: "Run, afterwork, paddle… choisis ton terrain.", en: "Run, afterwork, paddle… pick your playground." } },
+  { title: { fr: "Viens au prochain event", en: "Come to the next event" }, text: { fr: "Run, afterwork, padel… choisis ton terrain.", en: "Run, afterwork, padel… pick your playground." } },
 ];
 
 FAT.timeline = [
   { date: { fr: "Juin 2026", en: "June 2026" }, text: { fr: "Soirée de lancement sur une péniche : 120 personnes.", en: "Launch party on a barge: 120 people." } },
   { date: { fr: "Sept. 2026", en: "Sept. 2026" }, text: { fr: "Premier run club et premier épisode du podcast.", en: "First run club and first podcast episode." } },
   { date: { fr: "Nov. 2026", en: "Nov. 2026" }, text: { fr: "Première sortie escalade. Le cap des 200 membres est franchi.", en: "First climbing session. We pass 200 members." } },
-  { date: { fr: "Déc. 2026", en: "Dec. 2026" }, text: { fr: "Premier paddle sur la Seine.", en: "First paddle on the Seine." } },
+  { date: { fr: "Déc. 2026", en: "Dec. 2026" }, text: { fr: "Premier tournoi de padel.", en: "First padel tournament." } },
   { date: { fr: "2027", en: "2027" }, text: { fr: "Nouvelles villes, et faire rayonner l'IA française à l'international.", en: "New cities, and taking French AI talent international." } },
 ];
 

@@ -211,8 +211,8 @@ home(){
   <section class="une">
     <div class="lead" data-reveal>
       <span class="kicker">${L({fr:"À la une · ",en:"Front page · "})}${t("next_event")}</span>
-      <h2>${L({fr:"Les passionnés d'IA prennent <em>la Seine.</em>",en:"AI enthusiasts take <em>the Seine.</em>"})}</h2>
-      <p class="stand">${L({fr:"Mi-décembre, la communauté troque ses claviers contre des pagaies pour son tout premier paddle. Inscriptions ouvertes sur le WhatsApp.",en:"In mid-December, the community swaps keyboards for paddles for its very first paddle session. Sign-ups open on WhatsApp."})}</p>
+      <h2>${L({fr:"Les passionnés d'IA montent <em>sur le court.</em>",en:"AI enthusiasts <em>hit the court.</em>"})}</h2>
+      <p class="stand">${L({fr:"Mi-décembre, la communauté troque ses claviers contre des raquettes pour son tout premier tournoi de padel. Inscriptions ouvertes sur le WhatsApp.",en:"In mid-December, the community swaps keyboards for rackets for its very first padel tournament. Sign-ups open on WhatsApp."})}</p>
       <div class="byline mono"><span>${FAT.evDate(n)}</span><span>${t("place_tbc")}</span><span>${t("free")}</span></div>
       <a class="btn" href="${FAT.link("event",n.id)}">${L({fr:"Lire la suite",en:"Read more"})} →</a>
       <figure class="fig"><img src="${img(n.photo,1400,800)}" alt=""></figure>
@@ -221,7 +221,7 @@ home(){
     <aside class="side" data-reveal>
       <span class="kicker">${L({fr:"L'agenda",en:"The agenda"})}</span>
       <div style="margin-top:14px">${FAT.upcoming().map(brief).join("")}</div>
-      <div class="countdown"><span class="mono">${L({fr:"Prochain départ dans environ",en:"Next event in about"})}</span><b>${FAT.daysUntil(n)}</b><span class="mono">${t("days")}</span></div>
+      <div class="countdown"><span class="mono">${L({fr:"Premier service dans environ",en:"First serve in about"})}</span><b>${FAT.daysUntil(n)}</b><span class="mono">${t("days")}</span></div>
       <a class="btn ghost" style="margin-top:16px;width:100%;justify-content:center" href="${FAT.link("events")}">${t("see_events")}</a>
     </aside>
   </section>
@@ -249,7 +249,7 @@ events(){
   <span class="kicker">${L({fr:"Le cahier",en:"The section"})}</span><h1 class="disp" style="font:900 clamp(48px,8vw,110px)/.95 'Playfair Display';margin:10px 0 30px">${L({fr:"L'agenda <em style='font-weight:400;color:var(--red)'>des sorties</em>",en:"What's <em style='font-weight:400;color:var(--red)'>on</em>"})}</h1>
   ${sec(t("calendar"))}
   <div class="calgrid">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal"><h3>${c.title}</h3><table><tr>${c.weekdays.map(d=>`<th>${d}</th>`).join("")}</tr>${c.weeks.map(w=>`<tr>${w.map(d=>`<td class="${d.inMonth?"":"out"} ${d.tbc.length&&d.inMonth?"tbc":""}">${d.d}${d.inMonth?d.events.map(e=>`<a href="${FAT.link("event",e.id)}">${FAT.type(e.type)}</a>`).join(""):""}</td>`).join("")}</tr>`).join("")}</table></div>`}).join("")}</div>
-  <p class="mono" style="margin:-10px 0 40px;color:var(--red)">▨ ${L({fr:"Zone hachurée : paddle, date exacte à confirmer",en:"Hatched area: paddle, exact date TBC"})}</p>
+  <p class="mono" style="margin:-10px 0 40px;color:var(--red)">▨ ${L({fr:"Zone hachurée : padel, date exacte à confirmer",en:"Hatched area: padel, exact date TBC"})}</p>
   <div data-filter-group="#list"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
   <div id="list">${sec(t("upcoming"))}${FAT.upcoming().map(ev).join("")}<div style="height:40px"></div>${sec(t("past"))}${FAT.past().map(ev).join("")}</div>
   </div>`;

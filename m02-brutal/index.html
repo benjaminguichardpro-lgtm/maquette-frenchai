@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(-
 .fmt .c{padding:20px;flex:1}
 .fmt h3{font-size:30px;margin:10px 0}
 .fmt:nth-child(1){grid-column:span 3}.fmt:nth-child(2){grid-column:span 3}.fmt:nth-child(n+3){grid-column:span 2}
-.c-afterwork{background:var(--red);color:#fff}.c-run{background:var(--blue);color:#fff}.c-climb{background:var(--yel)}.c-paddle{background:var(--green)}.c-podcast{background:var(--pink)}
+.c-afterwork{background:var(--red);color:#fff}.c-run{background:var(--blue);color:#fff}.c-climb{background:var(--yel)}.c-padel{background:var(--green)}.c-podcast{background:var(--pink)}
 .evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .ev{overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
 .ev:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--k)}
@@ -198,7 +198,7 @@ home(){const n=FAT.next();return `
   <a class="nextcard box" href="${FAT.link("event",n.id)}" data-reveal><div class="ph"><img src="${img(n.photo,400,400)}" alt=""></div><div class="c"><span class="tag" style="color:var(--k)">⚡ ${t("next_event")}</span><h3>${L(n.title)}</h3><p>${FAT.evDate(n)} · ${FAT.evPlace(n)}</p><p style="margin-top:10px;font-weight:700">${L({fr:`Dans ~${FAT.daysUntil(n)} jours →`,en:`In ~${FAT.daysUntil(n)} days →`})}</p></div></a></div>
 </div></section>
 <div class="tricolor"></div>
-${marq(L({fr:["Afterworks","Run club","Escalade","Paddle","Podcast","Made in France"],en:["Afterworks","Run club","Climbing","Paddle","Podcast","Made in France"]}))}
+${marq(L({fr:["Afterworks","Run club","Escalade","Padel","Podcast","Made in France"],en:["Afterworks","Run club","Climbing","Padel","Podcast","Made in France"]}))}
 <section class="sec"><div class="wrap"><div class="stats">${FAT.stats.map(s=>`<div class="stat box" data-reveal><b><span data-count="${s.value}">0</span>${s.suffix}</b>${t(s.key)}</div>`).join("")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sh"><h2>${L({fr:"Ce qu'on<br>fait ensemble",en:"What we<br>do together"})}</h2><a class="btn white" href="${FAT.link("events")}">${t("see_all")} →</a></div>
 <div class="formats">${FAT.formats.map(f=>`<div class="fmt box c-${f.type}" data-reveal><div class="ph"><img src="${img(f.photo,700,400)}" alt=""></div><div class="c"><span class="tag" style="color:var(--k)">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div></div>`).join("")}</div></div></section>
@@ -215,7 +215,7 @@ events(){return `<div class="wrap" style="padding-top:50px">
 <h1 style="font-size:clamp(60px,11vw,160px)" data-reveal>${L({fr:"Agenda",en:"Agenda"})}<span style="color:var(--red)">.</span></h1>
 <p style="font-size:22px;margin:16px 0 40px;max-width:640px">${L({fr:"Tous nos événements, passés et à venir. Clique pour les détails, inscris-toi sur le WhatsApp.",en:"All our events, past and upcoming. Click for details, sign up on WhatsApp."})}</p>
 <div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal box"><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<div class="wd">${d}</div>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];const tb=d.inMonth&&d.tbc.length;return e?`<a class="d has" href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}<span>${FAT.types[e.type].emoji}</span></a>`:`<div class="d ${d.inMonth?"":"out"} ${tb?"tbc":""}">${d.d}</div>`}).join("")}</div>
-<div class="leg"><span><i style="background:var(--red)"></i>${L({fr:"Événement",en:"Event"})}</span><span><i style="background:repeating-linear-gradient(45deg,var(--green) 0 3px,#fff 3px 6px)"></i>${L({fr:"Paddle (date à confirmer)",en:"Paddle (date TBC)"})}</span></div></div>`}).join("")}</div>
+<div class="leg"><span><i style="background:var(--red)"></i>${L({fr:"Événement",en:"Event"})}</span><span><i style="background:repeating-linear-gradient(45deg,var(--green) 0 3px,#fff 3px 6px)"></i>${L({fr:"Padel (date à confirmer)",en:"Padel (date TBC)"})}</span></div></div>`}).join("")}</div>
 <div data-filter-group="#evs"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.types[k].emoji} ${FAT.type(k)}</button>`).join("")}</div></div>
 <div id="evs"><h2 style="font-size:48px;margin:20px 0">${t("upcoming")}</h2><div class="evgrid">${FAT.upcoming().map(evCard).join("")}</div>
 <h2 style="font-size:48px;margin:60px 0 20px">${t("past")}</h2><div class="evgrid">${FAT.past().map(evCard).join("")}</div></div></div>`;},
