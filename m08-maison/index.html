@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison French AI Talents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0B0B0C;--bk2:#141416;--iv:#EDE6D9;--gold:#C8A96A;--mute:#8d877c;--line:rgba(200,169,106,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--iv);font:300 16px/1.7 "Jost",sans-serif;letter-spacing:.02em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:300}
+.lbl{font:400 11px "Jost";letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.hair{height:1px;background:var(--line)}
+.cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:difference}
+.cursor.big{width:60px;height:60px;background:var(--iv)}
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.5s}
+header.solid,body:not(.home) header{background:rgba(11,11,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
+.hd nav{display:flex;gap:30px}
+.hd nav a{font:400 11px "Jost";letter-spacing:.28em;text-transform:uppercase;position:relative;padding:6px 0}
+.hd nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transition:.6s cubic-bezier(.7,0,.2,1)}
+.hd nav a:hover:after,.hd nav a.active:after{transform:scaleX(1)}
+.mono{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mono .c{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 400 20px "Cormorant Garamond";color:var(--gold)}
+.mono span{font:400 9px "Jost";letter-spacing:.4em;text-transform:uppercase}
+.hr{display:flex;justify-content:flex-end;gap:26px;align-items:center}
+.lang button{background:none;border:0;color:var(--mute);font:400 11px "Jost";letter-spacing:.2em;cursor:pointer;padding:0 4px}
+.lang button.is-active{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--gold);padding:16px 34px;font:400 11px "Jost";letter-spacing:.3em;text-transform:uppercase;color:var(--iv);position:relative;overflow:hidden;transition:color .6s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:.6s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--bk)}.btn:hover:before{transform:none}
+.btn{z-index:0}
+.btn.fill{background:var(--gold);color:var(--bk)}.btn.fill:before{background:var(--iv)}
+.burger{display:none;background:none;border:0;color:var(--iv);font:400 11px "Jost";letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.hero{height:100vh;min-height:680px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{animation:zoom 30s ease-out forwards;transform:scale(1.25)}
+@keyframes zoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(11,11,12,.35),rgba(11,11,12,.85) 75%)}
+.hero h1{font:300 clamp(58px,10vw,170px)/.9 "Cormorant Garamond";letter-spacing:-.01em;margin:30px 0}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero .scroll i{width:1px;height:60px;background:linear-gradient(var(--gold),transparent);animation:sl 2.4s ease-in-out infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fade{animation:fd 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fd{from{opacity:0;transform:translateY(20px);filter:blur(6px)}}
+.sec{padding:150px 0}
+.intro{text-align:center;max-width:980px;margin:auto}
+.intro p.serif{font-size:clamp(30px,3.6vw,52px);line-height:1.2}
+.intro p.serif em{color:var(--gold)}
+.next{display:grid;grid-template-columns:1.2fr 1fr;gap:0;min-height:640px;background:var(--bk2)}
+.next .ph{overflow:hidden}
+.next .ph img{transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.next:hover .ph img{transform:scale(1.06)}
+.next .c{padding:80px 70px;display:flex;flex-direction:column;justify-content:center}
+.next h2{font:300 clamp(44px,5vw,80px)/1 "Cormorant Garamond";margin:20px 0}
+.next h2 em{color:var(--gold)}
+.count{display:flex;gap:30px;margin:30px 0 40px}
+.count div{text-align:center}
+.count b{display:block;font:300 60px/1 "Cormorant Garamond";color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:56px 20px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:300 clamp(54px,6vw,96px)/1 "Cormorant Garamond";margin-bottom:12px}
+.th{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px;gap:30px;flex-wrap:wrap}
+.th h2{font:300 clamp(48px,6vw,100px)/.95 "Cormorant Garamond"}
+.th h2 em{color:var(--gold)}
+.hs{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 30px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.hs .it{flex:0 0 380px;scroll-snap-align:start}
+.hs .ph{height:520px;overflow:hidden;margin-bottom:22px}
+.hs .ph img{filter:grayscale(.4) brightness(.85);transition:1.2s}
+.hs .it:hover .ph img{filter:none;transform:scale(1.05)}
+.hs h3{font:300 36px/1 "Cormorant Garamond";margin:10px 0}
+.hs p{color:var(--mute);font-size:15px}
+.coll a{display:grid;grid-template-columns:120px 1fr 280px 60px;gap:30px;align-items:center;padding:34px 0;border-top:1px solid var(--line);transition:.6s}
+.coll a:last-child{border-bottom:1px solid var(--line)}
+.coll h3{font:300 clamp(30px,3.4vw,50px)/1 "Cormorant Garamond";transition:.6s}
+.coll a:hover h3{color:var(--gold);transform:translateX(16px)}
+.coll .d{font:300 22px "Cormorant Garamond";font-style:italic;color:var(--gold)}
+.coll .ar{font-size:24px;color:var(--gold);text-align:right;transition:.6s}
+.coll a:hover .ar{transform:translateX(8px)}
+.quote{text-align:center;max-width:960px;margin:auto;min-height:300px}
+.quote p{font:italic 300 clamp(30px,3.4vw,50px)/1.25 "Cormorant Garamond"}
+.quote p.who{margin-top:30px;font:400 11px "Jost";letter-spacing:.32em}
+.hs .it:first-child{margin-left:max(0px,calc((100vw - 1320px)/2))}
+.dots{display:flex;gap:12px;justify-content:center;margin-top:30px}
+.dots button{width:40px;height:1px;background:var(--line);border:0;cursor:pointer}
+.dots button.on{background:var(--gold)}
+.partners{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px 50px;align-items:center}
+.partners span{font:italic 300 30px "Cormorant Garamond";color:var(--mute);transition:.4s}
+.partners span:hover{color:var(--iv)}
+.invite{max-width:760px;margin:auto;background:var(--iv);color:var(--bk);padding:80px 70px;text-align:center;position:relative;outline:1px solid var(--gold);outline-offset:-16px}
+.invite h2{font:300 clamp(40px,5vw,72px)/1 "Cormorant Garamond";margin:20px 0}
+.invite h2 em{color:#9a7a3d}
+.invite p{max-width:480px;margin:0 auto 30px;color:#4a463f}
+.invite .qr{width:120px;margin:30px auto 0}
+.invite .qr svg{width:100%;display:block}
+.invite .btn{color:var(--bk)}
+.phead{padding:200px 0 90px;text-align:center}
+.phead h1{font:300 clamp(64px,10vw,160px)/.9 "Cormorant Garamond";margin-top:20px}
+.phead h1 em{color:var(--gold)}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.cal h3{font:300 40px "Cormorant Garamond";text-align:center;margin-bottom:24px;text-transform:capitalize}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .g>*{padding:14px 0;font:300 20px "Cormorant Garamond";position:relative}
+.cal .g .wd{font:400 10px "Jost";letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.cal .g .o{color:#333}
+.cal .g a{color:var(--gold);font-style:italic}
+.cal .g a:after{content:"";position:absolute;left:50%;top:50%;width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%)}
+.cal .g .tb:after{content:"";position:absolute;left:20%;right:20%;bottom:8px;height:1px;background:var(--gold);opacity:.6}
+.filters{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:100px 0 50px}
+.filters button{background:none;border:0;color:var(--mute);font:400 11px "Jost";letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:6px 0;border-bottom:1px solid transparent}
+.filters button.is-active{color:var(--gold);border-color:var(--gold)}
+.dhero{height:88vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.dhero .bg{position:absolute;inset:0;z-index:-2}
+.dhero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,var(--bk))}
+.dhero h1{font:300 clamp(56px,9vw,150px)/.9 "Cormorant Garamond";margin:20px 0 60px}
+.dg{display:grid;grid-template-columns:1fr 1.5fr;gap:100px}
+.facts div{padding:20px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font:300 26px "Cormorant Garamond";margin-top:4px}
+.prog div{display:grid;grid-template-columns:90px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+.prog b{font:italic 300 22px "Cormorant Garamond";color:var(--gold)}
+.ep{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:80px 0;border-top:1px solid var(--line)}
+.ep:nth-child(even) .ph{order:2}
+.ep .ph{aspect-ratio:4/5;overflow:hidden}
+.ep .ph img{filter:grayscale(1)}
+.ep h3{font:300 clamp(40px,4.6vw,70px)/1 "Cormorant Garamond";margin:20px 0}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+.mem .ph{aspect-ratio:3/4;overflow:hidden;margin-bottom:20px}
+.mem .ph img{filter:grayscale(1);transition:1s}
+.mem:hover .ph img{filter:none;transform:scale(1.04)}
+.mem h3{font:300 26px "Cormorant Garamond"}
+details{border-top:1px solid var(--line);padding:28px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font:300 30px "Cormorant Garamond";display:flex;justify-content:space-between;gap:20px}
+summary:after{content:"+";color:var(--gold);font-weight:300;transition:.4s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:14px;color:#bdb6aa;max-width:760px}
+.form{display:grid;gap:30px}
+.form label{display:grid;gap:8px}
+.form input,.form select,.form textarea{background:none;border:0;border-bottom:1px solid var(--line);color:var(--iv);font:300 26px "Cormorant Garamond";padding:8px 0;outline:0;transition:.4s}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.form select option{background:var(--bk)}
+footer{border-top:1px solid var(--line);padding:100px 0 40px;margin-top:60px;text-align:center}
+footer .big{font:300 clamp(44px,8vw,130px)/1 "Cormorant Garamond"}
+footer .big em{color:var(--gold)}
+footer nav{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:40px 0}
+footer nav a{font:400 11px "Jost";letter-spacing:.28em;text-transform:uppercase}
+footer nav a:hover{color:var(--gold)}
+[data-reveal]{opacity:0;transform:translateY(40px);transition:1.6s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:960px){
+  .w{padding:0 22px}.cursor{display:none}
+  .hd{grid-template-columns:auto 1fr;}.hd nav{display:none}.hd .mono{order:-1;align-items:flex-start}.hr .btn{display:none}.burger{display:block}
+  body.menu-open .hd nav{display:flex;flex-direction:column;position:fixed;inset:88px 0 auto 0;background:var(--bk);padding:30px 22px;gap:20px;border-bottom:1px solid var(--line)}
+  .next,.cals,.dg,.ep{grid-template-columns:1fr}.next .c{padding:40px 26px}.next .ph{height:360px}
+  .ep:nth-child(even) .ph{order:0}.ep{gap:30px}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid var(--line)}
+  .hs{padding:0 22px 20px}.hs .it{flex-basis:280px}.hs .ph{height:380px}
+  .coll a{grid-template-columns:1fr}.coll .x{display:none}
+  .team{grid-template-columns:1fr 1fr}.invite{padding:60px 26px}.dg{gap:40px}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cur"></div>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const header=()=>`<header id="hd"><div class="w hd"><nav>${FAT.nav().slice(1).map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
+<a class="mono" href="#/"><span class="c">F</span><span>French AI Talents</span></a>
+<div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><a class="btn" href="${FAT.link("join")}">${L({fr:"Le cercle",en:"The circle"})}</a><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
+const footer=()=>`<footer><div class="w"><p class="lbl">${L({fr:"Maison fondée à Paris en 2026",en:"House founded in Paris in 2026"})}</p><p class="big" style="margin-top:20px">French <em>AI</em> Talents</p>
+<nav>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}<a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a></nav>
+<div class="hair"></div><p style="margin-top:26px;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase">${FAT.email} · © 2026 · ${t("legal")} · ${t("privacy")}</p></div></footer>`;
+const coll=list=>`<div class="coll">${list.map(e=>`<a href="${FAT.link("event",e.id)}" data-type="${e.type}" data-hover><span class="d">${e.date?FAT.fmt(e.date,{day:"numeric",month:"short"}):L({fr:"mi-déc.",en:"mid-Dec"})}</span><div><span class="lbl">${FAT.type(e.type)}</span><h3>${L(e.title)}</h3></div><span class="x" style="color:var(--mute)">${FAT.evPlace(e)}</span><span class="ar">→</span></a>`).join("")}</div>`;
+const invite=()=>`<div class="invite" data-reveal><p class="lbl" style="color:#9a7a3d">${L({fr:"Invitation",en:"Invitation"})}</p><h2>${L({fr:"Tu es <em>attendu(e).</em>",en:"You are <em>expected.</em>"})}</h2><p>${L({fr:"L'entrée au cercle est libre et gratuite. Un seul geste : rejoindre notre groupe WhatsApp, où chaque rendez-vous est annoncé en premier.",en:"Entry to the circle is open and free. One gesture: join our WhatsApp group, where every gathering is announced first."})}</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")}</a><div class="qr">${FAT.qr("#0B0B0C","#EDE6D9")}</div></div>`;
+let qi=0,qt;
+const views={
+home(){const n=FAT.next();return `
+<section class="hero"><div class="bg"><img src="${img("eiffelSunset",2000,1300)}" alt=""></div><div class="w">
+<p class="lbl fade">${L({fr:"Maison des passionnés d'intelligence artificielle · Paris",en:"House of artificial intelligence enthusiasts · Paris"})}</p>
+<h1 class="fade" style="animation-delay:.3s">French <em>AI</em><br>Talents</h1>
+<div class="fade" style="animation-delay:.8s"><a class="btn" href="${FAT.whatsapp}" target="_blank" data-hover>${L({fr:"Rejoindre le cercle",en:"Join the circle"})}</a></div></div>
+<div class="scroll lbl"><span>${L({fr:"Découvrir",en:"Discover"})}</span><i></i></div></section>
+<section class="sec"><div class="w intro"><p class="lbl" data-reveal>${L({fr:"La Maison",en:"The House"})}</p><p class="serif" style="margin-top:30px" data-reveal>${L({fr:"Un lieu où <em>l'étudiante, le chercheur, la juriste et l'artisan</em> se retrouvent autour d'une même passion. Sans diplôme exigé. Sans cotisation. <em>Avec élégance.</em>",en:"A place where <em>the student, the researcher, the lawyer and the craftsman</em> meet around one passion. No degree required. No fee. <em>With elegance.</em>"})}</p></div></section>
+<section><div class="next" data-reveal><a class="ph" href="${FAT.link("event",n.id)}" data-hover><img src="${img(n.photo,1200,1000)}" alt=""></a><div class="c"><p class="lbl">${t("next_event")} · ${L({fr:"Saison d'hiver",en:"Winter season"})}</p><h2>${L({fr:"Paddle sur <em>la Seine</em>",en:"Paddle on <em>the Seine</em>"})}</h2><p style="color:#bdb6aa">${L(n.desc)}</p><div class="count"><div><b>~${FAT.daysUntil(n)}</b><span class="lbl">${t("days")}</span></div><div><b>${n.spots}</b><span class="lbl">${t("spots")}</span></div><div><b>0 €</b><span class="lbl">${t("price")}</span></div></div><div><a class="btn" href="${FAT.link("event",n.id)}" data-hover>${t("see_event")}</a></div></div></div></section>
+<section class="sec"><div class="w"><div class="stats">${FAT.stats.map(s=>`<div data-reveal><b class="serif"><span data-count="${s.value}">0</span>${s.suffix}</b><span class="lbl">${t(s.key)}</span></div>`).join("")}</div></div></section>
+<section style="padding-bottom:150px"><div class="w th"><h2 data-reveal>${L({fr:"Les <em>rendez-vous</em>",en:"The <em>gatherings</em>"})}</h2><p class="lbl">${L({fr:"Faites défiler →",en:"Scroll →"})}</p></div>
+<div class="hs">${FAT.formats.map((f,i)=>`<div class="it" data-hover><div class="ph"><img src="${img(f.photo,760,1040)}" alt=""></div><p class="lbl">N° 0${i+1} · ${L(f.freq)}</p><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div>`).join("")}</div></section>
+<section style="padding-bottom:150px"><div class="w"><div class="th"><h2 data-reveal>${L({fr:"La <em>saison</em>",en:"The <em>season</em>"})}</h2><a class="btn" href="${FAT.link("events")}">${t("calendar")}</a></div>${coll(FAT.upcoming())}</div></section>
+<section class="sec" style="background:var(--bk2)"><div class="w"><p class="lbl" style="text-align:center;margin-bottom:40px">${L({fr:"Paroles de membres",en:"Members' words"})}</p><div class="quote" id="quote"></div><div class="dots">${FAT.testimonials.map((_,i)=>`<button data-q="${i}"></button>`).join("")}</div></div></section>
+<section class="sec"><div class="w intro"><p class="lbl">${t("mission")}</p><p class="serif" style="margin-top:30px" data-reveal>« ${L(FAT.text.ambition)} »</p></div></section>
+<section style="padding-bottom:150px"><div class="w"><p class="lbl" style="margin-bottom:40px">${L({fr:"Nos mécènes",en:"Our patrons"})}</p><div class="partners">${FAT.partners.map(p=>`<span>${p}</span>`).join("")}</div></div></section>
+<section style="padding-bottom:100px"><div class="w">${invite()}</div></section>`;},
+events(){return `<div class="phead"><p class="lbl">${L({fr:"Saison hiver 2026 – 2027",en:"Winter season 2026 – 2027"})}</p><h1>${L({fr:"L'<em>agenda</em>",en:"The <em>agenda</em>"})}</h1></div>
+<div class="w"><div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal" data-reveal><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<span class="wd">${d}</span>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];return e?`<a href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}</a>`:`<span class="${d.inMonth?(d.tbc.length?"tb":""):"o"}">${d.d}</span>`}).join("")}</div></div>`}).join("")}</div>
+<p class="lbl" style="text-align:center;margin-top:30px;color:var(--mute)">— ${L({fr:"Paddle : date à confirmer, mi-décembre",en:"Paddle: date TBC, mid-December"})} —</p>
+<div data-filter-group="#c"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
+<div id="c"><p class="lbl" style="margin-bottom:20px">${t("upcoming")}</p>${coll(FAT.upcoming())}<p class="lbl" style="margin:100px 0 20px">${L({fr:"Archives",en:"Archives"})}</p>${coll(FAT.past())}</div></div><div style="height:100px"></div>`;},
+event(id){const e=FAT.event(id)||FAT.next(),up=e.status==="upcoming";return `
+<section class="dhero"><div class="bg"><img src="${img(e.photo,2000,1300)}" alt=""></div><div class="w"><a class="lbl" href="${FAT.link("events")}">← ${t("back")}</a><p class="lbl" style="margin-top:30px">${FAT.type(e.type)} · ${FAT.evDate(e)}</p><h1>${L(e.title)}</h1></div></section>
+<section class="sec" style="padding-top:60px"><div class="w dg"><div class="facts">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")]].map(([k,v])=>`<div><span class="lbl">${k}</span><b>${v}</b></div>`).join("")}
+${up?`<a class="btn fill" style="margin-top:40px;width:100%;justify-content:center" href="${FAT.whatsapp}" target="_blank">${t("register")}</a><p style="color:var(--mute);font-size:13px;margin-top:14px">${t("register_note")}</p>`:`<p class="lbl" style="margin-top:30px">${e.attendees} ${t("participants")}</p>`}</div>
+<div><p class="serif" style="font-size:clamp(28px,3vw,42px);line-height:1.25;font-style:italic">${L(e.short)}</p><p style="margin:30px 0 60px;color:#bdb6aa;font-size:18px">${L(e.desc)}</p>
+${e.program?`<p class="lbl" style="margin-bottom:10px">${t("program")}</p><div class="prog">${e.program.map(p=>`<div><b>${p.t}</b><span>${L(p)}</span></div>`).join("")}</div>`:""}
+${e.bring?`<p class="lbl" style="margin:50px 0 14px">${t("bring")}</p><p class="serif" style="font-size:26px">${L(e.bring).join(" · ")}</p>`:""}
+<div style="aspect-ratio:16/10;overflow:hidden;margin-top:60px"><img src="${img(e.photo2,1000,620)}" alt=""></div></div></div></section>
+<div class="w"><div class="th"><h2>${L({fr:"Autres <em>rendez-vous</em>",en:"Other <em>gatherings</em>"})}</h2></div>${coll(FAT.events.filter(x=>x.id!==e.id).slice(0,3))}</div><div style="height:80px"></div>`;},
+podcast(){return `<div class="phead"><p class="lbl">${L({fr:"Les conversations",en:"The conversations"})}</p><h1>Le <em>podcast</em></h1><p class="serif" style="font-size:26px;font-style:italic;max-width:700px;margin:30px auto 0;color:#bdb6aa">${L({fr:"Chaque mois, une grande voix de l'IA française. Une heure, sans fard.",en:"Every month, a leading voice of French AI. One hour, unvarnished."})}</p></div>
+<div class="w">${FAT.episodes.map(e=>`<div class="ep" data-reveal><div class="ph"><img src="${img(e.photo,800,1000)}" alt=""></div><div><p class="lbl">${t("episode")} ${String(e.n).padStart(2,"0")} · ${FAT.fmt(e.date)} · ${e.duration} min</p><h3>${L(e.title)}</h3><p class="serif" style="font-size:24px;font-style:italic;color:var(--gold)">${e.guest}</p><p class="lbl" style="color:var(--mute);margin:6px 0 24px">${L(e.role)}</p><p style="color:#bdb6aa;margin-bottom:34px">${L(e.text)}</p><a class="btn" href="#" data-hover>▶ &nbsp;${t("listen")}</a></div></div>`).join("")}
+<div class="intro" style="padding:100px 0"><p class="lbl">Golden Tickets</p><p class="serif" style="font-size:clamp(28px,3vw,44px);margin-top:20px">${L({fr:"À chaque épisode, quelques privilégiés visitent les bureaux de l'invité(e), le temps d'un petit-déjeuner.",en:"Every episode, a lucky few visit the guest's offices over breakfast."})}</p></div></div>`;},
+about(){return `<div class="phead"><p class="lbl">${L({fr:"Fondée en 2026",en:"Founded in 2026"})}</p><h1>La <em>Maison</em></h1></div>
+<div class="w intro"><p class="serif" style="font-size:clamp(24px,2.6vw,36px);line-height:1.4" data-reveal>${L(FAT.text.story)}</p></div>
+<section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Le <em>bureau</em>",en:"The <em>board</em>"})}</h2></div><div class="team">${FAT.team.map(m=>`<a class="mem" href="${m.linkedin}" data-reveal data-hover><div class="ph"><img src="${img(m.photo,600,800)}" alt=""></div><p class="lbl">${L(m.role)}</p><h3>${m.name}</h3><p style="color:var(--mute);font-size:14px">${L(m.bio)}</p></a>`).join("")}<a class="mem" href="${FAT.link("contact")}" data-reveal><div class="ph" style="border:1px solid var(--line);display:grid;place-items:center;font:italic 300 60px 'Cormorant Garamond';color:var(--gold)">${t("you")}</div><p class="lbl">${L({fr:"Bénévole",en:"Volunteer"})}</p><p style="color:var(--mute);font-size:14px">${t("you_role")}</p></a></div></div></section>
+<section style="padding-bottom:150px"><div class="w"><div class="th"><h2>${L({fr:"Nos <em>valeurs</em>",en:"Our <em>values</em>"})}</h2></div><div class="stats">${FAT.values.map(v=>`<div data-reveal><b class="serif" style="font-size:50px;color:var(--gold)">${v.icon}</b><p class="serif" style="font-size:28px">${L(v.title)}</p><p style="color:var(--mute);font-size:14px;margin-top:8px">${L(v.text)}</p></div>`).join("")}</div></div></section>
+<section style="padding-bottom:150px"><div class="w"><div class="th"><h2>${L({fr:"Les <em>dates</em>",en:"Key <em>dates</em>"})}</h2></div><div class="coll">${FAT.timeline.map(x=>`<a><span class="d">${L(x.date)}</span><h3 style="font-size:30px">${L(x.text)}</h3></a>`).join("")}</div></div></section>`;},
+join(){return `<div class="phead"><p class="lbl">${t("cta_free")}</p><h1>Le <em>cercle</em></h1></div>
+<div class="w"><div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:120px">${FAT.steps.map((s,i)=>`<div data-reveal><b class="serif" style="color:var(--gold)">${["I","II","III"][i]}</b><p class="serif" style="font-size:30px">${L(s.title)}</p><p style="color:var(--mute);margin-top:8px">${L(s.text)}</p></div>`).join("")}</div>${invite()}
+<section class="sec"><div class="th"><h2>${L({fr:"Questions",en:"Questions"})}</h2></div>${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</section></div>`;},
+contact(){return `<div class="phead"><p class="lbl">${L({fr:"Correspondance",en:"Correspondence"})}</p><h1>${L({fr:"Écris-<em>nous</em>",en:"Write <em>to us</em>"})}</h1></div>
+<div class="w dg"><div class="facts"><div><span class="lbl">E-mail</span><b>${FAT.email}</b></div><div><span class="lbl">${t("where")}</span><b>Paris, France</b></div><div><span class="lbl">WhatsApp</span><b><a href="${FAT.whatsapp}" style="color:var(--gold)">${t("cta_join")} →</a></b></div></div>
+<form class="form"><label><span class="lbl">${t("form_name")}</span><input required></label><label><span class="lbl">${t("form_email")}</span><input type="email" required></label><label><span class="lbl">${t("form_subject")}</span><select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label><span class="lbl">${t("form_msg")}</span><textarea rows="3"></textarea></label><div><button class="btn" style="background:none;cursor:pointer">${t("form_send")}</button></div><p data-thanks hidden class="serif" style="font-size:26px;font-style:italic;color:var(--gold)">${t("form_thanks")}</p></form></div><div style="height:100px"></div>`;}
+};
+const showQuote=i=>{const q=document.getElementById("quote");if(!q)return;qi=i;const x=FAT.testimonials[i];q.style.opacity=0;setTimeout(()=>{q.innerHTML=`<p>« ${L(x.quote)} »</p><p class="who lbl">${x.name} — ${L(x.role)}</p>`;q.style.transition="opacity 1s";q.style.opacity=1;},300);document.querySelectorAll("[data-q]").forEach(b=>b.classList.toggle("on",+b.dataset.q===i));};
+FAT.start(r=>{document.body.classList.toggle("home",r.name==="home");document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){
+  clearInterval(qt);if(document.getElementById("quote")){showQuote(0);qt=setInterval(()=>showQuote((qi+1)%FAT.testimonials.length),6000);}
+}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)showQuote(+b.dataset.q)});
+const cur=document.getElementById("cur");
+addEventListener("pointermove",e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";cur.classList.toggle("big",!!e.target.closest("[data-hover],a.btn"))});
+addEventListener("scroll",()=>{const h=document.getElementById("hd");h&&h.classList.toggle("solid",scrollY>80)});
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French AI Talents · Néo-brutal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6E5;--k:#0D0D0D;--blue:#2B59FF;--red:#FF3B2F;--yel:#FFD93D;--pink:#FF9BD2;--green:#3DDC97;--b:3px solid var(--k);--sh:6px 6px 0 var(--k)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--k);font:500 18px/1.5 "Space Grotesk",sans-serif;overflow-x:hidden}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.ab{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+.box{border:var(--b);box-shadow:var(--sh);background:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;border:var(--b);box-shadow:var(--sh);padding:14px 22px;font:700 17px "Space Grotesk";background:var(--yel);cursor:pointer;transition:transform .12s,box-shadow .12s;color:var(--k)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--k)}
+.btn:active{transform:translate(6px,6px);box-shadow:none}
+.btn.blue{background:var(--blue);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.white{background:#fff}.btn.green{background:var(--green)}
+.tag{display:inline-block;border:2px solid var(--k);padding:3px 10px;font:700 13px "Space Grotesk";text-transform:uppercase;background:#fff;border-radius:99px}
+.tricolor{height:14px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%);border-top:var(--b);border-bottom:var(--b)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:var(--b)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:400 20px/1 "Archivo Black";text-transform:uppercase}
+.logo i{width:44px;height:44px;border:var(--b);background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--k)}
+.links{display:flex;gap:6px}
+.links a{padding:8px 14px;border:2px solid transparent;font-weight:700;border-radius:99px}
+.links a:hover{border-color:var(--k)}
+.links a.active{background:var(--k);color:#fff}
+.right{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:var(--b);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:6px 12px;font:700 14px "Space Grotesk";cursor:pointer}
+.lang button.is-active{background:var(--k);color:#fff}
+.burger{display:none;border:var(--b);background:var(--yel);width:46px;height:46px;font-size:22px;cursor:pointer}
+.hero{padding:56px 0 70px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(56px,11vw,168px);letter-spacing:-.02em}
+.hero h1 .hl{background:var(--yel);border:var(--b);padding:0 .12em;display:inline-block;transform:rotate(-2deg);box-shadow:var(--sh)}
+.hero h1 .bl{color:var(--blue)}
+.hero h1 .rd{color:var(--red);-webkit-text-stroke:0}
+.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.hero p.big{font-size:22px;max-width:560px}
+.sticker{position:absolute;border:var(--b);border-radius:50%;display:grid;place-items:center;text-align:center;font:400 18px/1.05 "Archivo Black";text-transform:uppercase;box-shadow:var(--sh);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s1{width:150px;height:150px;background:var(--pink);top:40px;right:40px}
+.s2{width:120px;height:120px;background:var(--green);top:300px;right:220px;animation-duration:20s;animation-direction:reverse}
+.nextcard{display:grid;grid-template-columns:180px 1fr;background:var(--blue);color:#fff;overflow:hidden}
+.nextcard .ph{border-right:var(--b)}
+.nextcard .c{padding:20px}
+.nextcard h3{font-size:30px;margin:10px 0}
+.marq{overflow:hidden;border-top:var(--b);border-bottom:var(--b);background:var(--k);color:var(--yel);padding:14px 0;white-space:nowrap}
+.marq.alt{background:var(--red);color:#fff;transform:rotate(-1.5deg);margin:-8px -20px}
+.marq>div{display:inline-flex;gap:40px;animation:m 25s linear infinite;font:400 30px "Archivo Black";text-transform:uppercase}
+@keyframes m{to{transform:translateX(-50%)}}
+.sec{padding:80px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sh h2{font-size:clamp(40px,6vw,80px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{padding:26px;text-align:left}
+.stat b{font:400 clamp(48px,6vw,80px)/1 "Archivo Black";display:block}
+.stat:nth-child(1){background:var(--yel)}.stat:nth-child(2){background:var(--pink)}.stat:nth-child(3){background:var(--green)}.stat:nth-child(4){background:var(--blue);color:#fff}
+.formats{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.fmt{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.fmt:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.fmt .ph{height:200px;border-bottom:var(--b)}
+.fmt .c{padding:20px;flex:1}
+.fmt h3{font-size:30px;margin:10px 0}
+.fmt:nth-child(1){grid-column:span 3}.fmt:nth-child(2){grid-column:span 3}.fmt:nth-child(n+3){grid-column:span 2}
+.c-afterwork{background:var(--red);color:#fff}.c-run{background:var(--blue);color:#fff}.c-climb{background:var(--yel)}.c-paddle{background:var(--green)}.c-podcast{background:var(--pink)}
+.evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ev{overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.ev:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--k)}
+.ev .ph{height:220px;border-bottom:var(--b);position:relative}
+.ev .date{position:absolute;top:14px;left:14px;background:#fff;border:var(--b);padding:6px 10px;text-align:center;font:400 28px/1 "Archivo Black"}
+.ev .date small{display:block;font:700 12px "Space Grotesk";text-transform:uppercase}
+.ev .c{padding:18px 20px 22px}
+.ev h3{font-size:24px;margin:10px 0 6px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{padding:26px}
+.quote:nth-child(1){transform:rotate(-1.5deg);background:var(--yel)}.quote:nth-child(2){transform:rotate(1deg)}.quote:nth-child(3){transform:rotate(-.5deg);background:var(--green)}
+.quote p{font-size:20px;font-weight:700;margin-bottom:18px}
+.who{display:flex;gap:12px;align-items:center}
+.who img{width:52px;height:52px;border:var(--b);border-radius:50%}
+.join{background:var(--yel);padding:56px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;position:relative}
+.join h2{font-size:clamp(44px,6vw,90px)}
+.qr{background:#fff;border:var(--b);padding:16px;box-shadow:var(--sh);transform:rotate(3deg)}
+.qr svg{display:block;width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{padding:28px}
+.step .n{width:64px;height:64px;border:var(--b);border-radius:50%;display:grid;place-items:center;font:400 30px "Archivo Black";background:var(--pink);margin-bottom:18px}
+details{border:var(--b);background:#fff;margin-bottom:14px;box-shadow:4px 4px 0 var(--k)}
+summary{padding:18px 22px;font:700 20px "Space Grotesk";cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";font:400 26px "Archivo Black"}
+details[open]{background:var(--yel)}
+details[open] summary:after{content:"–"}
+details p{padding:0 22px 20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:var(--b);background:#fff;padding:10px 18px;font:700 16px "Space Grotesk";border-radius:99px;cursor:pointer}
+.filters button.is-active{background:var(--k);color:#fff}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:60px}
+.cal{padding:20px}
+.cal h3{font-size:28px;margin-bottom:14px;text-transform:uppercase}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .wd{font-weight:700;font-size:13px;text-transform:uppercase;text-align:center}
+.cal .d{aspect-ratio:1;border:2px solid var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;position:relative;background:#fff;font-size:15px}
+.cal .d.out{opacity:.25}
+.cal .d.has{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--k);transform:rotate(-4deg)}
+.cal .d.tbc{background:repeating-linear-gradient(45deg,var(--green) 0 5px,#fff 5px 10px)}
+.cal .d span{font-size:16px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-top:14px}
+.leg i{display:inline-block;width:16px;height:16px;border:2px solid;vertical-align:-3px;margin-right:6px}
+.detail{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;padding:50px 0}
+.poster{padding:36px;position:relative;overflow:hidden}
+.poster h1{font-size:clamp(48px,7vw,100px);margin:18px 0}
+.poster .ph{height:380px;border:var(--b);margin-top:24px}
+.facts{padding:26px;position:sticky;top:100px;align-self:start}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px dashed var(--k)}
+.facts b{text-transform:uppercase;font-size:14px}
+.prog li{list-style:none;display:flex;gap:18px;padding:14px 18px;border:var(--b);margin-bottom:10px;background:#fff;align-items:center}
+.prog b{font:400 22px "Archivo Black";background:var(--yel);border:2px solid;padding:2px 8px}
+.bring{display:flex;gap:10px;flex-wrap:wrap}
+.bring span{border:var(--b);padding:10px 16px;background:var(--pink);font-weight:700;border-radius:99px}
+.eps{display:grid;gap:24px}
+.ep{display:grid;grid-template-columns:240px 1fr auto;gap:28px;padding:0;overflow:hidden;align-items:center}
+.ep .ph{height:100%;min-height:220px;border-right:var(--b)}
+.ep h3{font-size:clamp(28px,3vw,42px);margin:10px 0}
+.ep .play{width:90px;height:90px;border:var(--b);border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:30px;margin-right:28px;box-shadow:var(--sh)}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.mem{overflow:hidden}
+.mem .ph{aspect-ratio:1;border-bottom:var(--b)}
+.mem .c{padding:16px}
+.mem h3{font-size:20px}
+.mem:nth-child(odd){transform:rotate(-1.5deg)}.mem:nth-child(even){transform:rotate(1.5deg)}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.val{padding:24px}
+.val .i{font:400 50px/1 "Archivo Black";margin-bottom:10px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:var(--b);background:#fff;box-shadow:var(--sh)}
+.tl div{padding:22px;border-right:var(--b)}
+.tl div:last-child{border-right:0;background:var(--blue);color:#fff}
+.tl b{font:400 22px "Archivo Black";display:block;margin-bottom:8px}
+.form{display:grid;gap:16px;padding:32px}
+.form input,.form select,.form textarea{border:var(--b);padding:14px;font:500 18px "Space Grotesk";background:var(--bg);width:100%}
+.form input:focus,.form textarea:focus{outline:none;background:var(--yel)}
+.form label{font-weight:700;display:grid;gap:6px}
+.thanks{background:var(--green);border:var(--b);padding:14px;font-weight:700}
+footer{background:var(--k);color:#fff;padding:60px 0 30px;margin-top:80px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h2{font-size:clamp(40px,7vw,100px);color:var(--yel)}
+footer a{display:block;padding:4px 0;font-weight:700}
+footer a:hover{color:var(--yel)}
+[data-reveal]{opacity:0;transform:translateY(30px) rotate(-1deg);transition:.6s cubic-bezier(.3,1.5,.5,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:900px){
+  .links,.right .btn{display:none}.burger{display:block}
+  body.menu-open .links{display:flex;flex-direction:column;position:fixed;top:76px;left:0;right:0;background:var(--yel);border-bottom:var(--b);padding:16px;gap:4px}
+  .hero .row,.join,.detail,.cals{grid-template-columns:1fr}
+  .s1{width:100px;height:100px;font-size:13px;top:10px;right:10px}.s2{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .formats,.evgrid,.quotes,.steps,.vals{grid-template-columns:1fr}.fmt:nth-child(n){grid-column:auto}
+  .team{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tl div{border-right:0;border-bottom:var(--b)}
+  .ep{grid-template-columns:1fr}.ep .ph{border-right:0;border-bottom:var(--b);min-height:200px}.ep .play{margin:0 0 20px 20px;width:64px;height:64px}
+  .ep>div:nth-child(2){padding:0 20px}
+  .nextcard{grid-template-columns:1fr}.nextcard .ph{height:160px;border-right:0;border-bottom:var(--b)}
+  .join{padding:28px}.fg{grid-template-columns:1fr}.facts{position:static}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}.s1{top:auto;bottom:24px;right:16px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const header=()=>`<header><div class="wrap hd">
+  <a class="logo" href="#/"><i>FR</i><span>French AI<br>Talents</span></a>
+  <nav class="links">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
+  <div class="right"><div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div><a class="btn" href="${FAT.link("join")}">${t("cta_join_short")} ↗</a><button class="burger" data-menu>☰</button></div>
+</div></header>`;
+const footer=()=>`<footer><div class="wrap"><h2>${L({fr:"On se voit<br>en vrai ?",en:"See you<br>IRL?"})}</h2>
+<div class="fg" style="margin-top:40px"><div><p style="max-width:420px;opacity:.8">${L(FAT.text.mission)}</p><a class="btn" style="margin-top:20px" href="${FAT.whatsapp}">${t("cta_join")} ↗</a></div>
+<div>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div>
+<div><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="${FAT.socials.discord}">Discord</a><a href="mailto:${FAT.email}">${FAT.email}</a></div></div>
+<p style="margin-top:40px;opacity:.6;font-size:14px">© 2026 French AI Talents · ${t("made_in")} · ${t("legal")} · ${t("privacy")}</p></div></footer>`;
+const marq=(words,cls="")=>`<div class="marq ${cls}"><div>${[...words,...words,...words,...words].map(w=>`<span>${w} ✸</span>`).join("")}</div></div>`;
+const evCard=e=>`<a class="ev box" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,700,440)}" alt=""><div class="date">${e.date?FAT.evDay(e):"~15"}<small>${FAT.evMonth(e)}</small></div></div><div class="c"><span class="tag c-${e.type}">${FAT.type(e.type)}</span><h3>${L(e.title)}</h3><p>${FAT.evPlace(e)}</p></div></a>`;
+const join=()=>`<div class="join box" data-reveal><div><span class="tag">${t("cta_free")}</span><h2 style="margin:16px 0">${L({fr:"Rejoins la bande.",en:"Join the gang."})}</h2><p style="font-size:20px;margin-bottom:26px">${L({fr:"200+ passionnés d'IA, un groupe WhatsApp, zéro prise de tête.",en:"200+ AI enthusiasts, one WhatsApp group, zero hassle."})}</p><a class="btn red" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div><div class="qr">${FAT.qr()}<p style="text-align:center;font-weight:700;margin-top:8px">${t("scan")}</p></div></div>`;
+
+const views={
+home(){const n=FAT.next();return `
+<section class="hero"><div class="wrap">
+  <div class="sticker s1">${L({fr:"100%<br>gratuit",en:"100%<br>free"})}</div><div class="sticker s2">200+<br>${t("members")}</div>
+  <h1 data-reveal>${L({fr:`L'<span class="bl">IA</span>, mais<br><span class="hl">en vrai.</span>`,en:`<span class="bl">AI</span>, but<br><span class="hl">IRL.</span>`})}</h1>
+  <div class="row"><div data-reveal><p class="big">${L(FAT.text.pitch)}</p><div style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap"><a class="btn red" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn white" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
+  <a class="nextcard box" href="${FAT.link("event",n.id)}" data-reveal><div class="ph"><img src="${img(n.photo,400,400)}" alt=""></div><div class="c"><span class="tag" style="color:var(--k)">⚡ ${t("next_event")}</span><h3>${L(n.title)}</h3><p>${FAT.evDate(n)} · ${FAT.evPlace(n)}</p><p style="margin-top:10px;font-weight:700">${L({fr:`Dans ~${FAT.daysUntil(n)} jours →`,en:`In ~${FAT.daysUntil(n)} days →`})}</p></div></a></div>
+</div></section>
+<div class="tricolor"></div>
+${marq(L({fr:["Afterworks","Run club","Escalade","Paddle","Podcast","Made in France"],en:["Afterworks","Run club","Climbing","Paddle","Podcast","Made in France"]}))}
+<section class="sec"><div class="wrap"><div class="stats">${FAT.stats.map(s=>`<div class="stat box" data-reveal><b><span data-count="${s.value}">0</span>${s.suffix}</b>${t(s.key)}</div>`).join("")}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sh"><h2>${L({fr:"Ce qu'on<br>fait ensemble",en:"What we<br>do together"})}</h2><a class="btn white" href="${FAT.link("events")}">${t("see_all")} →</a></div>
+<div class="formats">${FAT.formats.map(f=>`<div class="fmt box c-${f.type}" data-reveal><div class="ph"><img src="${img(f.photo,700,400)}" alt=""></div><div class="c"><span class="tag" style="color:var(--k)">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div></div>`).join("")}</div></div></section>
+<section class="sec" style="background:var(--pink);border-top:var(--b);border-bottom:var(--b)"><div class="wrap"><div class="sh"><h2>${t("upcoming")}</h2></div><div class="evgrid">${FAT.upcoming().slice(0,3).map(evCard).join("")}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sh"><h2>${L({fr:"Pourquoi<br>on existe",en:"Why<br>we exist"})}</h2></div>
+<div class="box" style="padding:40px;background:var(--blue);color:#fff" data-reveal><p style="font:400 clamp(26px,3.4vw,46px)/1.1 'Archivo Black';text-transform:uppercase">${L(FAT.text.mission)}</p></div></div></section>
+${marq(L({fr:["Ouvert à tous","Sans diplôme","Fierté française","Hors écran"],en:["Open to all","No degree needed","French pride","Off screen"]}),"alt")}
+<section class="sec"><div class="wrap"><div class="sh"><h2>${t("testimonials")}</h2></div><div class="quotes">${FAT.testimonials.map(x=>`<div class="quote box" data-reveal><p>“${L(x.quote)}”</p><div class="who"><img src="${img(x.photo,120,120)}" alt=""><div><b>${x.name}</b><br>${L(x.role)}</div></div></div>`).join("")}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sh"><h2>${L({fr:"Le podcast",en:"The podcast"})}</h2><a class="btn white" href="${FAT.link("podcast")}">${t("see_all")} →</a></div>
+<div class="evgrid">${FAT.episodes.map(e=>`<a class="ev box" href="${FAT.link("podcast")}" data-reveal><div class="ph"><img src="${img(e.photo,600,440)}" alt=""><div class="date">#${e.n}<small>${e.duration} min</small></div></div><div class="c"><span class="tag c-podcast">${e.guest}</span><h3>${L(e.title)}</h3></div></a>`).join("")}</div></div></section>
+<section style="padding:20px 0 30px"><p class="wrap" style="font-weight:700;margin-bottom:12px">${t("partners")} ↓</p>${marq(FAT.partners)}</section>
+<section class="sec"><div class="wrap">${join()}</div></section>`;},
+events(){return `<div class="wrap" style="padding-top:50px">
+<h1 style="font-size:clamp(60px,11vw,160px)" data-reveal>${L({fr:"Agenda",en:"Agenda"})}<span style="color:var(--red)">.</span></h1>
+<p style="font-size:22px;margin:16px 0 40px;max-width:640px">${L({fr:"Tous nos événements, passés et à venir. Clique pour les détails, inscris-toi sur le WhatsApp.",en:"All our events, past and upcoming. Click for details, sign up on WhatsApp."})}</p>
+<div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal box"><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<div class="wd">${d}</div>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];const tb=d.inMonth&&d.tbc.length;return e?`<a class="d has" href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}<span>${FAT.types[e.type].emoji}</span></a>`:`<div class="d ${d.inMonth?"":"out"} ${tb?"tbc":""}">${d.d}</div>`}).join("")}</div>
+<div class="leg"><span><i style="background:var(--red)"></i>${L({fr:"Événement",en:"Event"})}</span><span><i style="background:repeating-linear-gradient(45deg,var(--green) 0 3px,#fff 3px 6px)"></i>${L({fr:"Paddle (date à confirmer)",en:"Paddle (date TBC)"})}</span></div></div>`}).join("")}</div>
+<div data-filter-group="#evs"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.types[k].emoji} ${FAT.type(k)}</button>`).join("")}</div></div>
+<div id="evs"><h2 style="font-size:48px;margin:20px 0">${t("upcoming")}</h2><div class="evgrid">${FAT.upcoming().map(evCard).join("")}</div>
+<h2 style="font-size:48px;margin:60px 0 20px">${t("past")}</h2><div class="evgrid">${FAT.past().map(evCard).join("")}</div></div></div>`;},
+event(id){const e=FAT.event(id)||FAT.next(),up=e.status==="upcoming";return `<div class="wrap"><div class="detail">
+<div><a class="btn white" href="${FAT.link("events")}">← ${t("back")}</a>
+<div class="poster box c-${e.type}" style="margin-top:24px"><span class="tag" style="color:var(--k)">${FAT.types[e.type].emoji} ${FAT.type(e.type)}</span><h1>${L(e.title)}</h1><p style="font-size:22px;font-weight:700">${L(e.short)}</p><div class="ph"><img src="${img(e.photo,1200,700)}" alt=""></div></div>
+<h2 style="font-size:44px;margin:50px 0 18px">${L({fr:"Le plan",en:"The plan"})}</h2><p style="font-size:20px">${L(e.desc)}</p>
+${e.program?`<h2 style="font-size:44px;margin:50px 0 18px">${t("program")}</h2><ul class="prog">${e.program.map(p=>`<li><b>${p.t}</b>${L(p)}</li>`).join("")}</ul>`:""}
+${e.bring?`<h2 style="font-size:44px;margin:50px 0 18px">${t("bring")}</h2><div class="bring">${L(e.bring).map(b=>`<span>${b}</span>`).join("")}</div>`:""}
+${e.attendees?`<div class="box" style="margin-top:40px;padding:26px;background:var(--yel)"><b style="font:400 60px 'Archivo Black'">${e.attendees}</b> ${t("participants")}</div>`:""}
+</div>
+<aside class="facts box"><h3 style="font-size:28px;margin-bottom:10px">${L({fr:"Infos",en:"Info"})}</h3>
+<div><b>${t("when")}</b><span>${FAT.evDate(e)}</span></div><div><b>${t("time")}</b><span>${e.time}</span></div><div><b>${t("where")}</b><span>${FAT.evPlace(e)}</span></div><div><b>${t("level")}</b><span>${L(e.level)}</span></div><div><b>${t("price")}</b><span>${t("free")}</span></div>${e.spots?`<div><b>${t("spots")}</b><span>${e.spots}</span></div>`:""}
+${up?`<a class="btn red" style="width:100%;justify-content:center;margin-top:22px" href="${FAT.whatsapp}" target="_blank">${t("register")} ↗</a><p style="font-size:14px;margin-top:12px">${t("register_note")}</p>`:""}
+<div style="height:180px;border:var(--b);margin-top:22px"><img src="${img(e.photo2,600,400)}" alt=""></div></aside></div>
+<h2 style="font-size:48px;margin:30px 0 24px">${t("other_events")}</h2><div class="evgrid">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(evCard).join("")}</div></div>`;},
+podcast(){return `<div class="wrap" style="padding-top:50px">
+<h1 style="font-size:clamp(60px,11vw,160px)">${L({fr:"Pod<span style='color:var(--red)'>cast</span>",en:"Pod<span style='color:var(--red)'>cast</span>"})} 🎙️</h1>
+<p style="font-size:22px;margin:16px 0 40px;max-width:700px">${L({fr:"Des fondateurs et dirigeants de l'IA française, sans langue de bois. Une question de la communauté dans chaque épisode.",en:"French AI founders and executives, no spin. A community question in every episode."})}</p>
+<div class="eps">${FAT.episodes.map((e,i)=>`<div class="ep box" style="background:${["var(--yel)","#fff","var(--green)"][i]}" data-reveal><div class="ph"><img src="${img(e.photo,500,500)}" alt=""></div><div><span class="tag">EP ${String(e.n).padStart(2,"0")} · ${e.duration} min · ${FAT.fmt(e.date)}</span><h3>${L(e.title)}</h3><p><b>${e.guest}</b>, ${L(e.role)}</p><p style="margin-top:8px">${L(e.text)}</p><div style="display:flex;gap:10px;margin:16px 0 20px;flex-wrap:wrap"><a class="btn red" href="#">YouTube</a><a class="btn green" href="#">Spotify</a></div></div><a class="play" href="#">▶</a></div>`).join("")}</div>
+<div class="box" style="margin-top:50px;padding:36px;background:var(--blue);color:#fff"><h2 style="font-size:40px">Golden Tickets 🎟️</h2><p style="font-size:20px;margin-top:12px;max-width:720px">${L({fr:"À chaque épisode, des places pour visiter les bureaux de l'invité(e), petit-déjeuner compris. Tirage au sort sur le WhatsApp.",en:"Every episode, a few spots to visit the guest's offices, breakfast included. Draw on WhatsApp."})}</p></div></div>`;},
+about(){return `<div class="wrap" style="padding-top:50px">
+<h1 style="font-size:clamp(56px,10vw,150px)">${L({fr:"Nous, c'est<br><span style='color:var(--blue)'>vous.</span>",en:"We are<br><span style='color:var(--blue)'>you.</span>"})}</h1>
+<div class="box" style="padding:36px;margin:40px 0;background:var(--yel)"><p style="font-size:22px">${L(FAT.text.story)}</p></div>
+<div class="sh" style="margin-top:80px"><h2>${t("values")}</h2></div><div class="vals">${FAT.values.map((v,i)=>`<div class="val box" style="background:${["var(--pink)","var(--green)","var(--blue)","var(--yel)"][i]};${i==2?"color:#fff":""}" data-reveal><div class="i">${v.icon}</div><h3 style="font-size:24px;margin-bottom:8px">${L(v.title)}</h3><p>${L(v.text)}</p></div>`).join("")}</div>
+<div class="sh" style="margin-top:80px"><h2>${t("team")}</h2></div><div class="team">${FAT.team.map(m=>`<a class="mem box" href="${m.linkedin}" data-reveal><div class="ph"><img src="${img(m.photo,400,400)}" alt=""></div><div class="c"><h3>${m.name}</h3><span class="tag c-run">${L(m.role)}</span><p style="font-size:15px;margin-top:8px">${L(m.bio)}</p></div></a>`).join("")}<a class="mem box" href="${FAT.link("contact")}" style="background:var(--red);color:#fff" data-reveal><div class="ph" style="display:grid;place-items:center;font:400 90px 'Archivo Black'">?</div><div class="c"><h3>${t("you")}</h3><p style="font-size:15px;margin-top:8px">${t("you_role")}</p></div></a></div>
+<div class="sh" style="margin-top:80px"><h2>${t("history")}</h2></div><div class="tl">${FAT.timeline.map(x=>`<div><b>${L(x.date)}</b>${L(x.text)}</div>`).join("")}</div></div>`;},
+join(){return `<div class="wrap" style="padding-top:50px">
+<h1 style="font-size:clamp(56px,10vw,150px)">${L({fr:"3 étapes.<br><span class='hl' style='background:var(--yel);border:3px solid;padding:0 .1em'>0 €.</span>",en:"3 steps.<br><span style='background:var(--yel);border:3px solid;padding:0 .1em'>€0.</span>"})}</h1>
+<div class="steps" style="margin:50px 0">${FAT.steps.map((s,i)=>`<div class="step box" data-reveal><div class="n">${i+1}</div><h3 style="font-size:28px;margin-bottom:8px">${L(s.title)}</h3><p>${L(s.text)}</p></div>`).join("")}</div>
+${join()}<div class="sh" style="margin-top:80px"><h2>FAQ</h2></div>${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</div>`;},
+contact(){return `<div class="wrap" style="padding-top:50px"><div class="detail" style="padding-top:0">
+<div><h1 style="font-size:clamp(56px,9vw,130px)">${L({fr:"Dis<br>coucou 👋",en:"Say<br>hi 👋"})}</h1><p style="font-size:22px;margin:20px 0">${L({fr:"Une idée d'événement, un partenariat, une question ? On répond vite.",en:"An event idea, a partnership, a question? We reply fast."})}</p>
+<div class="box" style="padding:24px;background:var(--green);margin-top:30px"><b>E-mail</b><p style="font-size:22px;font-weight:700">${FAT.email}</p><b style="display:block;margin-top:14px">${t("where")}</b><p>Paris, France 🇫🇷</p></div></div>
+<form class="form box"><label>${t("form_name")}<input required></label><label>${t("form_email")}<input type="email" required></label><label>${t("form_subject")}<select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label>${t("form_msg")}<textarea rows="5"></textarea></label><button class="btn red">${t("form_send")} ↗</button><p class="thanks" data-thanks hidden>${t("form_thanks")}</p></form></div></div>`;}
+};
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();});
+</script>
+</body>
+</html>

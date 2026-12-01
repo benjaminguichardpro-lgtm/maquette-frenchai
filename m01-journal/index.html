@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French AI Talents · Le Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EEE3;--ink:#151413;--mute:#6b665e;--red:#C8201A;--rule:#151413;--soft:#e6dfd0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:"Playfair Display",serif}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:500}
+.rule{border-top:1px solid var(--rule)}
+.rule2{border-top:3px double var(--rule)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:14px 22px;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+/* masthead */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:16px}
+.lang button{background:none;border:0;font:inherit;cursor:pointer;color:var(--mute);padding:0 4px}
+.lang button.is-active{color:var(--ink);text-decoration:underline}
+.mast{text-align:center;padding:18px 0 10px}
+.mast h1{font:900 clamp(44px,9.4vw,132px)/.9 "Playfair Display",serif;letter-spacing:-.02em}
+.mast h1 em{font-weight:400;color:var(--red)}
+.mast .sub{display:flex;justify-content:space-between;margin-top:14px;padding:8px 0;border-top:1px solid;border-bottom:1px solid}
+nav.main{display:flex;justify-content:center;gap:34px;padding:12px 0;border-bottom:3px double var(--rule);flex-wrap:wrap}
+nav.main a{font:600 15px "Source Serif 4";font-style:italic}
+nav.main a.active,nav.main a:hover{color:var(--red)}
+.burger{display:none}
+/* layout */
+.sec{padding:48px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-top:3px double var(--rule);padding-top:12px;margin-bottom:28px;gap:12px}
+.sec-head h2{font:900 34px/1 "Playfair Display";letter-spacing:-.01em}
+.sec-head h2 em{font-weight:400;color:var(--red)}
+.une{display:grid;grid-template-columns:2.1fr 1fr;gap:0}
+.une>div{padding:28px 0}
+.une .lead{padding-right:32px;border-right:1px solid var(--rule)}
+.une .side{padding-left:28px}
+.lead h2{font:900 clamp(40px,6vw,84px)/.95 "Playfair Display";letter-spacing:-.02em;margin:10px 0 16px}
+.lead h2 em{font-weight:400}
+.stand{font:italic 22px/1.45 "Source Serif 4";color:#2c2a27;max-width:640px}
+.byline{margin:18px 0;display:flex;gap:18px;color:var(--mute)}
+.fig{position:relative;aspect-ratio:16/9;overflow:hidden;margin-top:20px}
+.fig img{transition:transform 1.2s}
+.fig:hover img{transform:scale(1.04)}
+figcaption{font:italic 14px "Source Serif 4";color:var(--mute);margin-top:8px}
+.brief{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:64px 1fr;gap:16px}
+.brief:first-of-type{padding-top:0}
+.brief .d{font:900 40px/1 "Playfair Display";text-align:center}
+.brief .d small{display:block;font:500 11px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.brief h3{font:700 20px/1.2 "Playfair Display";margin:4px 0}
+.brief:hover h3{color:var(--red)}
+.countdown{background:var(--ink);color:var(--paper);padding:22px;margin-top:22px;text-align:center}
+.countdown b{display:block;font:900 72px/1 "Playfair Display";color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid;border-bottom:1px solid}
+.stats div{padding:26px 20px;border-right:1px solid}
+.stats div:last-child{border-right:0}
+.stats b{font:900 64px/1 "Playfair Display";display:block}
+.edito{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.edito .q{font:italic 400 38px/1.15 "Playfair Display";border-left:3px solid var(--red);padding-left:22px}
+.cols{column-count:2;column-gap:36px;column-rule:1px solid var(--soft)}
+.cols p+p{margin-top:14px}
+.drop:first-letter{float:left;font:900 86px/.8 "Playfair Display";padding:8px 10px 0 0;color:var(--red)}
+.rubs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid}
+.rub{padding:20px 18px 24px;border-right:1px solid;border-bottom:1px solid;display:flex;flex-direction:column;gap:10px}
+.rub:last-child{border-right:0}
+.rub .ph{aspect-ratio:4/5;overflow:hidden}
+.rub h3{font:700 24px "Playfair Display"}
+.rub p{font-size:15px;line-height:1.5;color:#33302b}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.letter{padding-top:16px;border-top:1px solid}
+.letter p{font:italic 19px/1.5 "Source Serif 4"}
+.letter p:before{content:"« "}.letter p:after{content:" »"}
+.letter .who{margin-top:14px;display:flex;align-items:center;gap:12px}
+.letter .who img{width:42px;height:42px;border-radius:50%}
+.ep{display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center;padding:20px 0;border-bottom:1px solid}
+.ep .n{font:900 56px/1 "Playfair Display";color:var(--red)}
+.ep h3{font:700 26px/1.15 "Playfair Display"}
+.play{width:54px;height:54px;border-radius:50%;border:1px solid;display:grid;place-items:center;font-size:18px;transition:.2s}
+.ep:hover .play{background:var(--ink);color:var(--paper)}
+.ticker{overflow:hidden;border-top:1px solid;border-bottom:1px solid;padding:16px 0;white-space:nowrap}
+.ticker div{display:inline-flex;gap:64px;animation:tick 40s linear infinite;font:italic 700 28px "Playfair Display"}
+.ticker span:after{content:"✦";margin-left:64px;color:var(--red);font-style:normal;font-size:18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.coupon{border:2px dashed var(--ink);padding:36px;display:grid;grid-template-columns:1fr 170px;gap:36px;align-items:center;position:relative;background:#fbf8f1}
+.coupon:before{content:"✂";position:absolute;top:-16px;left:30px;background:var(--paper);padding:0 8px;font-size:22px}
+.coupon h2{font:900 44px/1 "Playfair Display";margin:8px 0 12px}
+.coupon .qr svg{width:100%;display:block}
+details{border-bottom:1px solid;padding:16px 0}
+summary{cursor:pointer;font:700 21px "Playfair Display";list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--red)}
+details[open] summary:after{content:"−"}
+details p{margin-top:10px;color:#3a3732}
+/* agenda */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{background:none;border:1px solid;padding:8px 14px;font:500 12px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.filters button.is-active{background:var(--ink);color:var(--paper)}
+.cal{border:1px solid;margin-bottom:28px}
+.cal h3{font:900 24px "Playfair Display";padding:12px 16px;border-bottom:1px solid;text-transform:capitalize}
+.cal table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{font:500 11px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.1em;padding:8px;border-bottom:1px solid;text-align:left}
+.cal td{height:84px;vertical-align:top;padding:6px 8px;border-right:1px solid var(--soft);border-bottom:1px solid var(--soft);font:600 15px "Playfair Display"}
+.cal td.out{color:#bbb3a4}
+.cal td a{display:block;margin-top:4px;background:var(--red);color:#fff;font:500 10px/1.3 "IBM Plex Mono";padding:3px 5px;text-transform:uppercase}
+.cal td.tbc{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(200,32,26,.09) 6px 12px)}
+.cal td.tbc:first-letter{color:var(--red)}
+.calgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.evrow{display:grid;grid-template-columns:120px 220px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid}
+.evrow .ph{aspect-ratio:4/3;overflow:hidden}
+.evrow h3{font:700 28px/1.1 "Playfair Display"}
+.evrow:hover h3{color:var(--red)}
+.evrow .d{font:900 28px/1 "Playfair Display"}
+/* article */
+.art{display:grid;grid-template-columns:1fr 320px;gap:48px;padding-top:36px}
+.art h1{font:900 clamp(44px,7vw,96px)/.95 "Playfair Display";letter-spacing:-.02em;margin:14px 0 18px}
+.info{border:1px solid;padding:22px;position:sticky;top:20px;align-self:start;background:#fbf8f1}
+.info dl{display:grid;gap:12px;margin:14px 0 20px}
+.info dt{font:500 11px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.info dd{font:600 17px "Source Serif 4"}
+.prog li{list-style:none;display:grid;grid-template-columns:70px 1fr;padding:12px 0;border-bottom:1px dotted}
+.prog b{font-family:"IBM Plex Mono";color:var(--red)}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.team .ph{aspect-ratio:3/4;overflow:hidden;margin-bottom:10px}
+.team h3{font:700 20px "Playfair Display"}
+.team .you{border:1px dashed;display:grid;place-items:center;aspect-ratio:3/4;font:italic 400 40px "Playfair Display";color:var(--red);margin-bottom:10px}
+.chrono li{list-style:none;display:grid;grid-template-columns:140px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--soft)}
+.chrono b{font:900 22px "Playfair Display"}
+.form{display:grid;gap:18px;max-width:720px}
+.form label{display:grid;gap:6px}
+.form input,.form textarea,.form select{background:transparent;border:0;border-bottom:1px solid;padding:10px 0;font:20px "Source Serif 4";color:var(--ink);outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--red)}
+.thanks{background:var(--ink);color:var(--paper);padding:14px 18px;font-style:italic}
+footer{margin-top:60px;border-top:3px double var(--rule);padding:30px 0 40px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.fgrid h4{font:900 30px/1 "Playfair Display"}
+.fgrid a{display:block;padding:3px 0}
+.fgrid a:hover{color:var(--red)}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:1s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:900px){
+  .wrap{padding:0 18px}
+  .une,.edito,.art,.calgrid,.coupon{grid-template-columns:1fr}
+  .une .lead{padding-right:0;border-right:0}.une .side{padding-left:0}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid}
+  .cols{column-count:1}
+  .rubs{grid-template-columns:1fr 1fr}.letters{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+  .evrow{grid-template-columns:80px 1fr;}.evrow .ph,.evrow .go{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .mast .sub span:nth-child(2){display:none}
+  nav.main{gap:16px 22px}
+  .ep{grid-template-columns:60px 1fr}.ep .play{display:none}.ep .n{font-size:40px}
+  .info{position:static}
+  .cal td{height:58px;font-size:13px;padding:4px}.cal td a{font-size:0;height:8px;padding:0;border-radius:4px}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const issue=()=>`${new Date(2026,11,1).toLocaleDateString(FAT.lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}`;
+
+const header=()=>`
+<div class="wrap">
+  <div class="topbar mono"><span>${issue()}</span><span class="lang"><button data-lang="fr">FR</button>/<button data-lang="en">EN</button></span></div>
+  <div class="mast">
+    <a href="#/"><h1>French <em>AI</em> Talents</h1></a>
+    <div class="sub mono"><span>${L({fr:"N° 12 · Édition de Paris",en:"No. 12 · Paris edition"})}</span><span>${L(FAT.text.tagline)}</span><span>${L({fr:"Gratuit, toujours",en:"Free, always"})}</span></div>
+  </div>
+  <nav class="main">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}<a href="${FAT.link("join")}" style="color:var(--red)">→ ${t("nav_join")}</a></nav>
+</div>`;
+
+const footer=()=>`
+<footer><div class="wrap fgrid">
+  <div><h4>French <em style="font-weight:400;color:var(--red)">AI</em> Talents</h4><p style="margin-top:12px;max-width:340px;color:var(--mute)">${L(FAT.text.mission)}</p></div>
+  <div class="mono">${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div>
+  <div class="mono"><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="${FAT.socials.discord}">Discord</a><a href="#">Spotify</a></div>
+  <div class="mono"><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><a href="#">${t("privacy")}</a><p style="margin-top:10px;color:var(--mute)">© 2026 · ${t("made_in")}</p></div>
+</div></footer>`;
+
+const sec=(title,more)=>`<div class="sec-head" data-reveal><h2>${title}</h2>${more||""}</div>`;
+const brief=e=>`<a class="brief" href="${FAT.link("event",e.id)}"><div class="d">${e.date?FAT.evDay(e):"~15"}<small>${FAT.evMonth(e)}</small></div><div><span class="kicker">${FAT.type(e.type)}</span><h3>${L(e.title)}</h3><span style="color:var(--mute);font-size:15px">${FAT.evPlace(e)}</span></div></a>`;
+
+const coupon=()=>`
+<div class="coupon" data-reveal>
+  <div><span class="kicker">${L({fr:"Bulletin d'adhésion",en:"Membership slip"})}</span>
+  <h2>${L({fr:"Abonnement gratuit,<br><em style='font-weight:400'>à vie.</em>",en:"Free membership,<br><em style='font-weight:400'>for life.</em>"})}</h2>
+  <p style="max-width:520px;margin-bottom:20px">${L({fr:"Pas de formulaire, pas de cotisation. Rejoins le groupe WhatsApp et tu reçois toutes les invitations.",en:"No form, no fee. Join the WhatsApp group and get every invitation."})}</p>
+  <a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} →</a></div>
+  <div class="qr">${FAT.qr("#151413","#fbf8f1")}<p class="mono" style="text-align:center;margin-top:8px">${t("scan")}</p></div>
+</div>`;
+
+const views={
+home(){
+  const n=FAT.next();
+  return `<div class="wrap">
+  <section class="une">
+    <div class="lead" data-reveal>
+      <span class="kicker">${L({fr:"À la une · ",en:"Front page · "})}${t("next_event")}</span>
+      <h2>${L({fr:"Les passionnés d'IA prennent <em>la Seine.</em>",en:"AI enthusiasts take <em>the Seine.</em>"})}</h2>
+      <p class="stand">${L({fr:"Mi-décembre, la communauté troque ses claviers contre des pagaies pour son tout premier paddle. Inscriptions ouvertes sur le WhatsApp.",en:"In mid-December, the community swaps keyboards for paddles for its very first paddle session. Sign-ups open on WhatsApp."})}</p>
+      <div class="byline mono"><span>${FAT.evDate(n)}</span><span>${t("place_tbc")}</span><span>${t("free")}</span></div>
+      <a class="btn" href="${FAT.link("event",n.id)}">${L({fr:"Lire la suite",en:"Read more"})} →</a>
+      <figure class="fig"><img src="${img(n.photo,1400,800)}" alt=""></figure>
+      <figcaption>${L({fr:"Photo d'illustration. Les vraies arrivent après l'événement.",en:"Illustration photo. The real ones come after the event."})}</figcaption>
+    </div>
+    <aside class="side" data-reveal>
+      <span class="kicker">${L({fr:"L'agenda",en:"The agenda"})}</span>
+      <div style="margin-top:14px">${FAT.upcoming().map(brief).join("")}</div>
+      <div class="countdown"><span class="mono">${L({fr:"Prochain départ dans environ",en:"Next event in about"})}</span><b>${FAT.daysUntil(n)}</b><span class="mono">${t("days")}</span></div>
+      <a class="btn ghost" style="margin-top:16px;width:100%;justify-content:center" href="${FAT.link("events")}">${t("see_events")}</a>
+    </aside>
+  </section>
+  <section class="stats" data-reveal>${FAT.stats.map(s=>`<div><b><span data-count="${s.value}">0</span>${s.suffix}</b><span class="mono">${t(s.key)}</span></div>`).join("")}</section>
+  <section class="sec">${sec(L({fr:"L'<em>édito</em>",en:"The <em>editorial</em>"}))}
+    <div class="edito"><p class="q" data-reveal>${L(FAT.text.ambition)}</p>
+    <div class="cols" data-reveal><p class="drop">${L(FAT.text.pitch)}</p><p>${L(FAT.text.mission)}</p><p>${L({fr:"Notre promesse est simple : des rencontres en vrai, régulières, gratuites, et toujours ouvertes à celles et ceux qui débutent. Bienvenue au club.",en:"Our promise is simple: real-life meetups, regular, free, and always open to beginners. Welcome to the club."})}</p><p class="mono" style="margin-top:18px">— ${L({fr:"Le bureau",en:"The board"})}</p></div></div>
+  </section>
+  <section class="sec">${sec(L({fr:"Nos <em>rubriques</em>",en:"Our <em>sections</em>"}),`<span class="mono">${L({fr:"5 formats",en:"5 formats"})}</span>`)}
+    <div class="rubs">${FAT.formats.map(f=>`<div class="rub" data-reveal><div class="ph"><img src="${img(f.photo,500,620)}" alt=""></div><span class="kicker">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div>`).join("")}</div>
+  </section>
+  <section class="sec">${sec(L({fr:"À <em>écouter</em>",en:"Worth <em>a listen</em>"}),`<a class="mono" href="${FAT.link("podcast")}">${t("see_all")} →</a>`)}
+    ${FAT.episodes.map(e=>`<a class="ep" href="${FAT.link("podcast")}" data-reveal><span class="n">${String(e.n).padStart(2,"0")}</span><div><span class="kicker">${e.guest} · ${L(e.role)}</span><h3>${L(e.title)}</h3></div><span class="play">▶</span></a>`).join("")}
+  </section>
+  <section class="sec">${sec(L({fr:"Courrier des <em>lecteurs</em>",en:"Letters <em>from readers</em>"}))}
+    <div class="letters">${FAT.testimonials.map(x=>`<div class="letter" data-reveal><p>${L(x.quote)}</p><div class="who"><img src="${img(x.photo,120,120)}" alt=""><div><b>${x.name}</b><br><span class="mono">${L(x.role)}</span></div></div></div>`).join("")}</div>
+  </section>
+  <section class="sec" style="padding-top:0"><p class="mono" style="margin-bottom:10px">${t("partners")}</p><div class="ticker"><div>${[...FAT.partners,...FAT.partners].map(p=>`<span>${p}</span>`).join("")}</div></div></section>
+  <section class="sec">${coupon()}</section>
+  </div>`;
+},
+events(){
+  const ev=(e)=>`<a class="evrow" data-type="${e.type}" href="${FAT.link("event",e.id)}"><div class="d">${e.date?FAT.evDay(e):"~15"} <span class="mono">${FAT.evMonth(e)}</span></div><div class="ph"><img src="${img(e.photo,400,300)}" alt=""></div><div><span class="kicker">${FAT.type(e.type)} · ${FAT.evPlace(e)}</span><h3>${L(e.title)}</h3><p style="color:var(--mute)">${L(e.short)}</p></div><span class="go mono">${t("see_event")} →</span></a>`;
+  return `<div class="wrap" style="padding-top:36px">
+  <span class="kicker">${L({fr:"Le cahier",en:"The section"})}</span><h1 class="disp" style="font:900 clamp(48px,8vw,110px)/.95 'Playfair Display';margin:10px 0 30px">${L({fr:"L'agenda <em style='font-weight:400;color:var(--red)'>des sorties</em>",en:"What's <em style='font-weight:400;color:var(--red)'>on</em>"})}</h1>
+  ${sec(t("calendar"))}
+  <div class="calgrid">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal"><h3>${c.title}</h3><table><tr>${c.weekdays.map(d=>`<th>${d}</th>`).join("")}</tr>${c.weeks.map(w=>`<tr>${w.map(d=>`<td class="${d.inMonth?"":"out"} ${d.tbc.length&&d.inMonth?"tbc":""}">${d.d}${d.inMonth?d.events.map(e=>`<a href="${FAT.link("event",e.id)}">${FAT.type(e.type)}</a>`).join(""):""}</td>`).join("")}</tr>`).join("")}</table></div>`}).join("")}</div>
+  <p class="mono" style="margin:-10px 0 40px;color:var(--red)">▨ ${L({fr:"Zone hachurée : paddle, date exacte à confirmer",en:"Hatched area: paddle, exact date TBC"})}</p>
+  <div data-filter-group="#list"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
+  <div id="list">${sec(t("upcoming"))}${FAT.upcoming().map(ev).join("")}<div style="height:40px"></div>${sec(t("past"))}${FAT.past().map(ev).join("")}</div>
+  </div>`;
+},
+event(id){
+  const e=FAT.event(id)||FAT.next(), up=e.status==="upcoming";
+  return `<div class="wrap"><div class="art">
+  <article>
+    <a class="mono" href="${FAT.link("events")}">← ${t("back")}</a>
+    <p class="kicker" style="margin-top:20px">${FAT.type(e.type)} · ${up?t("upcoming"):t("past")}</p>
+    <h1>${L(e.title)}</h1>
+    <p class="stand">${L(e.short)}</p>
+    <div class="byline mono"><span>${FAT.evDate(e)}</span><span>${FAT.evPlace(e)}</span></div>
+    <figure class="fig"><img src="${img(e.photo,1400,800)}" alt=""></figure>
+    <div class="cols" style="margin-top:30px"><p class="drop">${L(e.desc)}</p>${e.attendees?`<p><b>${e.attendees} ${t("participants")}</b>. ${L({fr:"Merci à toutes et à tous d'être venus.",en:"Thanks to everyone who came."})}</p>`:""}</div>
+    ${e.program?`${sec(t("program"))}<ul class="prog">${e.program.map(p=>`<li><b>${p.t}</b><span>${L(p)}</span></li>`).join("")}</ul>`:""}
+    ${e.bring?`<div style="margin-top:36px">${sec(t("bring"))}<p class="stand">${L(e.bring).join(" · ")}</p></div>`:""}
+    <div style="margin-top:36px">${sec(t("photos"))}<div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;height:340px"><img src="${img(e.photo2,900,600)}" alt=""><img src="${img("friends",600,600)}" alt=""></div></div>
+  </article>
+  <aside class="info"><span class="kicker">${L({fr:"Infos pratiques",en:"Practical info"})}</span>
+    <dl><div><dt>${t("when")}</dt><dd>${FAT.evDate(e)}${e.date?"":` (${t("tbc").toLowerCase()})`}</dd></div><div><dt>${t("time")}</dt><dd>${e.time}</dd></div><div><dt>${t("where")}</dt><dd>${FAT.evPlace(e)}</dd></div><div><dt>${t("level")}</dt><dd>${L(e.level)}</dd></div><div><dt>${t("price")}</dt><dd>${t("free")}</dd></div>${e.spots?`<div><dt>${t("spots")}</dt><dd>${e.spots}</dd></div>`:""}</dl>
+    ${up?`<a class="btn" style="width:100%;justify-content:center" href="${FAT.whatsapp}" target="_blank">${t("register")} →</a><p style="font-size:14px;color:var(--mute);margin-top:10px">${t("register_note")}</p>`:`<p class="mono">${L({fr:"Événement terminé",en:"Event over"})}</p>`}
+  </aside></div>
+  <section class="sec">${sec(t("other_events"))}${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(brief).join("")}</section></div>`;
+},
+podcast(){
+  return `<div class="wrap" style="padding-top:36px">
+  <span class="kicker">${L({fr:"Les entretiens",en:"The interviews"})}</span>
+  <h1 style="font:900 clamp(48px,8vw,110px)/.95 'Playfair Display';margin:10px 0 18px">${L({fr:"Le podcast <em style='font-weight:400;color:var(--red)'>sans filtre</em>",en:"The podcast, <em style='font-weight:400;color:var(--red)'>unfiltered</em>"})}</h1>
+  <p class="stand" style="margin-bottom:40px">${L({fr:"Chaque mois, une fondatrice ou un dirigeant de l'IA française répond aux questions de la communauté. 45 à 60 minutes, enregistrées en public.",en:"Every month, a French AI founder or executive answers the community's questions. 45 to 60 minutes, recorded live."})}</p>
+  ${FAT.episodes.map((e,i)=>`<article class="art" style="border-top:3px double;padding:30px 0;grid-template-columns:260px 1fr" data-reveal>
+    <div><div style="aspect-ratio:3/4;overflow:hidden"><img src="${img(e.photo,500,660)}" alt=""></div></div>
+    <div><span class="kicker">${t("episode")} ${String(e.n).padStart(2,"0")} · ${FAT.fmt(e.date)} · ${e.duration} ${t("minutes")}</span>
+    <h2 style="font:900 clamp(32px,4vw,54px)/1 'Playfair Display';margin:10px 0">${L(e.title)}</h2>
+    <p class="mono" style="margin-bottom:16px">${e.guest} — ${L(e.role)}</p>
+    <p class="stand">${L(e.text)}</p>
+    <p style="margin-top:18px"><b>— ${L({fr:"La question de la communauté",en:"The community's question"})} :</b> <i>${L({fr:"« Par où commencer quand on n'a jamais touché à l'IA ? »",en:"“Where do you start if you've never touched AI?”"})}</i></p>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#">▶ YouTube</a><a class="btn ghost" href="#">Spotify</a></div></div>
+  </article>`).join("")}
+  <section class="sec">${coupon()}</section></div>`;
+},
+about(){
+  return `<div class="wrap" style="padding-top:36px">
+  <span class="kicker">${L({fr:"Qui sommes-nous",en:"Who we are"})}</span>
+  <h1 style="font:900 clamp(48px,8vw,110px)/.95 'Playfair Display';margin:10px 0 30px">${L({fr:"Une asso, <em style='font-weight:400;color:var(--red)'>mille parcours.</em>",en:"One club, <em style='font-weight:400;color:var(--red)'>a thousand paths.</em>"})}</h1>
+  <div class="edito"><p class="q">${L(FAT.text.mission)}</p><div class="cols"><p class="drop">${L(FAT.text.story)}</p></div></div>
+  <section class="sec">${sec(t("values"))}<div class="rubs" style="grid-template-columns:repeat(4,1fr)">${FAT.values.map(v=>`<div class="rub"><span style="font:900 44px 'Playfair Display';color:var(--red)">${v.icon}</span><h3>${L(v.title)}</h3><p>${L(v.text)}</p></div>`).join("")}</div></section>
+  <section class="sec">${sec(L({fr:"La <em>rédaction</em>",en:"The <em>masthead</em>"}))}
+  <div class="team">${FAT.team.map(m=>`<a href="${m.linkedin}" data-reveal><div class="ph"><img src="${img(m.photo,500,660)}" alt=""></div><span class="kicker">${L(m.role)}</span><h3>${m.name}</h3><p style="font-size:15px;color:var(--mute)">${L(m.bio)}</p></a>`).join("")}<a href="${FAT.link("contact")}" data-reveal><div class="you">${t("you")}</div><span class="kicker">${L({fr:"Bénévole",en:"Volunteer"})}</span><p style="font-size:15px;color:var(--mute)">${t("you_role")}</p></a></div></section>
+  <section class="sec">${sec(L({fr:"Chronologie",en:"Timeline"}))}<ul class="chrono">${FAT.timeline.map(x=>`<li><b>${L(x.date)}</b><span>${L(x.text)}</span></li>`).join("")}</ul></section>
+  <section class="stats">${FAT.stats.map(s=>`<div><b><span data-count="${s.value}">0</span>${s.suffix}</b><span class="mono">${t(s.key)}</span></div>`).join("")}</section>
+  </div>`;
+},
+join(){
+  return `<div class="wrap" style="padding-top:36px">
+  <span class="kicker">${t("nav_join")}</span>
+  <h1 style="font:900 clamp(48px,8vw,110px)/.95 'Playfair Display';margin:10px 0 30px">${L({fr:"Trois étapes, <em style='font-weight:400;color:var(--red)'>zéro euro.</em>",en:"Three steps, <em style='font-weight:400;color:var(--red)'>zero euros.</em>"})}</h1>
+  <div class="rubs" style="grid-template-columns:repeat(3,1fr);margin-bottom:48px">${FAT.steps.map((s,i)=>`<div class="rub"><span style="font:900 80px/1 'Playfair Display';color:var(--red)">${i+1}</span><h3>${L(s.title)}</h3><p>${L(s.text)}</p></div>`).join("")}</div>
+  ${coupon()}
+  <section class="sec">${sec(t("faq"))}${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</section></div>`;
+},
+contact(){
+  return `<div class="wrap" style="padding-top:36px"><div class="art" style="grid-template-columns:1.4fr 1fr">
+  <div><span class="kicker">${L({fr:"Courrier",en:"Mailbox"})}</span>
+  <h1>${L({fr:"Écris-nous <em style='font-weight:400;color:var(--red)'>une lettre.</em>",en:"Write us <em style='font-weight:400;color:var(--red)'>a letter.</em>"})}</h1>
+  <form class="form"><label><span class="mono">${t("form_name")}</span><input required></label><label><span class="mono">${t("form_email")}</span><input type="email" required></label><label><span class="mono">${t("form_subject")}</span><select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label><span class="mono">${t("form_msg")}</span><textarea rows="5"></textarea></label><button class="btn" style="justify-self:start">${t("form_send")} →</button><p class="thanks" data-thanks hidden>${t("form_thanks")}</p></form></div>
+  <aside class="info" style="margin-top:80px"><span class="kicker">${L({fr:"Nous trouver",en:"Find us"})}</span><dl><div><dt>E-mail</dt><dd>${FAT.email}</dd></div><div><dt>${t("where")}</dt><dd>Paris, France</dd></div><div><dt>${t("whatsapp_group")}</dt><dd><a href="${FAT.whatsapp}" style="color:var(--red)">${t("cta_join")} →</a></dd></div><div><dt>${t("follow")}</dt><dd>LinkedIn · Instagram · Discord</dd></div></dl></aside>
+  </div></div>`;
+}
+};
+
+FAT.start(r=>{
+  const v=views[r.name]||views.home;
+  document.getElementById("root").innerHTML=header()+`<main>${v(r.id)}</main>`+footer();
+});
+</script>
+</body>
+</html>

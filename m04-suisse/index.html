@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French AI Talents · Grille suisse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0A0A0A;--r:#F2210C;--g:#8a8a8a;--l:#e8e8e8;--bg:#FAFAFA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--k);font:400 16px/1.45 "Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:-.005em}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1440px;margin:0 auto;padding:0 32px}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.lbl{font-size:13px;font-weight:500;color:var(--g)}
+.r{color:var(--r)}
+.line{border-top:1px solid var(--k)}
+header{position:sticky;top:0;z-index:20;background:rgba(250,250,250,.92);backdrop-filter:blur(10px)}
+header .g12{height:64px;align-items:center;font-size:14px;font-weight:500}
+.logo{grid-column:1/4;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo i{width:14px;height:14px;background:var(--r);border-radius:50%}
+nav.n{grid-column:4/10;display:flex;gap:26px}
+nav.n a{position:relative}
+nav.n a sup{font-size:9px;color:var(--g);margin-right:3px}
+nav.n a.active{color:var(--r)}
+.hr{grid-column:10/13;display:flex;justify-content:flex-end;gap:20px;align-items:center}
+.lang button{background:none;border:0;font:inherit;color:var(--g);cursor:pointer;padding:0 3px}
+.lang button.is-active{color:var(--k);text-decoration:underline;text-underline-offset:3px}
+.cta{background:var(--k);color:#fff;padding:9px 16px;border-radius:999px;transition:.2s}
+.cta:hover{background:var(--r)}
+.burger{display:none;background:none;border:0;font:500 14px "Inter Tight";cursor:pointer}
+.hero{padding:40px 0 0}
+.hero h1{grid-column:1/13;font:800 clamp(60px,14vw,230px)/.82 "Inter Tight";letter-spacing:-.065em}
+.hero h1>span{display:block;white-space:nowrap}
+.dot{display:inline-block;width:.62em;height:.62em;background:var(--r);border-radius:50%;vertical-align:.04em;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.86)}}
+.hmeta{padding:36px 0 50px;row-gap:30px}
+.hmeta p{font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--k);padding:14px 22px;border-radius:999px;font-weight:500;transition:.2s}
+.btn:hover{background:var(--k);color:#fff}
+.btn.red{background:var(--r);border-color:var(--r);color:#fff}
+.btn.red:hover{background:var(--k);border-color:var(--k)}
+.sec{padding:96px 0 0}
+.sh{padding-top:14px;margin-bottom:56px;align-items:start}
+.sh .num{grid-column:1/3;font-size:14px;font-weight:500}
+.sh h2{grid-column:3/10;font:600 clamp(36px,4.6vw,72px)/.98 "Inter Tight";letter-spacing:-.04em}
+.sh .aside{grid-column:10/13;justify-self:end;font-size:14px;font-weight:500}
+.next{align-items:end}
+.next .ph{grid-column:1/8;aspect-ratio:16/10;overflow:hidden}
+.next .ph img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.next:hover .ph img{transform:scale(1.05)}
+.next .c{grid-column:8/13}
+.bignum{font:800 clamp(120px,16vw,240px)/.8 "Inter Tight";letter-spacing:-.07em}
+.stats .s{grid-column:span 3;padding-top:14px;border-top:1px solid}
+.stats b{font:600 clamp(56px,7vw,110px)/1 "Inter Tight";letter-spacing:-.05em;display:block;margin:10px 0 4px}
+.stats .s:first-child b{color:var(--r)}
+.fmt{display:grid;grid-template-columns:2fr 4fr 4fr 2fr;gap:24px;padding:22px 0;border-top:1px solid var(--k);align-items:center;transition:.25s;position:relative}
+.fmt:last-child{border-bottom:1px solid}
+.fmt h3{font:600 clamp(32px,3.6vw,56px)/1 "Inter Tight";letter-spacing:-.04em}
+.fmt .ph{position:absolute;right:16%;top:50%;width:240px;height:160px;transform:translateY(-50%) scale(.9);opacity:0;transition:.35s;pointer-events:none;z-index:2}
+.fmt:hover .ph{opacity:1;transform:translateY(-50%) scale(1)}
+.fmt:hover h3{color:var(--r)}
+.mission p{grid-column:3/12;font:500 clamp(28px,3.4vw,54px)/1.08 "Inter Tight";letter-spacing:-.035em}
+.mission p .g{color:#c4c4c4}
+.vals .v{grid-column:span 3;border-top:1px solid;padding-top:14px}
+.vals h3{font:600 24px "Inter Tight";letter-spacing:-.02em;margin:40px 0 8px}
+.evl a{display:grid;grid-template-columns:2fr 1fr 5fr 3fr 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--k);align-items:baseline;transition:.2s}
+.evl a:hover{padding-left:12px;color:var(--r)}
+.evl a .t{font:600 28px/1.1 "Inter Tight";letter-spacing:-.03em}
+.evl a .d{font:600 28px "Inter Tight";letter-spacing:-.03em}
+.quotes .q{grid-column:span 4}
+.quotes p{font:500 22px/1.25 "Inter Tight";letter-spacing:-.015em;margin-bottom:20px;text-indent:-.4em}
+.ticker{overflow:hidden;border-top:1px solid;border-bottom:1px solid;padding:20px 0;white-space:nowrap}
+.ticker div{display:inline-flex;gap:80px;animation:tk 35s linear infinite;font:600 30px "Inter Tight";letter-spacing:-.03em;color:#b5b5b5}
+@keyframes tk{to{transform:translateX(-50%)}}
+.join{background:var(--r);color:#fff;padding:60px 0 50px;margin-top:96px}
+.join h2{grid-column:1/10;font:800 clamp(56px,10vw,170px)/.84 "Inter Tight";letter-spacing:-.06em}
+.join .qr{grid-column:10/13;align-self:end;background:#fff;padding:12px}
+.join .qr svg{display:block;width:100%}
+.join .b{grid-column:1/13;display:flex;justify-content:space-between;align-items:end;margin-top:40px;gap:20px;flex-wrap:wrap}
+.join .btn{border-color:#fff}
+.join .btn:hover{background:#fff;color:var(--r)}
+.cal{grid-column:span 6}
+.cal h3{font:600 28px "Inter Tight";letter-spacing:-.03em;padding-bottom:10px;border-bottom:1px solid;text-transform:capitalize}
+.cal .gd{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal .gd>*{padding:10px 0;font-size:15px;position:relative;height:56px;border-bottom:1px solid var(--l)}
+.cal .gd .o{color:#ccc}
+.cal .gd a{font-weight:700;color:var(--r)}
+.cal .gd a:after{content:"";position:absolute;left:0;bottom:10px;width:10px;height:10px;border-radius:50%;background:var(--r)}
+.cal .gd .tb:after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--r);opacity:.5}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{background:none;border:1px solid var(--l);border-radius:99px;padding:8px 16px;font:500 14px "Inter Tight";cursor:pointer}
+.filters button.is-active{background:var(--k);color:#fff;border-color:var(--k)}
+.dh{padding:40px 0 0;row-gap:30px}
+.dh h1{grid-column:1/10;font:800 clamp(56px,9vw,150px)/.86 "Inter Tight";letter-spacing:-.06em}
+.dh .bignum{grid-column:10/13;justify-self:end;color:var(--r)}
+.info .i{grid-column:span 2;border-top:1px solid;padding-top:12px}
+.info .i b{display:block;font:600 20px/1.2 "Inter Tight";margin-top:6px;letter-spacing:-.02em}
+.body{grid-column:3/9;font:500 22px/1.35 "Inter Tight";letter-spacing:-.015em}
+.side{grid-column:10/13}
+.prog div{display:grid;grid-template-columns:80px 1fr;padding:14px 0;border-top:1px solid var(--l)}
+.prog b{color:var(--r);font-weight:600}
+.ep{display:grid;grid-template-columns:1fr 3fr 5fr 2fr 1fr;gap:24px;padding:28px 0;border-top:1px solid;align-items:center}
+.ep .ph{aspect-ratio:1;overflow:hidden;border-radius:50%}
+.ep h3{font:600 clamp(26px,3vw,44px)/1 "Inter Tight";letter-spacing:-.04em}
+.ep .pl{width:64px;height:64px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;transition:.2s}
+.ep:hover .pl{background:var(--r)}
+.team .m{grid-column:span 3;margin-bottom:40px}
+.team .ph{aspect-ratio:4/5;overflow:hidden;margin-bottom:12px;filter:grayscale(1);transition:.5s}
+.team .m:hover .ph{filter:none}
+.team h3{font:600 22px "Inter Tight";letter-spacing:-.02em}
+details{border-top:1px solid;padding:20px 0}
+details:last-child{border-bottom:1px solid}
+summary{list-style:none;cursor:pointer;font:600 24px "Inter Tight";letter-spacing:-.02em;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--r)}
+details[open] summary:after{content:"−"}
+details p{margin-top:10px;max-width:720px;font-size:18px}
+.form label{display:block;border-top:1px solid;padding:14px 0}
+.form input,.form select,.form textarea{width:100%;border:0;background:none;font:500 26px "Inter Tight";letter-spacing:-.02em;padding:6px 0;outline:0}
+.form textarea{resize:vertical}
+footer{margin-top:120px;border-top:1px solid;padding:24px 0 40px;font-size:14px}
+footer .big{grid-column:1/13;font:800 clamp(48px,12.4vw,200px)/.8 "Inter Tight";letter-spacing:-.065em;margin-bottom:40px}
+footer .c{grid-column:span 3}
+footer a{display:block;padding:2px 0}
+footer a:hover{color:var(--r)}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:900px){
+  .w{padding:0 18px}.g12{grid-template-columns:repeat(4,1fr);column-gap:14px}
+  .g12>*{grid-column:1/-1!important}
+  nav.n{display:none}.hr .cta{display:none}.burger{display:block}
+  .logo{grid-column:1/3!important}.hr{grid-column:3/5!important}
+  body.menu-open nav.n{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--bg);padding:20px 18px;font-size:28px;font-weight:600;border-bottom:1px solid}
+  .stats .s,.vals .v,.quotes .q,.team .m,.cal,.info .i{grid-column:span 2!important}
+  .quotes .q{grid-column:1/-1!important}
+  .fmt{grid-template-columns:1fr}.fmt .ph{display:none}
+  .evl a{grid-template-columns:1fr 3fr}.evl a .x{display:none}
+  .ep{grid-template-columns:80px 1fr}.ep .x{display:none}
+  .dh .bignum{justify-self:start}
+  footer .c{grid-column:span 2!important}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const header=()=>`<header><div class="w g12">
+<a class="logo" href="#/"><i></i>French AI Talents</a>
+<nav class="n">${FAT.nav().map((n,i)=>`<a href="${n.href}" class="${n.active?"active":""}"><sup>0${i+1}</sup>${n.label}</a>`).join("")}</nav>
+<div class="hr"><span class="lang"><button data-lang="fr">Fr</button><button data-lang="en">En</button></span><a class="cta" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")} ↗</a><button class="burger" data-menu>${t("menu")}</button></div>
+</div><div class="w"><div class="line"></div></div></header>`;
+const footer=()=>`<footer><div class="w g12"><div class="big">French AI<br>Talents<span class="r">.</span></div>
+<div class="c"><p class="lbl">${L({fr:"Association loi 1901",en:"Non-profit association"})}</p><p>Paris, France</p></div>
+<div class="c"><p class="lbl">Index</p>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div>
+<div class="c"><p class="lbl">${t("follow")}</p><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="${FAT.socials.discord}">Discord</a></div>
+<div class="c"><p class="lbl">Contact</p><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><p class="lbl" style="margin-top:20px">© 2026</p></div></div></footer>`;
+const sh=(n,title,aside="")=>`<div class="w"><div class="line"></div><div class="g12 sh"><span class="num">${n}</span><h2>${title}</h2><span class="aside">${aside}</span></div></div>`;
+const evl=list=>`<div class="evl">${list.map(e=>`<a href="${FAT.link("event",e.id)}" data-type="${e.type}"><span class="d">${e.date?FAT.fmt(e.date,{day:"2-digit",month:"2-digit"}):"~15.12"}</span><span class="lbl x">${FAT.type(e.type)}</span><span class="t">${L(e.title)}</span><span class="lbl">${FAT.evPlace(e)}</span><span style="text-align:right">→</span></a>`).join("")}</div>`;
+const join=()=>`<section class="join"><div class="w g12"><h2>${L({fr:"Rejoins-<br>nous.",en:"Join<br>us."})}</h2><div class="qr">${FAT.qr("#F2210C","#fff")}</div>
+<div class="b"><p style="font:500 22px/1.25 'Inter Tight';max-width:520px">${L({fr:"Gratuit. Sans condition. Un groupe WhatsApp, 200+ passionnés d'IA, et des rendez-vous chaque mois à Paris.",en:"Free. No conditions. One WhatsApp group, 200+ AI enthusiasts, and meetups every month in Paris."})}</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div></div></section>`;
+
+const views={
+home(){const n=FAT.next();return `
+<section class="hero"><div class="w g12"><h1 data-reveal><span>${L({fr:"L'IA",en:"AI"})}</span><span>${L({fr:"ensemble",en:"together"})}<span class="dot"></span></span><span>${L({fr:"à Paris",en:"in Paris"})}</span></h1></div>
+<div class="w g12 hmeta"><p style="grid-column:1/6" data-reveal>${L(FAT.text.pitch)}</p><div style="grid-column:7/10" data-reveal><p class="lbl">${t("next_event")}</p><p style="font-size:18px;margin-top:6px"><a href="${FAT.link("event",n.id)}">${L(n.title)} →<br><span class="lbl">${FAT.evDate(n)}</span></a></p></div><div style="grid-column:10/13;justify-self:end;align-self:end" data-reveal><a class="btn red" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div></div></section>
+<section><div class="w g12 next" data-reveal><a class="ph" href="${FAT.link("event",n.id)}"><img src="${img(n.photo,1400,880)}" alt=""></a><div class="c"><p class="lbl">${t("next_event")} — ${FAT.type(n.type)}</p><div class="bignum r">~${FAT.daysUntil(n)}</div><p class="lbl">${t("days")}</p><h3 style="font:600 40px/1 'Inter Tight';letter-spacing:-.04em;margin:20px 0 10px">${L(n.title)}</h3><p>${L(n.short)} ${t("place_tbc")}.</p><a class="btn" style="margin-top:20px" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></section>
+<section class="sec">${sh("01",L({fr:"En chiffres",en:"In numbers"}))}<div class="w g12 stats">${FAT.stats.map(s=>`<div class="s" data-reveal><span class="lbl">${t(s.key)}</span><b><span data-count="${s.value}">0</span>${s.suffix}</b></div>`).join("")}</div></section>
+<section class="sec mission">${sh("02",t("mission"))}<div class="w g12"><p data-reveal>${L({fr:"Réunir <span class='g'>tous ceux que l'IA passionne,</span> sans condition de diplôme ni de parcours, <span class='g'>et faire rayonner</span> le talent français <span class='g'>depuis Paris.</span>",en:"Bring together <span class='g'>everyone who loves AI,</span> whatever their degree or background, <span class='g'>and make</span> French talent shine <span class='g'>from Paris.</span>"})}</p></div></section>
+<section class="sec">${sh("03",L({fr:"Cinq formats",en:"Five formats"}),`<a href="${FAT.link("events")}">${t("see_all")} →</a>`)}<div class="w">${FAT.formats.map((f,i)=>`<a class="fmt" href="${FAT.link("events")}" data-reveal><span class="lbl">0${i+1}</span><h3>${FAT.type(f.type)}</h3><span>${L(f.text)}</span><span class="lbl" style="text-align:right">${L(f.freq)}</span><span class="ph"><img src="${img(f.photo,500,340)}" alt=""></span></a>`).join("")}</div></section>
+<section class="sec">${sh("04",t("upcoming"),`<a href="${FAT.link("events")}">${t("calendar")} →</a>`)}<div class="w">${evl(FAT.upcoming())}</div></section>
+<section class="sec">${sh("05",t("values"))}<div class="w g12 vals">${FAT.values.map(v=>`<div class="v" data-reveal><span class="r" style="font-size:28px">${v.icon}</span><h3>${L(v.title)}</h3><p style="color:#555">${L(v.text)}</p></div>`).join("")}</div></section>
+<section class="sec">${sh("06",t("testimonials"))}<div class="w g12 quotes">${FAT.testimonials.map(x=>`<div class="q" data-reveal><p>“${L(x.quote)}”</p><p class="lbl" style="font-size:14px;text-indent:0"><b style="color:var(--k)">${x.name}</b> — ${L(x.role)}</p></div>`).join("")}</div></section>
+<section class="sec">${sh("07",t("partners"))}<div class="ticker"><div>${[...FAT.partners,...FAT.partners].map(p=>`<span>${p}</span>`).join("")}</div></div></section>
+${join()}`;},
+events(){return `<div class="w g12 dh"><h1>${L({fr:"Agenda",en:"Agenda"})}<span class="r">.</span></h1><p class="lbl" style="grid-column:10/13;align-self:end;justify-self:end">${FAT.events.length} ${t("events")}</p></div>
+<section class="sec" style="padding-top:60px">${sh("01",t("calendar"),`<span class="r">— ${L({fr:"paddle : date à confirmer",en:"paddle: date TBC"})}</span>`)}<div class="w g12" style="row-gap:40px">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal"><h3>${c.title}</h3><div class="gd">${c.weekdays.map(d=>`<span class="lbl">${d}</span>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];return e?`<a href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}</a>`:`<span class="${d.inMonth?(d.tbc.length?"tb":""):"o"}">${d.d}</span>`}).join("")}</div></div>`}).join("")}</div></section>
+<section class="sec">${sh("02",L({fr:"Tous les événements",en:"All events"}))}<div class="w" data-filter-group="#evs"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
+<div class="w" id="evs"><p class="lbl" style="margin:10px 0">${t("upcoming")}</p>${evl(FAT.upcoming())}<p class="lbl" style="margin:60px 0 10px">${t("past")}</p>${evl(FAT.past())}</div></section>`;},
+event(id){const e=FAT.event(id)||FAT.next(),up=e.status==="upcoming";return `
+<div class="w g12 dh"><a class="lbl" href="${FAT.link("events")}" style="grid-column:1/13">← ${t("back")}</a><h1>${L(e.title)}</h1><div class="bignum">${e.date?FAT.evDay(e):"~15"}<span style="font-size:.25em;letter-spacing:-.02em;display:block;text-align:right">${FAT.evMonth(e,"long")}</span></div></div>
+<div class="w g12 info" style="margin:40px 0">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[t("spots"),e.spots||e.attendees||"—"]].map(([k,v])=>`<div class="i"><span class="lbl">${k}</span><b>${v}</b></div>`).join("")}</div>
+<div class="w" style="aspect-ratio:21/9;overflow:hidden"><img src="${img(e.photo,1600,690)}" alt=""></div>
+<section class="sec" style="padding-top:60px"><div class="w g12"><span class="lbl" style="grid-column:1/3">${FAT.type(e.type)}</span><div class="body"><p>${L(e.desc)}</p>
+${e.program?`<p class="lbl" style="margin:40px 0 10px">${t("program")}</p><div class="prog">${e.program.map(p=>`<div><b>${p.t}</b><span style="font-size:18px">${L(p)}</span></div>`).join("")}</div>`:""}
+${e.bring?`<p class="lbl" style="margin:40px 0 10px">${t("bring")}</p><p>${L(e.bring).join(", ")}.</p>`:""}</div>
+<div class="side">${up?`<a class="btn red" href="${FAT.whatsapp}" target="_blank" style="width:100%;justify-content:center">${t("register")} ↗</a><p class="lbl" style="margin-top:10px">${t("register_note")}</p>`:`<p class="lbl">${e.attendees} ${t("participants")}</p>`}<div style="aspect-ratio:4/5;overflow:hidden;margin-top:30px"><img src="${img(e.photo2,600,750)}" alt=""></div></div></div></section>
+<section class="sec">${sh("→",t("other_events"))}<div class="w">${evl(FAT.events.filter(x=>x.id!==e.id).slice(0,4))}</div></section>`;},
+podcast(){return `<div class="w g12 dh"><h1>Podcast<span class="r">.</span></h1><p style="grid-column:1/7;font:500 22px/1.3 'Inter Tight'">${L({fr:"Une conversation par mois avec celles et ceux qui construisent l'IA française. 45 à 60 minutes, une question de la communauté, et des Golden Tickets pour visiter leurs bureaux.",en:"One conversation a month with the people building French AI. 45 to 60 minutes, one community question, and Golden Tickets to visit their offices."})}</p></div>
+<section class="sec">${sh("01",L({fr:"Épisodes",en:"Episodes"}),"YouTube · Spotify")}<div class="w">${FAT.episodes.map(e=>`<a class="ep" href="#" data-reveal><span class="lbl">EP.0${e.n}</span><div style="display:flex;gap:16px;align-items:center"><div class="ph" style="width:72px;flex:none"><img src="${img(e.photo,200,200)}" alt=""></div><div><b>${e.guest}</b><br><span class="lbl">${L(e.role)}</span></div></div><div><h3>${L(e.title)}</h3><p style="color:#555;margin-top:8px" class="x">${L(e.text)}</p></div><span class="lbl x">${FAT.fmt(e.date)} · ${e.duration} min</span><span class="pl x">▶</span></a>`).join("")}<div class="line"></div></div></section>
+${join()}`;},
+about(){return `<div class="w g12 dh"><h1>${L({fr:"L'asso",en:"About"})}<span class="r">.</span></h1></div>
+<section class="sec mission" style="padding-top:60px">${sh("01",t("history"))}<div class="w g12"><p data-reveal style="font-size:clamp(22px,2.4vw,34px);line-height:1.2">${L(FAT.text.story)}</p></div></section>
+<section class="sec">${sh("02",t("team"),L({fr:"Le bureau 2026",en:"2026 board"}))}<div class="w g12 team">${FAT.team.map(m=>`<a class="m" href="${m.linkedin}" data-reveal><div class="ph"><img src="${img(m.photo,600,750)}" alt=""></div><h3>${m.name}</h3><p class="r">${L(m.role)}</p><p class="lbl">${L(m.bio)}</p></a>`).join("")}</div></section>
+<section class="sec">${sh("03",L({fr:"Repères",en:"Milestones"}))}<div class="w">${FAT.timeline.map(x=>`<div class="fmt" style="grid-template-columns:3fr 9fr" data-reveal><h3 style="font-size:32px">${L(x.date)}</h3><span style="font-size:20px">${L(x.text)}</span></div>`).join("")}</div></section>
+<section class="sec">${sh("04",t("values"))}<div class="w g12 vals">${FAT.values.map(v=>`<div class="v"><span class="r" style="font-size:28px">${v.icon}</span><h3>${L(v.title)}</h3><p style="color:#555">${L(v.text)}</p></div>`).join("")}</div></section>${join()}`;},
+join(){return `<div class="w g12 dh"><h1>${L({fr:"Rejoindre",en:"Join"})}<span class="r">.</span></h1></div>
+<section class="sec" style="padding-top:60px"><div class="w g12 stats">${FAT.steps.map((s,i)=>`<div class="s" style="grid-column:span 4" data-reveal><span class="lbl">0${i+1}</span><b style="font-size:clamp(36px,3.6vw,56px)">${L(s.title)}</b><p style="color:#555">${L(s.text)}</p></div>`).join("")}</div></section>
+${join()}<section class="sec">${sh("FAQ",t("faq"))}<div class="w g12"><div style="grid-column:3/13">${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</div></div></section>`;},
+contact(){return `<div class="w g12 dh"><h1>Contact<span class="r">.</span></h1></div>
+<section class="sec" style="padding-top:60px"><div class="w g12"><div style="grid-column:1/4"><p class="lbl">E-mail</p><p style="font-size:20px;margin-bottom:24px">${FAT.email}</p><p class="lbl">${t("where")}</p><p style="font-size:20px;margin-bottom:24px">Paris, France</p><p class="lbl">${t("whatsapp_group")}</p><a class="r" style="font-size:20px" href="${FAT.whatsapp}">${t("cta_join")} ↗</a></div>
+<form class="form" style="grid-column:5/13"><label><span class="lbl">${t("form_name")}</span><input required></label><label><span class="lbl">${t("form_email")}</span><input type="email" required></label><label><span class="lbl">${t("form_subject")}</span><select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label><span class="lbl">${t("form_msg")}</span><textarea rows="3"></textarea></label><button class="btn red" style="margin-top:20px;cursor:pointer;font:500 16px 'Inter Tight'">${t("form_send")} →</button><p data-thanks hidden class="r" style="margin-top:16px;font-size:20px">${t("form_thanks")}</p></form></div></section>`;}
+};
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();});
+</script>
+</body>
+</html>

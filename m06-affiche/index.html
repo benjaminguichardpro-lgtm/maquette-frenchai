@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French AI Talents · Affiche parisienne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F2E7D0;--paper:#F8F0DE;--green:#1E4A38;--ochre:#D9962B;--bord:#8E2B2B;--ink:#1B2440;--sky:#3E6E8E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:400 18px/1.55 "Josefin Sans",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1260px;margin:0 auto;padding:0 28px}
+.deco{font-family:"Limelight",serif;font-weight:400}
+.serif{font-family:"DM Serif Display",serif}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-weight:600;font-size:13px}
+.duo{position:relative;overflow:hidden}
+.duo img{filter:grayscale(1) contrast(1.1) sepia(.3)}
+.duo:after{content:"";position:absolute;inset:0;background:var(--c,var(--ochre));mix-blend-mode:multiply;opacity:.75}
+.frame{border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:6px;margin:8px}
+/* header: metro sign */
+header{background:var(--green);color:var(--cream);position:sticky;top:0;z-index:20;border-bottom:4px solid var(--ochre)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .m{width:46px;height:46px;border-radius:50%;border:2px solid var(--ochre);display:grid;place-items:center;font:400 22px "Limelight";color:var(--ochre)}
+.logo b{font:400 22px/1 "Limelight";letter-spacing:.02em}
+nav.n{display:flex;gap:0;align-items:center;position:relative}
+nav.n:before{content:"";position:absolute;left:14px;right:14px;top:50%;height:4px;background:var(--ochre);z-index:0;margin-top:-14px}
+nav.n a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px;font:600 12px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase}
+nav.n a i{width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--ochre);transition:.2s}
+nav.n a.active i,nav.n a:hover i{background:var(--bord);transform:scale(1.3)}
+.hr{display:flex;align-items:center;gap:14px}
+.lang button{background:none;border:0;color:rgba(242,231,208,.5);font:600 13px "Josefin Sans";letter-spacing:.14em;cursor:pointer}
+.lang button.is-active{color:var(--ochre)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bord);color:var(--cream);padding:15px 26px;font:600 14px "Josefin Sans";letter-spacing:.18em;text-transform:uppercase;border:2px solid var(--bord);transition:.25s}
+.btn:hover{background:transparent;color:var(--bord)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--cream)}
+.btn.y{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}
+.burger{display:none;background:none;border:2px solid var(--ochre);color:var(--ochre);padding:8px 12px;font:600 13px "Josefin Sans";letter-spacing:.14em;cursor:pointer}
+/* hero poster */
+.poster{position:relative;margin:40px auto 0;max-width:1200px;background:var(--ink);color:var(--cream);overflow:hidden;min-height:760px;display:grid;grid-template-columns:1fr 1fr;border:14px solid var(--paper);box-shadow:0 30px 60px -30px rgba(27,36,64,.5)}
+.sun{position:absolute;left:50%;bottom:-40%;width:180%;aspect-ratio:1;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,var(--ochre) 0 5deg,transparent 5deg 10deg);opacity:.22;border-radius:50%;animation:rot 90s linear infinite}
+@keyframes rot{to{transform:translateX(-50%) rotate(360deg)}}
+.arc{position:absolute;left:50%;bottom:-260px;width:620px;height:620px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--ochre) 0 40%,var(--bord) 40% 48%,transparent 48%)}
+.tower{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:230px;color:var(--ink);z-index:2}
+.poster .txt{position:relative;z-index:3;padding:60px;grid-column:1/3;text-align:center}
+.poster h1{font:400 clamp(54px,8vw,120px)/.9 "Limelight";color:var(--cream);letter-spacing:.01em}
+.poster h1 em{font-style:normal;color:var(--ochre)}
+.poster .sub{font:italic 400 clamp(22px,2.4vw,32px) "DM Serif Display";margin:18px 0 26px;color:#e9d9b8}
+.poster .bot{position:absolute;bottom:30px;left:40px;right:40px;display:flex;justify-content:space-between;z-index:3;font:600 13px "Josefin Sans";letter-spacing:.22em;text-transform:uppercase;color:var(--ochre)}
+.sec{padding:110px 0}
+.title{text-align:center;margin-bottom:60px}
+.title h2{font:400 clamp(40px,5.4vw,78px)/1 "Limelight";margin-top:10px}
+.title h2 em{font-style:normal;color:var(--bord)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ochre)}
+.orn:before,.orn:after{content:"";width:60px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor}
+/* stats as enamel plaques */
+.plaques{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.plq{background:var(--sky);color:#fff;border-radius:14px;padding:26px 16px;text-align:center;border:4px solid #fff;outline:3px solid var(--sky);box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.plq:nth-child(2){background:var(--green);outline-color:var(--green)}.plq:nth-child(3){background:var(--bord);outline-color:var(--bord)}.plq:nth-child(4){background:var(--ink);outline-color:var(--ink)}
+.plq b{font:400 64px/1 "Limelight";display:block}
+/* line of events */
+.line{position:relative;padding-left:60px}
+.line:before{content:"";position:absolute;left:22px;top:10px;bottom:10px;width:10px;background:var(--bord);border-radius:5px}
+.stn{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:center;padding:22px 0;position:relative;border-bottom:1px dashed rgba(27,36,64,.25)}
+.stn:before{content:"";position:absolute;left:-48px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:5px solid var(--bord)}
+.stn:hover:before{background:var(--ochre)}
+.stn h3{font:400 32px/1.05 "DM Serif Display"}
+.stn:hover h3{color:var(--bord)}
+.stn .d{font:400 26px "Limelight";color:var(--bord)}
+.stn.past:before{border-color:#9b8f78}.stn.past .d{color:#9b8f78}
+/* posters grid */
+.posters{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.pst{background:var(--paper);padding:14px;box-shadow:0 18px 30px -18px rgba(27,36,64,.45);transition:.4s;display:flex;flex-direction:column}
+.pst:hover{transform:translateY(-10px) rotate(-1deg)}
+.pst .duo{aspect-ratio:3/4}
+.pst h3{font:400 26px/1 "Limelight";margin:14px 0 6px;text-align:center}
+.pst p{font-size:14px;text-align:center;color:#4a4f63}
+.pst .caps{text-align:center;color:var(--bord);margin-top:10px;font-size:11px}
+.manifesto{background:var(--green);color:var(--cream);text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.manifesto p{font:italic 400 clamp(30px,4vw,58px)/1.15 "DM Serif Display";max-width:1000px;margin:auto}
+.manifesto:before,.manifesto:after{content:"";position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,var(--ochre) 0 30px,transparent 30px 40px)}
+.manifesto:before{top:24px}.manifesto:after{bottom:24px}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:var(--paper);padding:34px;position:relative;border:1px solid rgba(27,36,64,.2)}
+.card p{font:italic 22px/1.35 "DM Serif Display"}
+.card .who{display:flex;gap:12px;align-items:center;margin-top:20px}
+.card .who img{width:50px;height:50px;border-radius:50%;filter:sepia(.4)}
+.stamp{position:absolute;top:-16px;right:20px;width:64px;height:64px;border-radius:50%;border:2px dashed var(--bord);display:grid;place-items:center;color:var(--bord);font:400 12px "Limelight";transform:rotate(12deg);background:var(--paper)}
+.marq{overflow:hidden;white-space:nowrap;border-top:2px solid;border-bottom:2px solid;padding:18px 0}
+.marq div{display:inline-flex;gap:60px;animation:mq 40s linear infinite;font:400 30px "Limelight"}
+.marq span:after{content:"✦";margin-left:60px;color:var(--ochre)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ticket */
+.ticket{max-width:880px;margin:auto;background:#EFD98A;color:var(--ink);display:grid;grid-template-columns:1fr 200px;position:relative;box-shadow:0 30px 50px -25px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.ticket:before{content:"";position:absolute;left:0;right:0;bottom:46px;height:26px;background:#5a4a2a;opacity:.85}
+.ticket .l{padding:40px 40px 100px}
+.ticket .r{border-left:3px dashed var(--ink);padding:30px 24px 100px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ticket .r svg{width:150px;display:block}
+.ticket h2{font:400 clamp(36px,4.6vw,64px)/1 "Limelight";margin:10px 0 14px}
+.ticket .tp{font:400 80px/1 "Limelight";color:var(--green);position:absolute;right:230px;top:24px;opacity:.85}
+/* calendar */
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cal{background:var(--paper);padding:30px;border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:-10px}
+.cal h3{font:400 34px "Limelight";text-align:center;margin-bottom:16px;text-transform:capitalize}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}
+.cal .g>*{padding:10px 0;font:400 18px "DM Serif Display"}
+.cal .g .wd{font:600 11px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--bord)}
+.cal .g .o{opacity:.25}
+.cal .g a{background:var(--bord);color:var(--cream);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;padding:0}
+.cal .g .tb{color:var(--green);text-decoration:underline wavy var(--ochre);text-underline-offset:5px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:60px 0 30px}
+.filters button{background:none;border:2px solid var(--ink);padding:10px 18px;font:600 12px "Josefin Sans";letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.filters button.is-active{background:var(--ink);color:var(--cream)}
+.phead{text-align:center;padding:80px 0 40px}
+.phead h1{font:400 clamp(56px,9vw,140px)/.9 "Limelight";margin-top:14px}
+.phead h1 em{font-style:normal;color:var(--bord)}
+.evp{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;padding:60px 0}
+.evposter{background:var(--ink);color:var(--cream);padding:24px;position:sticky;top:110px}
+.evposter .duo{aspect-ratio:3/4}
+.evposter h1{font:400 clamp(40px,4.6vw,66px)/.95 "Limelight";text-align:center;margin:20px 0 6px}
+.evposter .caps{text-align:center;color:var(--ochre)}
+.ftable div{display:grid;grid-template-columns:140px 1fr;padding:12px 0;border-bottom:1px solid rgba(27,36,64,.2)}
+.ftable span{font:600 12px "Josefin Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--bord);padding-top:4px}
+.ftable b{font:400 22px "DM Serif Display";overflow-wrap:anywhere}
+.evp>*{min-width:0}
+.prog div{display:flex;gap:20px;padding:12px 0}
+.prog b{font:400 22px "Limelight";color:var(--green);min-width:80px}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.mem{text-align:center}
+.mem .duo{aspect-ratio:3/4;border-radius:200px 200px 0 0;margin-bottom:14px}
+.mem h3{font:400 22px "DM Serif Display"}
+.ep{display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:center;padding:50px 0;border-bottom:2px solid var(--ink)}
+.ep .duo{aspect-ratio:1;border-radius:50%;border:10px solid var(--paper);outline:2px solid var(--ink)}
+.ep h3{font:400 clamp(34px,4vw,54px)/1 "Limelight";margin:10px 0}
+details{border-bottom:1px solid var(--ink);padding:20px 0}
+summary{cursor:pointer;list-style:none;font:400 26px "DM Serif Display";display:flex;justify-content:space-between;gap:20px}
+summary:after{content:"✦";color:var(--ochre);transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:10px;max-width:760px}
+.form{display:grid;gap:22px;background:var(--paper);padding:44px;border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:-12px}
+.form label{display:grid;gap:4px}
+.form label span{font:600 12px "Josefin Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--bord)}
+.form input,.form select,.form textarea{background:none;border:0;border-bottom:1px solid var(--ink);padding:10px 0;font:400 22px "DM Serif Display";color:var(--ink);outline:0}
+footer{background:var(--ink);color:var(--cream);padding:70px 0 30px;margin-top:40px;text-align:center}
+footer h2{font:400 clamp(40px,6vw,80px) "Limelight";color:var(--ochre)}
+footer nav{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:26px 0}
+footer a:hover{color:var(--ochre)}
+[data-reveal]{opacity:0;transform:translateY(30px);transition:1.1s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:960px){
+  nav.n{display:none}.burger{display:block}
+  body.menu-open nav.n{display:flex;flex-direction:column;align-items:flex-start;position:fixed;top:78px;left:0;right:0;background:var(--green);padding:20px 30px;gap:18px}
+  body.menu-open nav.n:before{left:37px;right:auto;top:20px;bottom:20px;width:4px;height:auto;margin:0}
+  body.menu-open nav.n a{flex-direction:row;font-size:16px}
+  .hr .btn{display:none}
+  .poster{min-height:640px;border-width:8px}.poster .txt{padding:40px 20px}.tower{width:150px}.arc{width:420px;height:420px;bottom:-180px}
+  .poster .bot{font-size:10px;left:16px;right:16px}
+  .plaques{grid-template-columns:1fr 1fr}
+  .posters{grid-template-columns:1fr 1fr}.letters,.cals,.evp,.ep{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+  .stn{grid-template-columns:1fr}.stn .x{display:none}
+  .ticket{grid-template-columns:1fr;transform:none}.ticket .r{border-left:0;border-top:3px dashed;padding-bottom:90px}.ticket .l{padding-bottom:30px}.ticket .tp{display:none}
+  .evposter{position:static}
+  .ep .duo{max-width:240px}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}.lang{display:flex;gap:6px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const TOWER=`<svg viewBox="0 0 100 200" fill="currentColor"><rect x="49" y="0" width="2" height="16"/><polygon points="46,16 54,16 57,62 43,62"/><rect x="39" y="62" width="22" height="5"/><polygon points="41,67 59,67 66,112 34,112"/><rect x="29" y="112" width="42" height="6"/><path d="M32 118 L68 118 L86 200 L70 200 Q50 150 30 200 L14 200 Z"/></svg>`;
+const header=()=>`<header><div class="w hd"><a class="logo" href="#/"><span class="m">F</span><b>French AI Talents</b></a>
+<nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}"><i></i>${n.label}</a>`).join("")}<a href="${FAT.link("join")}"><i></i>${t("nav_join")}</a></nav>
+<div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
+const footer=()=>`<footer><div class="w"><div style="width:80px;margin:0 auto 20px;color:var(--ochre)">${TOWER}</div><h2>French AI Talents</h2><p class="serif" style="font-style:italic;font-size:22px;margin-top:6px">${L({fr:"Paris, depuis 2026",en:"Paris, since 2026"})}</p>
+<nav class="caps">${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</nav><p class="caps" style="opacity:.7"><a href="${FAT.socials.linkedin}">LinkedIn</a> · <a href="#">Instagram</a> · <a href="${FAT.socials.discord}">Discord</a> · <a href="mailto:${FAT.email}">${FAT.email}</a></p>
+<p style="margin-top:30px;opacity:.5;font-size:14px">© 2026 · ${t("made_in")} · ${t("legal")} · ${t("privacy")}</p></div></footer>`;
+const title=(k,h)=>`<div class="title" data-reveal><div class="orn caps">${k}</div><h2>${h}</h2></div>`;
+const stn=e=>`<a class="stn ${e.status}" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><span class="d">${e.date?FAT.fmt(e.date,{day:"numeric",month:"short"}):FAT.t("mid_dec")}</span><div><span class="caps" style="color:var(--green)">${FAT.type(e.type)}</span><h3>${L(e.title)}</h3></div><span class="caps x">${FAT.evPlace(e)} →</span></a>`;
+const ticket=()=>`<div class="ticket" data-reveal><span class="tp">t+</span><div class="l"><span class="caps">${L({fr:"Titre de transport · Valable à vie",en:"Travel ticket · Valid for life"})}</span><h2>${L({fr:"Ton ticket<br>pour la communauté",en:"Your ticket<br>to the community"})}</h2><p style="max-width:440px;margin-bottom:22px">${L({fr:"Gratuit, sans composter. Il suffit de rejoindre le groupe WhatsApp pour recevoir toutes les invitations.",en:"Free, no stamping needed. Just join the WhatsApp group to get every invitation."})}</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")}</a></div><div class="r">${FAT.qr("#1B2440","#EFD98A")}<span class="caps" style="font-size:11px">${t("scan")}</span></div></div>`;
+const pst=(e,c)=>`<a class="pst" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><div class="duo" style="--c:${c}"><img src="${img(e.photo,500,660)}" alt=""></div><h3>${L(e.title)}</h3><p>${FAT.evDate(e)}</p><p class="caps">${FAT.type(e.type)}</p></a>`;
+const cols=["var(--ochre)","var(--sky)","var(--bord)","var(--green)","#B0624A"];
+
+const views={
+home(){const n=FAT.next();return `<div class="w">
+<section class="poster" data-reveal><div class="sun"></div><div class="arc"></div><div class="tower">${TOWER}</div>
+<div class="txt"><div class="orn caps" style="color:var(--ochre)">${L({fr:"Paris · Exposition permanente",en:"Paris · Permanent exhibition"})}</div><h1 style="margin-top:20px">French <em>AI</em><br>Talents</h1><p class="sub">${L(FAT.text.tagline)}</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn y" href="${FAT.whatsapp}" target="_blank">${t("cta_join")}</a><a class="btn o" style="color:var(--cream);border-color:var(--cream)" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
+<div class="bot"><span>${L({fr:"Afterworks · Courses · Escalade",en:"Afterworks · Runs · Climbing"})}</span><span>MMXXVI</span><span>${L({fr:"Paddle · Podcast",en:"Paddle · Podcast"})}</span></div></section></div>
+<section class="sec"><div class="w">${title(L({fr:"Prochain arrêt",en:"Next stop"}),L({fr:"Paddle sur <em>la Seine</em>",en:"Paddle on <em>the Seine</em>"}))}
+<div class="evp" style="padding:0;align-items:center"><div class="duo frame" style="aspect-ratio:4/3;--c:var(--sky)" data-reveal><img src="${img(n.photo,900,680)}" alt=""></div><div data-reveal><p class="serif" style="font-size:28px;font-style:italic;margin-bottom:20px">${L(n.desc)}</p><div class="ftable"><div><span>${t("when")}</span><b>${FAT.evDate(n)}</b></div><div><span>${t("where")}</span><b>${FAT.evPlace(n)}</b></div><div><span>${t("price")}</span><b>${t("free")}</b></div></div><a class="btn" style="margin-top:26px" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="plaques">${FAT.stats.map(s=>`<div class="plq" data-reveal><b data-count="${s.value}">0</b><span class="caps">${t(s.key)}</span></div>`).join("")}</div></div></section>
+<section class="manifesto"><div class="w"><div class="orn caps" style="margin-bottom:30px">${t("mission")}</div><p data-reveal>« ${L(FAT.text.ambition)} »</p></div></section>
+<section class="sec"><div class="w">${title(L({fr:"Au programme",en:"On the bill"}),L({fr:"Nos <em>cinq</em> rendez-vous",en:"Our <em>five</em> formats"}))}<div class="posters">${FAT.formats.map((f,i)=>`<div class="pst" data-reveal><div class="duo" style="--c:${cols[i]}"><img src="${img(f.photo,500,660)}" alt=""></div><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p><p class="caps">${L(f.freq)}</p></div>`).join("")}</div></div></section>
+<section class="sec" style="background:var(--paper)"><div class="w">${title(L({fr:"Ligne IA · Direction 2027",en:"AI Line · Towards 2027"}),L({fr:"Les prochaines <em>stations</em>",en:"Upcoming <em>stations</em>"}))}<div class="line">${FAT.upcoming().map(stn).join("")}</div><div style="text-align:center;margin-top:40px"><a class="btn o" href="${FAT.link("events")}">${t("calendar")}</a></div></div></section>
+<section class="sec"><div class="w">${title(L({fr:"Cartes postales",en:"Postcards"}),t("testimonials"))}<div class="letters">${FAT.testimonials.map(x=>`<div class="card" data-reveal><span class="stamp">PARIS</span><p>« ${L(x.quote)} »</p><div class="who"><img src="${img(x.photo,120,120)}" alt=""><div><b>${x.name}</b><br><span class="caps" style="font-size:11px">${L(x.role)}</span></div></div></div>`).join("")}</div></div></section>
+<section style="padding-bottom:110px"><div class="w"><div class="orn caps" style="margin-bottom:20px">${t("partners")}</div></div><div class="marq"><div>${[...FAT.partners,...FAT.partners].map(p=>`<span>${p}</span>`).join("")}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="w">${ticket()}</div></section>`;},
+events(){return `<div class="w"><div class="phead"><div class="orn caps">${L({fr:"Plan du réseau",en:"Network map"})}</div><h1>${L({fr:"L'<em>agenda</em>",en:"The <em>agenda</em>"})}</h1></div>
+<div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal" data-reveal><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<span class="wd">${d}</span>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];return e?`<a href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}</a>`:`<span class="${d.inMonth?(d.tbc.length?"tb":""):"o"}">${d.d}</span>`}).join("")}</div><p class="caps" style="text-align:center;margin-top:16px;font-size:11px;color:var(--green)">〰 ${L({fr:"Paddle : date à confirmer",en:"Paddle: date TBC"})}</p></div>`}).join("")}</div>
+<div data-filter-group="#ev"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
+<div id="ev">${title("",t("upcoming"))}<div class="posters" style="grid-template-columns:repeat(4,1fr)">${FAT.upcoming().map((e,i)=>pst(e,cols[i])).join("")}</div>
+<div style="height:80px"></div>${title(L({fr:"Terminus",en:"Last stops"}),t("past"))}<div class="line">${FAT.past().map(stn).join("")}</div></div></div><div style="height:80px"></div>`;},
+event(id){const e=FAT.event(id)||FAT.next(),up=e.status==="upcoming";return `<div class="w"><div class="evp">
+<div class="evposter"><div class="duo" style="--c:var(--ochre)"><img src="${img(e.photo,700,930)}" alt=""></div><h1>${L(e.title)}</h1><p class="caps">${FAT.type(e.type)} · ${FAT.evDate(e)}</p></div>
+<div><a class="caps" href="${FAT.link("events")}">← ${t("back")}</a><p class="serif" style="font-size:34px;font-style:italic;line-height:1.2;margin:24px 0">${L(e.short)}</p><p style="font-size:19px">${L(e.desc)}</p>
+<div class="ftable" style="margin:36px 0"><div><span>${t("when")}</span><b>${FAT.evDate(e)}</b></div><div><span>${t("time")}</span><b>${e.time}</b></div><div><span>${t("where")}</span><b>${FAT.evPlace(e)}</b></div><div><span>${t("level")}</span><b>${L(e.level)}</b></div><div><span>${t("price")}</span><b>${t("free")}</b></div>${e.attendees?`<div><span>${t("participants")}</span><b>${e.attendees}</b></div>`:""}</div>
+${e.program?`<div class="orn caps" style="justify-content:flex-start;margin-bottom:10px">${t("program")}</div><div class="prog">${e.program.map(p=>`<div><b>${p.t}</b><span>${L(p)}</span></div>`).join("")}</div>`:""}
+${e.bring?`<div class="orn caps" style="justify-content:flex-start;margin:30px 0 10px">${t("bring")}</div><p class="serif" style="font-size:22px">${L(e.bring).join(" · ")}</p>`:""}
+${up?`<a class="btn" style="margin-top:36px" href="${FAT.whatsapp}" target="_blank">${t("register")}</a><p style="font-size:15px;margin-top:10px;opacity:.7">${t("register_note")}</p>`:""}
+<div class="duo" style="aspect-ratio:16/10;margin-top:40px;--c:var(--sky)"><img src="${img(e.photo2,900,560)}" alt=""></div></div></div>
+${title("",t("other_events"))}<div class="line">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(stn).join("")}</div></div><div style="height:80px"></div>`;},
+podcast(){return `<div class="w"><div class="phead"><div class="orn caps">${L({fr:"Radio French AI",en:"French AI Radio"})}</div><h1>Le <em>podcast</em></h1><p class="serif" style="font-size:24px;font-style:italic;max-width:720px;margin:20px auto 0">${L({fr:"Chaque mois, une voix de l'IA française. Et des Golden Tickets pour visiter ses bureaux.",en:"Every month, a voice of French AI. And Golden Tickets to visit their offices."})}</p></div>
+${FAT.episodes.map((e,i)=>`<div class="ep" data-reveal><div class="duo" style="--c:${cols[i]}"><img src="${img(e.photo,600,600)}" alt=""></div><div><span class="caps" style="color:var(--bord)">${t("episode")} ${["I","II","III"][e.n-1]} · ${FAT.fmt(e.date)} · ${e.duration} min</span><h3>${L(e.title)}</h3><p class="serif" style="font-size:22px;font-style:italic">${e.guest}, ${L(e.role)}</p><p style="margin:14px 0 24px">${L(e.text)}</p><a class="btn" href="#">▶ ${t("listen")}</a></div></div>`).join("")}<div style="height:100px"></div>${ticket()}<div style="height:80px"></div></div>`;},
+about(){return `<div class="w"><div class="phead"><div class="orn caps">${L({fr:"Depuis 2026",en:"Since 2026"})}</div><h1>${L({fr:"Notre <em>histoire</em>",en:"Our <em>story</em>"})}</h1></div>
+<p class="serif" style="font-size:clamp(22px,2.4vw,30px);line-height:1.4;max-width:900px;margin:auto;text-align:center" data-reveal>${L(FAT.text.story)}</p>
+<section class="sec">${title(L({fr:"Le bureau",en:"The board"}),t("team"))}<div class="team">${FAT.team.map((m,i)=>`<a class="mem" href="${m.linkedin}" data-reveal><div class="duo" style="--c:${cols[i]}"><img src="${img(m.photo,500,660)}" alt=""></div><h3>${m.name}</h3><p class="caps" style="color:var(--bord);font-size:11px;margin:4px 0">${L(m.role)}</p><p style="font-size:15px">${L(m.bio)}</p></a>`).join("")}<a class="mem" href="${FAT.link("contact")}" data-reveal><div style="aspect-ratio:3/4;border-radius:200px 200px 0 0;margin-bottom:14px;border:2px dashed var(--ink);display:grid;place-items:center;font:400 70px Limelight;color:var(--ochre)">?</div><h3>${t("you")}</h3><p style="font-size:15px">${t("you_role")}</p></a></div></section>
+<section class="sec" style="padding-top:0">${title(L({fr:"Les grandes dates",en:"Key dates"}),t("history"))}<div class="line">${FAT.timeline.map(x=>`<div class="stn" style="grid-template-columns:150px 1fr" data-reveal><span class="d">${L(x.date)}</span><h3 style="font-size:24px">${L(x.text)}</h3></div>`).join("")}</div></section>
+<section class="sec" style="padding-top:0">${title("",t("values"))}<div class="plaques">${FAT.values.map(v=>`<div class="plq" data-reveal><b style="font-size:46px">${v.icon}</b><h3 class="serif" style="font-size:24px;margin:8px 0">${L(v.title)}</h3><p style="font-size:15px">${L(v.text)}</p></div>`).join("")}</div></section></div>`;},
+join(){return `<div class="w"><div class="phead"><div class="orn caps">${t("cta_free")}</div><h1>${L({fr:"Monte <em>à bord</em>",en:"Come <em>aboard</em>"})}</h1></div>
+<div class="plaques" style="grid-template-columns:repeat(3,1fr);margin-bottom:90px">${FAT.steps.map((s,i)=>`<div class="plq" data-reveal><b>${i+1}</b><h3 class="serif" style="font-size:26px;margin:8px 0">${L(s.title)}</h3><p style="font-size:15px">${L(s.text)}</p></div>`).join("")}</div>
+${ticket()}<section class="sec">${title("",t("faq"))}<div style="max-width:900px;margin:auto">${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</div></section></div>`;},
+contact(){return `<div class="w"><div class="phead"><div class="orn caps">${L({fr:"Correspondance",en:"Correspondence"})}</div><h1>${L({fr:"Écris-<em>nous</em>",en:"Write <em>to us</em>"})}</h1></div>
+<div class="evp" style="padding-top:0"><form class="form"><label><span>${t("form_name")}</span><input required></label><label><span>${t("form_email")}</span><input type="email" required></label><label><span>${t("form_subject")}</span><select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label><span>${t("form_msg")}</span><textarea rows="4"></textarea></label><button class="btn" style="justify-self:start;cursor:pointer">${t("form_send")}</button><p data-thanks hidden class="serif" style="font-style:italic;font-size:22px;color:var(--green)">${t("form_thanks")}</p></form>
+<div><div class="ftable"><div><span>E-mail</span><b>${FAT.email}</b></div><div><span>${t("where")}</span><b>Paris, France</b></div><div><span>WhatsApp</span><b><a href="${FAT.whatsapp}" style="color:var(--bord)">${t("cta_join")} →</a></b></div></div><div style="width:180px;margin:50px auto 0;color:var(--green)">${TOWER}</div></div></div></div><div style="height:60px"></div>`;}
+};
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();});
+</script>
+</body>
+</html>

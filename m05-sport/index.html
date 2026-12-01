@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French AI Talents · Club sportif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1633;--blue:#1C3FD8;--red:#E8112D;--w:#fff;--lime:#D7FF3A;--grey:#9aa3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--w);font:500 17px/1.5 "Barlow",sans-serif;overflow-x:hidden}
+main{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1360px;margin:0 auto;padding:0 28px}
+.cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.anton{font-family:"Anton",sans-serif;text-transform:uppercase;font-weight:400}
+.it{font-style:italic;font-family:"Barlow Condensed";font-weight:900;text-transform:uppercase}
+.skew{transform:skewX(-10deg)}
+.unskew{transform:skewX(10deg)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;transition:.3s}
+header.solid,body:not(.home) header{background:rgba(10,22,51,.96);backdrop-filter:blur(8px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.crest{width:48px;height:56px;background:linear-gradient(90deg,var(--blue) 33%,#fff 33% 66%,var(--red) 66%);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);display:grid;place-items:center}
+.crest b{font:400 15px "Anton";color:var(--navy);background:#fff;padding:0 3px}
+.logo span{font:900 italic 22px/0.9 "Barlow Condensed";text-transform:uppercase}
+nav.n{display:flex;gap:4px}
+nav.n a{font:800 17px "Barlow Condensed";text-transform:uppercase;padding:10px 14px;letter-spacing:.04em;position:relative}
+nav.n a:after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;background:var(--red);transform:scaleX(0) skewX(-20deg);transition:.25s;transform-origin:left}
+nav.n a:hover:after,nav.n a.active:after{transform:scaleX(1) skewX(-20deg)}
+.hr{display:flex;align-items:center;gap:14px}
+.lang{font:800 15px "Barlow Condensed"}
+.lang button{background:none;border:0;color:var(--grey);font:inherit;cursor:pointer;padding:2px 4px}
+.lang button.is-active{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:14px 28px;font:900 italic 19px "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.2s}
+.btn:hover{background:var(--lime);color:var(--navy)}
+.btn.lime{background:var(--lime);color:var(--navy)}.btn.lime:hover{background:#fff}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff;clip-path:none}
+.burger{display:none;background:var(--red);border:0;color:#fff;font:800 16px "Barlow Condensed";padding:10px 14px;cursor:pointer}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding:120px 0 70px}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translateX(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,51,.3),rgba(10,22,51,.55) 50%,var(--navy))}
+.hero h1{font:400 clamp(64px,12vw,210px)/.86 "Anton";text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 .o{-webkit-text-stroke:2px #fff;color:transparent}
+.hero h1 .r{color:var(--red)}
+.hero h1 .l{color:var(--lime)}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:30px;flex-wrap:wrap}
+.hero p{max-width:560px;font-size:20px}
+.stripes{height:10px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.marq{background:var(--lime);color:var(--navy);overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-2deg) scale(1.05);margin:30px 0}
+.marq div{display:inline-flex;gap:40px;animation:mq 18s linear infinite;font:900 italic 42px "Barlow Condensed";text-transform:uppercase}
+.marq div span:after{content:"●";margin-left:40px;font-size:20px;vertical-align:middle;color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px;gap:20px;flex-wrap:wrap}
+.sh h2{font:400 clamp(48px,7vw,110px)/.88 "Anton";text-transform:uppercase}
+.sh h2 em{font-style:normal;color:var(--red)}
+.kick{font:800 15px "Barlow Condensed";text-transform:uppercase;letter-spacing:.18em;color:var(--lime)}
+.score{display:grid;grid-template-columns:repeat(4,1fr);background:#06102a;border:2px solid #1b2a55}
+.score div{padding:28px;border-right:2px solid #1b2a55;text-align:center}
+.score div:last-child{border-right:0}
+.score b{display:block;font:400 clamp(56px,7vw,100px)/1 "Anton";color:var(--lime);font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(215,255,58,.35)}
+.score span{font:800 16px "Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;color:var(--grey)}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;background:linear-gradient(105deg,var(--blue) 0 49.8%,var(--red) 50.2%);padding:46px;position:relative;overflow:hidden}
+.match .t{font:400 clamp(30px,4vw,60px)/1 "Anton";text-transform:uppercase}
+.match .vs{font:900 italic 80px "Barlow Condensed";background:var(--navy);width:140px;height:140px;border-radius:50%;display:grid;place-items:center;border:6px solid #fff}
+.match .right{text-align:right}
+.disc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.dc{position:relative;height:460px;overflow:hidden;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);transition:.4s}
+.dc img{transition:transform .6s;filter:saturate(.9)}
+.dc:hover img{transform:scale(1.1)}
+.dc:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,22,51,.95))}
+.dc .c{position:absolute;bottom:20px;left:12%;right:12%;z-index:2}
+.dc h3{font:400 34px/1 "Anton";text-transform:uppercase}
+.dc .n{position:absolute;top:14px;right:18%;z-index:2;font:400 64px "Anton";color:transparent;-webkit-text-stroke:1.5px #fff}
+.fixture{display:grid;grid-template-columns:110px 1fr 1.4fr auto;gap:24px;align-items:center;padding:20px 26px;background:#0f1f47;margin-bottom:8px;border-left:6px solid var(--red);transition:.2s}
+.fixture:hover{background:var(--blue);transform:translateX(8px)}
+.fixture .d{font:400 38px/1 "Anton"}
+.fixture .d small{display:block;font:800 14px "Barlow Condensed";text-transform:uppercase;letter-spacing:.1em;color:var(--grey)}
+.fixture h3{font:800 italic 30px/1 "Barlow Condensed";text-transform:uppercase}
+.fixture.past{border-left-color:var(--grey);opacity:.8}
+.pill{display:inline-block;background:var(--lime);color:var(--navy);font:800 13px "Barlow Condensed";text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;transform:skewX(-10deg)}
+.pill.red{background:var(--red);color:#fff}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.q{background:#fff;color:var(--navy);padding:30px;position:relative}
+.q:before{content:"“";position:absolute;top:-30px;left:20px;font:400 120px/1 "Anton";color:var(--red)}
+.q p{font:700 italic 22px/1.25 "Barlow Condensed";text-transform:uppercase}
+.q .who{display:flex;gap:12px;align-items:center;margin-top:20px}
+.q .who img{width:50px;height:50px;border-radius:50%}
+.join{background:var(--red);position:relative;overflow:hidden;padding:80px 0}
+.join:before{content:"200+";position:absolute;right:-40px;bottom:-80px;font:400 380px/1 "Anton";color:rgba(255,255,255,.1)}
+.join .g{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center;position:relative}
+.join h2{font:400 clamp(56px,9vw,150px)/.85 "Anton";text-transform:uppercase}
+.qr{background:#fff;padding:14px;transform:rotate(4deg)}.qr svg{width:100%;display:block}
+.sponsors{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid #1b2a55}
+.sponsors span{flex:1 1 20%;text-align:center;padding:30px 10px;border-right:2px solid #1b2a55;border-bottom:2px solid #1b2a55;font:900 italic 26px "Barlow Condensed";text-transform:uppercase;color:var(--grey);transition:.2s}
+.sponsors span:hover{color:#fff;background:var(--blue)}
+.pagehead{padding:150px 0 50px;position:relative;overflow:hidden}
+.pagehead h1{font:400 clamp(72px,13vw,220px)/.84 "Anton";text-transform:uppercase}
+.pagehead .ghost{position:absolute;right:-20px;top:80px;font:400 300px/1 "Anton";color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);white-space:nowrap}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cal{background:#0f1f47;padding:24px}
+.cal h3{font:400 34px "Anton";text-transform:uppercase;margin-bottom:16px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .g>*{aspect-ratio:1;display:grid;place-items:center;font:800 18px "Barlow Condensed";background:#14275a}
+.cal .g .wd{background:none;color:var(--grey);font-size:14px;aspect-ratio:auto;padding:6px 0}
+.cal .g .o{opacity:.2}
+.cal .g a{background:var(--red);transform:skewX(-8deg);box-shadow:0 0 0 2px #fff}
+.cal .g .tb{background:repeating-linear-gradient(-45deg,var(--lime) 0 4px,#14275a 4px 9px);color:var(--navy)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:50px 0 24px}
+.filters button{background:#0f1f47;border:0;color:#fff;font:800 16px "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;padding:10px 18px;cursor:pointer;transform:skewX(-10deg)}
+.filters button.is-active{background:var(--lime);color:var(--navy)}
+.dhero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:140px 0 60px;overflow:hidden}
+.dhero .bg{position:absolute;inset:0;z-index:-2}
+.dhero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,var(--navy) 92%)}
+.dhero h1{font:400 clamp(60px,10vw,170px)/.86 "Anton";text-transform:uppercase;margin:14px 0}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;color:var(--navy)}
+.facts div{padding:20px;border-right:1px solid #dfe3ee}
+.facts span{font:800 13px "Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;color:var(--red)}
+.facts b{display:block;font:800 22px/1.1 "Barlow Condensed";text-transform:uppercase;margin-top:4px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:50px}
+.prog div{display:flex;gap:20px;padding:18px 0;border-bottom:2px solid #1b2a55;align-items:center}
+.prog b{font:400 30px "Anton";color:var(--lime);min-width:90px}
+.ep{display:grid;grid-template-columns:280px 1fr;background:#0f1f47;margin-bottom:20px;overflow:hidden}
+.ep .ph{height:280px;position:relative}
+.ep .ph .n{position:absolute;bottom:-20px;left:10px;font:400 140px/1 "Anton";color:var(--lime);mix-blend-mode:difference}
+.ep .c{padding:30px 36px}
+.ep h3{font:400 clamp(30px,3.6vw,52px)/.95 "Anton";text-transform:uppercase;margin:10px 0}
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pl{background:linear-gradient(180deg,var(--blue),#0f1f47);position:relative;overflow:hidden;transition:.3s}
+.pl:hover{transform:translateY(-8px)}
+.pl .ph{height:300px;mask-image:linear-gradient(#000 70%,transparent)}
+.pl .num{position:absolute;top:10px;right:14px;font:400 70px/1 "Anton";color:var(--lime)}
+.pl .c{padding:0 18px 20px;margin-top:-20px;position:relative}
+.pl h3{font:800 italic 26px/1 "Barlow Condensed";text-transform:uppercase}
+details{background:#0f1f47;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font:800 italic 24px "Barlow Condensed";text-transform:uppercase;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--lime)}
+details[open]{border-left:6px solid var(--lime)}
+details[open] summary:after{content:"−"}
+details p{padding:0 24px 22px;color:#cfd5e6}
+.form{display:grid;gap:14px}
+.form input,.form select,.form textarea{width:100%;background:#0f1f47;border:0;border-bottom:3px solid var(--blue);padding:16px;color:#fff;font:600 18px "Barlow";outline:0}
+.form input:focus,.form textarea:focus{border-color:var(--lime)}
+.form label span{font:800 14px "Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;color:var(--grey)}
+footer{background:#050c1f;padding:70px 0 30px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h4{font:800 16px "Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;color:var(--lime);margin-bottom:12px}
+footer a{display:block;padding:3px 0;color:#cfd5e6}
+footer a:hover{color:#fff}
+[data-reveal]{opacity:0;transform:translateX(-40px) skewX(-6deg);transition:.7s cubic-bezier(.2,.8,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(max-width:900px){
+  nav.n,.hr .btn{display:none}.burger{display:block}
+  body.menu-open nav.n{display:flex;flex-direction:column;position:fixed;top:78px;left:0;right:0;background:var(--navy);padding:20px;border-bottom:4px solid var(--red)}
+  .score{grid-template-columns:1fr 1fr}.score div:nth-child(2){border-right:0}
+  .match{grid-template-columns:1fr;text-align:center;padding:30px}.match .right{text-align:center}.match .vs{margin:auto;width:90px;height:90px;font-size:50px}
+  .disc{grid-template-columns:1fr 1fr}.dc{height:300px}.dc:last-child{grid-column:span 2}
+  .fixture{grid-template-columns:80px 1fr;}.fixture .x{display:none}
+  .quotes,.cals,.two,.join .g,.ep{grid-template-columns:1fr}
+  .roster{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  footer .g{grid-template-columns:1fr 1fr}
+  .join .qr{width:200px}
+}
+
+@media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../shared/content.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+const {L,t,img}=FAT;
+const header=()=>`<header id="hd"><div class="w hd"><a class="logo" href="#/"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a>
+<nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav>
+<div class="hr"><span class="lang"><button data-lang="fr">FR</button>/<button data-lang="en">EN</button></span><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a><button class="burger" data-menu>${t("menu")}</button></div></div></header>`;
+const footer=()=>`<footer><div class="w"><div class="g"><div><a class="logo" href="#/"><div class="crest"><b>FAT</b></div><span>French AI<br>Talents</span></a><p style="margin-top:16px;color:#cfd5e6;max-width:360px">${L(FAT.text.mission)}</p></div>
+<div><h4>${L({fr:"Le club",en:"The club"})}</h4>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div>
+<div><h4>${t("follow")}</h4><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="#">Strava</a><a href="${FAT.socials.discord}">Discord</a></div>
+<div><h4>Contact</h4><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><a href="#">${t("privacy")}</a></div></div>
+<div class="stripes" style="margin:40px 0 20px"></div><p class="cond" style="color:var(--grey);font-weight:800">© 2026 French AI Talents · ${t("made_in")}</p></div></footer>`;
+const marq=w=>`<div class="marq"><div>${[...w,...w,...w].map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+const fixture=e=>`<a class="fixture ${e.status}" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><div class="d">${e.date?FAT.evDay(e):"~15"}<small>${FAT.evMonth(e)}</small></div><div><span class="pill ${e.status==="past"?"":"red"}">${FAT.type(e.type)}</span><h3 style="margin-top:8px">${L(e.title)}</h3></div><div class="x" style="color:var(--grey)">${FAT.evPlace(e)}${e.attendees?` · <b style="color:#fff">${e.attendees}</b> ${t("participants")}`:""}</div><span class="cond" style="font-weight:800">${e.status==="past"?L({fr:"Résumé",en:"Recap"}):L({fr:"J'y vais",en:"I'm in"})} →</span></a>`;
+const join=()=>`<section class="join"><div class="w g"><div><span class="kick" style="color:#fff">${L({fr:"Saison 2026–27 · Licence gratuite",en:"Season 2026–27 · Free membership"})}</span><h2 style="margin:14px 0 20px">${L({fr:"Entre<br>dans l'équipe",en:"Join<br>the team"})}</h2><p style="font-size:20px;max-width:520px;margin-bottom:26px">${L({fr:"Pas de sélection, pas de cotisation. Rejoins le groupe WhatsApp et viens au prochain entraînement.",en:"No tryouts, no fees. Join the WhatsApp group and come to the next session."})}</p><a class="btn lime" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} →</a></div><div class="qr">${FAT.qr("#0A1633")}</div></div></section>`;
+
+const views={
+home(){const n=FAT.next();return `
+<section class="hero"><div class="bg"><img src="${img("runners",1920,1200)}" alt=""></div><div class="w">
+<span class="kick" data-reveal>French AI Talents · ${L({fr:"Club de passionnés d'IA · Paris",en:"AI enthusiasts club · Paris"})}</span>
+<h1 data-reveal>${L({fr:`On court.<br><span class="o">On grimpe.</span><br><span class="r">On pagaie.</span><br>On parle <span class="l">IA.</span>`,en:`We run.<br><span class="o">We climb.</span><br><span class="r">We paddle.</span><br>We talk <span class="l">AI.</span>`})}</h1>
+<div class="row"><p data-reveal>${L(FAT.text.pitch)}</p><div style="display:flex;gap:12px;flex-wrap:wrap" data-reveal><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")}</a><a class="btn ghost" href="${FAT.link("events")}">${L({fr:"Le calendrier",en:"Fixtures"})}</a></div></div></div></section>
+<div class="stripes"></div>
+${marq(L({fr:["Run club","Escalade","Paddle","Afterwork","Podcast","Allez les Bleus de l'IA"],en:["Run club","Climbing","Paddle","Afterwork","Podcast","Go French AI"]}))}
+<section class="sec" style="padding-top:60px"><div class="w"><div class="sh"><h2>${L({fr:"Prochain<br><em>match</em>",en:"Next<br><em>match</em>"})}</h2><span class="kick">${FAT.evDate(n)}</span></div>
+<a class="match" href="${FAT.link("event",n.id)}" data-reveal><div><span class="kick" style="color:#fff">${L({fr:"Domicile",en:"Home"})}</span><div class="t">French AI<br>Talents</div></div><div class="vs">VS</div><div class="right"><span class="kick" style="color:#fff">${L({fr:"Extérieur",en:"Away"})}</span><div class="t">${L({fr:"La Seine<br>en paddle",en:"The Seine<br>by paddle"})}</div></div></a>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:16px;flex-wrap:wrap"><p class="cond" style="font-weight:800;font-size:20px">⏱ ${L({fr:`Coup d'envoi dans ~${FAT.daysUntil(n)} jours · ${t("place_tbc")}`,en:`Kick-off in ~${FAT.daysUntil(n)} days · ${t("place_tbc")}`})}</p><a class="btn lime" href="${FAT.link("event",n.id)}">${t("see_event")}</a></div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="score">${FAT.stats.map(s=>`<div><b data-count="${s.value}">0</b><span>${t(s.key)}</span></div>`).join("")}</div></div></section>
+<section class="sec" style="padding-top:20px"><div class="w"><div class="sh"><h2>${L({fr:"Nos <em>disciplines</em>",en:"Our <em>disciplines</em>"})}</h2><a class="btn ghost" href="${FAT.link("events")}">${t("see_all")}</a></div>
+<div class="disc">${FAT.formats.map((f,i)=>`<a class="dc" href="${FAT.link("events")}" data-reveal><img src="${img(f.photo,500,800)}" alt=""><span class="n">0${i+1}</span><div class="c"><span class="pill">${L(f.freq)}</span><h3 style="margin-top:8px">${FAT.type(f.type)}</h3><p style="font-size:14px;color:#cfd5e6;margin-top:6px">${L(f.text)}</p></div></a>`).join("")}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="sh"><h2>${L({fr:"Le <em>calendrier</em>",en:"The <em>fixtures</em>"})}</h2></div>${FAT.upcoming().map(fixture).join("")}</div></section>
+<section class="sec" style="background:var(--blue)"><div class="w"><span class="kick">${t("mission")}</span><p class="anton" style="font-size:clamp(34px,4.6vw,72px);line-height:1;margin-top:20px" data-reveal>${L(FAT.text.ambition)}</p></div></section>
+<section class="sec"><div class="w"><div class="sh"><h2>${L({fr:"Dans les <em>vestiaires</em>",en:"In the <em>locker room</em>"})}</h2></div><div class="quotes">${FAT.testimonials.map(x=>`<div class="q" data-reveal><p>${L(x.quote)}</p><div class="who"><img src="${img(x.photo,120,120)}" alt=""><div><b>${x.name}</b><br><span style="font-size:14px">${L(x.role)}</span></div></div></div>`).join("")}</div></div></section>
+<section style="padding-bottom:100px"><div class="w"><span class="kick">${t("partners")}</span><div class="sponsors" style="margin-top:20px">${FAT.partners.map(p=>`<span>${p}</span>`).join("")}</div></div></section>
+${join()}`;},
+events(){return `<section class="pagehead"><div class="ghost">2026–27</div><div class="w"><span class="kick">${L({fr:"Saison 2026–27",en:"Season 2026–27"})}</span><h1>${L({fr:"Calen<br>drier",en:"Fix<br>tures"})}</h1></div></section>
+<div class="w"><div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal" data-reveal><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<span class="wd">${d}</span>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];return e?`<a href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}</a>`:`<span class="${d.inMonth?(d.tbc.length?"tb":""):"o"}">${d.d}</span>`}).join("")}</div><p style="margin-top:14px;font-size:14px;color:var(--grey)"><span class="pill red">●</span> ${L({fr:"Événement",en:"Event"})} &nbsp; <span class="pill">▨</span> ${L({fr:"Paddle, date à confirmer",en:"Paddle, date TBC"})}</p></div>`}).join("")}</div>
+<div data-filter-group="#fx"><div class="filters"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
+<div id="fx"><h2 class="anton" style="font-size:56px;margin:20px 0">${t("upcoming")}</h2>${FAT.upcoming().map(fixture).join("")}<h2 class="anton" style="font-size:56px;margin:60px 0 20px">${L({fr:"Résultats",en:"Results"})}</h2>${FAT.past().map(fixture).join("")}</div></div><div style="height:100px"></div>`;},
+event(id){const e=FAT.event(id)||FAT.next(),up=e.status==="upcoming";return `
+<section class="dhero"><div class="bg"><img src="${img(e.photo,1920,1200)}" alt=""></div><div class="w"><a class="cond" style="font-weight:800" href="${FAT.link("events")}">← ${t("back")}</a><div style="margin-top:20px"><span class="pill red">${FAT.type(e.type)}</span> <span class="pill">${up?t("upcoming"):t("past")}</span></div><h1>${L(e.title)}</h1><p style="font-size:22px;max-width:640px">${L(e.short)}</p></div></section>
+<div class="w"><div class="facts">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[up?t("spots"):t("participants"),e.spots||e.attendees]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div>
+<section class="sec"><div class="w two"><div><span class="kick">${L({fr:"Le briefing",en:"The briefing"})}</span><p style="font-size:22px;margin:16px 0 40px">${L(e.desc)}</p>
+${e.program?`<span class="kick">${t("program")}</span><div class="prog" style="margin-top:10px">${e.program.map(p=>`<div><b>${p.t}</b><span style="font-size:19px">${L(p)}</span></div>`).join("")}</div>`:""}
+${e.bring?`<span class="kick" style="display:block;margin-top:40px">${t("bring")}</span><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${L(e.bring).map(b=>`<span class="pill" style="font-size:16px;padding:8px 14px">${b}</span>`).join("")}</div>`:""}</div>
+<div><div style="height:420px;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)"><img src="${img(e.photo2,700,840)}" alt=""></div>${up?`<a class="btn" style="margin-top:24px;width:100%;justify-content:center" href="${FAT.whatsapp}" target="_blank">${t("register")} →</a><p style="color:var(--grey);margin-top:10px;font-size:15px">${t("register_note")}</p>`:""}</div></div></section>
+<div class="w"><span class="kick">${t("other_events")}</span><div style="margin-top:20px">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(fixture).join("")}</div></div><div style="height:100px"></div>`;},
+podcast(){return `<section class="pagehead"><div class="ghost">MIC</div><div class="w"><span class="kick">${L({fr:"Les causeries d'après-match",en:"Post-match talks"})}</span><h1>Podcast</h1><p style="font-size:20px;max-width:640px;margin-top:20px">${L({fr:"Chaque mois, un fondateur ou une dirigeante de l'IA française passe au micro. À la clé : des Golden Tickets pour visiter leurs bureaux.",en:"Every month, a French AI founder or executive takes the mic. Up for grabs: Golden Tickets to visit their offices."})}</p></div></section>
+<div class="w">${FAT.episodes.map(e=>`<div class="ep" data-reveal><div class="ph"><img src="${img(e.photo,600,600)}" alt=""><span class="n">${String(e.n).padStart(2,"0")}</span></div><div class="c"><span class="pill">${FAT.fmt(e.date)} · ${e.duration} min</span><h3>${L(e.title)}</h3><p class="cond" style="font-weight:800;font-size:20px;color:var(--lime)">${e.guest} — ${L(e.role)}</p><p style="color:#cfd5e6;margin:12px 0 22px">${L(e.text)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#">▶ YouTube</a><a class="btn ghost" href="#">Spotify</a></div></div></div>`).join("")}</div><div style="height:80px"></div>${join()}`;},
+about(){return `<section class="pagehead"><div class="ghost">CLUB</div><div class="w"><span class="kick">${L({fr:"Fondé en 2026",en:"Founded in 2026"})}</span><h1>${L({fr:"Le<br>club",en:"The<br>club"})}</h1></div></section>
+<div class="w"><p style="font-size:24px;max-width:900px" data-reveal>${L(FAT.text.story)}</p></div>
+<section class="sec"><div class="w"><div class="sh"><h2>${L({fr:"L'<em>effectif</em>",en:"The <em>squad</em>"})}</h2></div><div class="roster">${FAT.team.map((m,i)=>`<a class="pl" href="${m.linkedin}" data-reveal><div class="ph"><img src="${img(m.photo,500,600)}" alt=""></div><span class="num">${[10,7,9,11][i]}</span><div class="c"><span class="pill">${L(m.role)}</span><h3 style="margin-top:8px">${m.name}</h3><p style="font-size:14px;color:#cfd5e6;margin-top:6px">${L(m.bio)}</p></div></a>`).join("")}<a class="pl" href="${FAT.link("contact")}" style="background:var(--red)" data-reveal><div class="ph" style="display:grid;place-items:center;font:400 140px 'Anton'">?</div><span class="num" style="color:#fff">12</span><div class="c"><h3>${t("you")}</h3><p style="font-size:14px;margin-top:6px">${t("you_role")}</p></div></a></div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="sh"><h2>${L({fr:"Le <em>palmarès</em>",en:"The <em>record</em>"})}</h2></div>${FAT.timeline.map(x=>`<div class="fixture" style="grid-template-columns:200px 1fr" data-reveal><div class="d" style="font-size:30px">${L(x.date)}</div><h3 style="font-size:24px">${L(x.text)}</h3></div>`).join("")}</div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="score">${FAT.values.map(v=>`<div style="text-align:left"><b style="font-size:50px">${v.icon}</b><h3 class="cond" style="font-weight:800;font-size:24px;margin:10px 0 6px">${L(v.title)}</h3><p style="color:#cfd5e6;font-size:15px">${L(v.text)}</p></div>`).join("")}</div></div></section>`;},
+join(){return `<section class="pagehead"><div class="ghost">GO</div><div class="w"><span class="kick">${t("cta_free")}</span><h1>${L({fr:"Rejoins<br>le club",en:"Join<br>the club"})}</h1></div></section>
+<div class="w"><div class="score">${FAT.steps.map((s,i)=>`<div style="text-align:left" data-reveal><b>0${i+1}</b><h3 class="cond" style="font-weight:800;font-size:28px;margin:10px 0 6px">${L(s.title)}</h3><p style="color:#cfd5e6">${L(s.text)}</p></div>`).join("")}<div style="background:var(--red);display:grid;place-items:center"><a class="btn lime" href="${FAT.whatsapp}" target="_blank">WhatsApp →</a></div></div></div>
+<section class="sec"><div class="w"><div class="sh"><h2>FAQ</h2></div>${FAT.faq.map(f=>`<details><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</div></section>${join()}`;},
+contact(){return `<section class="pagehead"><div class="ghost">HELLO</div><div class="w"><span class="kick">Contact</span><h1>${L({fr:"Passe<br>la balle",en:"Pass<br>the ball"})}</h1></div></section>
+<div class="w two"><form class="form"><label><span>${t("form_name")}</span><input required></label><label><span>${t("form_email")}</span><input type="email" required></label><label><span>${t("form_subject")}</span><select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label><span>${t("form_msg")}</span><textarea rows="5"></textarea></label><button class="btn" style="border:0;cursor:pointer;justify-self:start">${t("form_send")} →</button><p data-thanks hidden class="pill" style="font-size:18px;padding:10px 16px">${t("form_thanks")}</p></form>
+<div style="background:var(--blue);padding:36px;align-self:start"><span class="kick">E-mail</span><p class="cond" style="font-weight:800;font-size:28px;margin-bottom:20px">${FAT.email}</p><span class="kick">${t("where")}</span><p class="cond" style="font-weight:800;font-size:28px;margin-bottom:20px">Paris, France</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")}</a></div></div><div style="height:100px"></div>`;}
+};
+FAT.start(r=>{document.body.classList.toggle("home",r.name==="home");document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();});
+addEventListener("scroll",()=>{const h=document.getElementById("hd");h&&h.classList.toggle("solid",scrollY>60)});
+</script>
+</body>
+</html>
