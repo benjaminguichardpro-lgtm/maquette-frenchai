@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);fo
 </div></header>
 <main class="w"><div class="grid" id="grid"></div></main>
 <div class="modal" id="modal"><button class="close" id="close">×</button><div class="phone"><iframe id="phone" title="Aperçu mobile"></iframe></div></div>
-<footer><div class="w">Maquettes réalisées pour French AI Talents · Décembre 2026 · Logo définitif à intégrer</div></footer>
+<footer><div class="w">Maquettes réalisées pour French AI Talents · Décembre 2026 · Nouveau logo intégré aux maquettes 08 et 10</div></footer>
 <script>
 const M=[
  ["m01-journal","Le Journal","Un quotidien parisien : manchette, colonnes, lettrines et bulletin d'adhésion à découper. Sérieux, cultivé, très « presse française ».",["Éditorial","Serif","Noir & blanc"],["#F3EEE3","#151413","#C8201A"]],
@@ -56,9 +56,9 @@ const M=[
  ["m05-sport","Club sportif","Esprit maillot de l'équipe de France : « prochain match », calendrier façon saison et effectif numéroté. Énergie run, escalade et padel.",["Sport","Condensé","Bleu-blanc-rouge"],["#0A1633","#1C3FD8","#E8112D","#D7FF3A"]],
  ["m06-affiche","Affiche parisienne","Art déco, Tour Eiffel, plaques émaillées, ligne de métro pour la navigation et ticket t+ pour adhérer. Le Paris rétro.",["Art déco","Paris","Rétro"],["#F2E7D0","#1E4A38","#D9962B","#8E2B2B"]],
  ["m07-y2k","OS 2000","Un bureau Windows années 2000 : fenêtres déplaçables, WinAmp pour le podcast, MSN pour les témoignages. Nostalgie et humour.",["Y2K","Pixel","Ludique"],["#7FB2FF","#B9A3FF","#FF9ECF","#E6E3F0"]],
- ["m08-maison","La Maison","L'élégance d'une maison de couture : noir, or, serif fin, invitation au cercle. Le luxe à la française.",["Luxe","Noir & or","Serif"],["#0B0B0C","#EDE6D9","#C8A96A"]],
+ ["m08-maison","La Maison","L'élégance d'une maison de couture : grands titres fins, invitation au cercle. Nouveau logo, Poppins et ses bleus, en mode clair ou sombre.",["Luxe","Logo officiel","Clair / sombre"],["#FFFFFF","#0A1633","#1F5FD6","#04060D","#3D8BFF"]],
  ["m09-carnet","Le Carnet","Un carnet de bord : polaroids, scotch, post-it, écriture manuscrite et to-do. Chaleureux et humain.",["Scrapbook","Manuscrit","Chaleureux"],["#FBF7EE","#2C53C9","#E0433A","#FFE066","#A8E6CF"]],
- ["m10-orbit","Orbite","Un réseau de particules en 3D qui se transforme en Tour Eiffel au scroll. Verre dépoli et dégradé tricolore : le futur de l'IA française.",["Futuriste","3D","Immersif"],["#04050B","#4D7CFF","#F2F4FF","#FF4D5E"]],
+ ["m10-orbit","Orbite","Un réseau de particules en 3D qui se transforme en Tour Eiffel au scroll. Verre dépoli et dégradé bleu du nouveau logo, en Poppins, en mode sombre ou clair.",["Futuriste","Logo officiel","Clair / sombre"],["#03060F","#1D4DFF","#3FDCFF","#F5F8FD","#0B2A80"]],
 ];
 const g=document.getElementById("grid");
 g.innerHTML=M.map(([dir,name,desc,tags,sw],i)=>`<article class="card"><div class="prev"><span class="num">${String(i+1).padStart(2,"0")}</span><iframe loading="lazy" src="${dir}/index.html#home" title="${name}" tabindex="-1"></iframe><a href="${dir}/index.html" aria-label="${name}"></a></div>
