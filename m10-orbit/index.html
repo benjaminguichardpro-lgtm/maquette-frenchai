@@ -300,17 +300,20 @@ function frame(){
   const sB=Math.min(W*(innerWidth<800?.56:.47),H*1.02),sT=Math.min(W,H)*.3;
   const scale=home?sB+(sT-sB)*p:Math.min(W*.2,H*.45),cx=W*(home?.5-.22*p*(innerWidth>900?1:0):.75),cy=H*(home?(innerWidth<800?.36:.4)+.14*p:.55);
   const ry=p*(ang+mx*.5),rx=p*(-.12+my*.3),cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
+  /* Dots fade out where they pass behind hero text (tight line boxes of the headline and paragraph) */
+  const TR=[];if(home)document.querySelectorAll(".hero h1,.hero p").forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())if(r.bottom>0&&r.top<innerHeight)TR.push([r.left*DPR,r.top*DPR,r.right*DPR,r.bottom*DPR]);});
+  const FM=28*DPR,fade=(x,y)=>{let m=1;for(const r of TR){const dx=Math.max(r[0]-x,0,x-r[2]),dy=Math.max(r[1]-y,0,y-r[3]);if(dx>=FM||dy>=FM)continue;const d=Math.hypot(dx,dy);if(d<FM){const v=.08+.92*(d/FM)**2;if(v<m)m=v;}}return m;};
   const pr=new Array(N);
   for(let i=0;i<N;i++){const a=bridge[i],b=tw[i];let x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p,z=a[2]+(b[2]-a[2])*p;
     let x2=x*cy1-z*sy1,z2=x*sy1+z*cy1;let y2=y*cx1-z2*sx1,z3=y*sx1+z2*cx1;const f=3/(3+z3);let sx=cx+x2*scale*f,sy=cy-y2*scale*f;
     const k=1-p;if(k>.001){const ph=PH[i],dr=DPR*1.4*k;sx+=Math.sin(clock*1.3+ph)*dr;sy+=Math.cos(clock*1.05+ph*1.7)*dr;
       const dx=sx-px,dy=sy-py,d2=dx*dx+dy*dy,Rr=120*DPR;let tx=0,ty=0;if(d2<Rr*Rr){const d=Math.sqrt(d2)||1,f2=(1-d/Rr)**2*70*DPR*k;tx=dx/d*f2;ty=dy/d*f2;}
       DX[i]+=(tx-DX[i])*.12;DY[i]+=(ty-DY[i])*.12;sx+=DX[i];sy+=DY[i];}
-    pr[i]=[sx,sy,z3,f,x2];}
+    pr[i]=[sx,sy,z3,f,x2,TR.length?fade(sx,sy):1];}
   ctx.lineWidth=DPR*.6;
   const la=(1-p)*.24*(home?1:.5);
-  if(la>.01){ctx.strokeStyle=`rgba(${PAL[1].join(",")},${la})`;ctx.beginPath();for(const[i,j]of pairs){ctx.moveTo(pr[i][0],pr[i][1]);ctx.lineTo(pr[j][0],pr[j][1]);}ctx.stroke();}
-  for(let i=0;i<N;i++){const q=pr[i],a=Math.min(1,(.3+.7*(1-(q[2]+1)/2))*(1+.8*(1-p)))*(home?1:.5);ctx.fillStyle=`rgba(${col(Math.max(-1,Math.min(1,q[4])))},${a})`;const s=DPR*(1.1+.8*(1-p)+1.5*q[3]*(1-(q[2]+1)/2));ctx.fillRect(q[0]-s/2,q[1]-s/2,s,s);}
+  if(la>.01){ctx.strokeStyle=`rgba(${PAL[1].join(",")},${la})`;ctx.beginPath();for(const[i,j]of pairs){if(pr[i][5]<.7||pr[j][5]<.7)continue;ctx.moveTo(pr[i][0],pr[i][1]);ctx.lineTo(pr[j][0],pr[j][1]);}ctx.stroke();}
+  for(let i=0;i<N;i++){const q=pr[i],a=Math.min(1,(.3+.7*(1-(q[2]+1)/2))*(1+.8*(1-p)))*(home?1:.5)*q[5];ctx.fillStyle=`rgba(${col(Math.max(-1,Math.min(1,q[4])))},${a})`;const s=DPR*(1.1+.8*(1-p)+1.5*q[3]*(1-(q[2]+1)/2));ctx.fillRect(q[0]-s/2,q[1]-s/2,s,s);}
   requestAnimationFrame(frame);
 }
 frame();
