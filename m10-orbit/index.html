@@ -208,6 +208,16 @@ footer a:hover{color:var(--fg)}
   .facts{position:static}footer .g{grid-template-columns:1fr 1fr}
 }
 
+@media(max-width:960px){
+  footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>:first-child{grid-column:1/-1}footer a{overflow-wrap:anywhere}
+  .stats,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.vals{grid-template-columns:1fr}.vals>:last-child{grid-column:auto}
+  .mem h3{font-size:15px;overflow-wrap:break-word}.mem .c p{overflow-wrap:break-word}
+  .phead h1,.dhero h1{letter-spacing:-.025em}
+  .dbody .glass[style*="padding:36px"]{padding:24px!important}.prog div{padding:14px 16px;gap:14px}.prog b{min-width:50px}
+  .facts span{white-space:nowrap}.facts b{min-width:0;overflow-wrap:anywhere;text-align:right}.dbody{grid-template-columns:minmax(0,1fr)}.chip b{white-space:nowrap}
+  .poster .pc{width:min(300px,78%)}.pc h4{font-size:22px;overflow-wrap:break-word}
+}
+@media(max-width:380px){.logo img{height:22px}.hd{gap:4px}.hr{gap:4px}}
 @media(max-width:900px){[style*="grid-template-columns"]:not(li){grid-template-columns:1fr!important}.form input,.form select,.form textarea{min-width:0;width:100%}.stats .glass{padding:20px}.stats b{font-size:34px}}
 </style>
 </head>
