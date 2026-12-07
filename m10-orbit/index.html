@@ -300,8 +300,8 @@ function frame(){
   const sB=Math.min(W*(innerWidth<800?.56:.47),H*1.02),sT=Math.min(W,H)*.3;
   const scale=home?sB+(sT-sB)*p:Math.min(W*.2,H*.45),cx=W*(home?.5-.22*p*(innerWidth>900?1:0):.75),cy=H*(home?(innerWidth<800?.36:.4)+.14*p:.55);
   const ry=p*(ang+mx*.5),rx=p*(-.12+my*.3),cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
-  /* Dots fade out where they pass behind hero text (tight line boxes of the headline and paragraph) */
-  const TR=[];if(home)document.querySelectorAll(".hero h1,.hero p").forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())if(r.bottom>0&&r.top<innerHeight)TR.push([r.left*DPR,r.top*DPR,r.right*DPR,r.bottom*DPR]);});
+  /* Dots fade out where they pass behind the hero paragraph (tight line boxes); the headline stays on top of them */
+  const TR=[];if(home)document.querySelectorAll(".hero p").forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())if(r.bottom>0&&r.top<innerHeight)TR.push([r.left*DPR,r.top*DPR,r.right*DPR,r.bottom*DPR]);});
   const FM=28*DPR,fade=(x,y)=>{let m=1;for(const r of TR){const dx=Math.max(r[0]-x,0,x-r[2]),dy=Math.max(r[1]-y,0,y-r[3]);if(dx>=FM||dy>=FM)continue;const d=Math.hypot(dx,dy);if(d<FM){const v=.08+.92*(d/FM)**2;if(v<m)m=v;}}return m;};
   const pr=new Array(N);
   for(let i=0;i<N;i++){const a=bridge[i],b=tw[i];let x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p,z=a[2]+(b[2]-a[2])*p;
