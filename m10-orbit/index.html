@@ -51,7 +51,7 @@ nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
 .btn.sm{padding:10px 18px;font-size:11px}
 .burger{display:none;background:rgba(var(--fgr),.08);border:0;color:var(--fg);width:40px;height:40px;border-radius:50%;cursor:pointer}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 0 80px;position:relative}
-.hero h1{font:900 clamp(48px,10.5vw,180px)/.86 "Poppins";letter-spacing:-.04em;text-shadow:0 0 80px rgba(var(--c1r),.35)}
+.hero h1{font:800 clamp(40px,6.2vw,100px)/1.02 "Poppins";letter-spacing:-.04em;text-shadow:0 0 80px rgba(var(--c1r),.35)}
 .hero p{max-width:600px;margin:30px auto;color:var(--soft);font-size:19px}
 .chip{display:inline-flex;gap:10px;align-items:center;padding:8px 16px 8px 8px;border-radius:99px;font-size:13px;margin-bottom:30px}
 .chip b{color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2));padding:3px 10px;border-radius:99px;font:500 10px "Poppins";letter-spacing:.1em}
@@ -71,6 +71,20 @@ nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
 .next .ph{min-height:480px;position:relative}
 .next .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,rgba(var(--bgr),.6))}
 .next .c{padding:50px}
+.next .ph{cursor:pointer}
+.next .hint{position:absolute;top:16px;left:16px;z-index:1;padding:7px 14px;border-radius:99px;background:rgba(var(--bgr),.65);backdrop-filter:blur(8px);font:500 11px "Poppins";letter-spacing:.08em;transition:opacity .3s}
+.poster{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(var(--bgr),.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .45s;pointer-events:none}
+.poster .pc{width:min(300px,62%);aspect-ratio:3/4;position:relative;border-radius:14px;overflow:hidden;color:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.18);transform:translateY(26px) rotate(-5deg) scale(.9);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.next:hover .poster,.next .ph.on .poster{opacity:1}.next:hover .hint,.next .ph.on .hint{opacity:0}
+.next:hover .poster .pc,.next .ph.on .poster .pc{transform:rotate(-2deg)}
+.pc>img{position:absolute;inset:0}
+.pc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,15,.6),transparent 34%,rgba(29,77,255,.25) 55%,rgba(3,6,15,.94))}
+.pc .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 8px "Poppins";letter-spacing:.18em;text-transform:uppercase}
+.pc .top img{width:auto;height:22px;object-fit:contain}
+.pc .kick{font:600 10px "Poppins";letter-spacing:.2em;text-transform:uppercase;color:#8fe6ff}
+.pc h4{font:900 clamp(26px,2.6vw,36px)/.92 "Poppins";letter-spacing:-.03em;text-transform:uppercase;margin:8px 0 10px}
+.pc .meta{font:500 11px/1.5 "Poppins";opacity:.9}
 .next h3{font:700 clamp(32px,3.6vw,54px)/1 "Poppins";letter-spacing:-.03em;margin:16px 0}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}
 .cd div{padding:14px 6px;text-align:center;border-radius:14px;background:rgba(var(--fgr),.05);border:1px solid var(--edge)}
@@ -163,9 +177,10 @@ footer a:hover{color:var(--fg)}
 [data-reveal].in{opacity:1;transform:none;filter:none}
 @media(max-width:960px){
   nav.n,.hr .btn{display:none}.burger{display:block}
+  .pc .top span{display:none}
   .logo img{height:26px}.hd{padding:8px 8px 8px 14px;gap:8px}.hr{gap:6px}.tg,.burger{width:36px;height:36px}.lang button{padding:6px 7px}
   body.menu-open nav.n{display:flex;flex-direction:column;position:fixed;top:76px;left:14px;right:14px;background:rgba(var(--bgr),.96);border:1px solid var(--edge);border-radius:20px;padding:14px}
-  .next,.dbody,.join,.cals{grid-template-columns:1fr}.next .ph{min-height:280px}.next .c{padding:28px}.join{padding:36px}.join .qr{width:200px}
+  .next,.dbody,.join,.cals{grid-template-columns:1fr}.next .ph{min-height:420px}.next .c{padding:28px}.join{padding:36px}.join .qr{width:200px}
   .stats{grid-template-columns:1fr 1fr}.quotes,.evg{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr;grid-auto-rows:220px}.bento .tile{grid-column:auto!important;grid-row:auto!important}
   .team{grid-template-columns:1fr 1fr}.ep{grid-template-columns:1fr}.ep .play{display:none}
@@ -187,21 +202,20 @@ const header=()=>`<header><div class="hd glass"><a class="logo" href="#home">${l
 const footer=()=>`<footer><div class="w g"><div><div class="flogo">${logo("logo")}</div><p style="color:var(--mute);margin-top:10px;max-width:380px">${L(FAT.text.mission)}</p></div><div><p class="lbl" style="margin-bottom:12px">Navigation</p>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div><div><p class="lbl" style="margin-bottom:12px">${t("follow")}</p><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="${FAT.socials.discord}">Discord</a></div><div><p class="lbl" style="margin-bottom:12px">Contact</p><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><a href="#">${t("privacy")}</a></div></div><div class="w" style="margin-top:50px;color:var(--mute);font-size:13px">© 2026 French AI Talents · ${t("made_in")}</div></footer>`;
 const evc=e=>`<a class="evc glass" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${FAT.evPlace(e)}${e.attendees?` · ${e.attendees} ${t("participants")}`:""}</p></div></a>`;
 const join=()=>`<div class="join glass glow" data-reveal><div style="position:relative;z-index:2"><span class="lbl">${t("cta_free")}</span><h2 style="margin:16px 0 18px">${L({fr:"Entre dans <span class='grad'>l'orbite.</span>",en:"Enter <span class='grad'>the orbit.</span>"})}</h2><p style="color:var(--soft);max-width:520px;margin-bottom:28px">${L({fr:"200+ passionnés d'IA, un seul point d'entrée : notre groupe WhatsApp. Annonces, inscriptions, entraide.",en:"200+ AI enthusiasts, one entry point: our WhatsApp group. Announcements, sign-ups, mutual help."})}</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div><div class="qr">${FAT.qr("#0A1633")}</div></div>`;
+const poster=n=>`<div class="poster" aria-hidden="true"><div class="pc"><img src="${img(n.photo2)}" alt=""><div class="in"><div class="top"><img src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><span>${L({fr:"Affiche provisoire",en:"Draft poster"})}</span></div><div><span class="kick">${FAT.type(n.type)} · Paris</span><h4>${L(n.title)}</h4><p class="meta">${FAT.evDate(n)}<br>${FAT.evPlace(n)} · ${t("free")}</p></div></div></div></div>`;
 const tilt=()=>document.querySelectorAll(".tile,.evc").forEach(el=>{el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`};el.onmouseleave=()=>el.style.transform=""});
 
 const views={
 home(){const n=FAT.next();return `
 <section class="hero"><div class="w"><div class="chip glass"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
-<div class="hmark">${logo("mark")}</div><h1>FRENCH<br><span class="grad">AI</span> TALENTS</h1><p>${L(FAT.text.pitch)}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
-<div class="scrollhint"><span class="mouse"></span><span class="lbl">Scroll</span></div></section>
+<h1>${L({fr:"L'IA, on la vit<br><span class='grad'>ensemble, à Paris.</span>",en:"AI is better<br><span class='grad'>together, in Paris.</span>"})}</h1><p>${L(FAT.text.pitch)}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div></section>
+<section class="sec"><div class="w"><div class="th"><h2>${t("upcoming")}</h2><span class="lbl">← →</span></div><div class="tl">${FAT.upcoming().map(evc).join("")}</div></div></section>
 <section class="spacer"><div class="w"><span class="lbl">${t("mission")}</span><h2 style="margin-top:20px" data-reveal>${L({fr:"Un réseau de <b>200+ esprits</b> curieux, qui prend forme <b class='grad'>au cœur de Paris.</b>",en:"A network of <b>200+ curious minds</b>, taking shape <b class='grad'>in the heart of Paris.</b>"})}</h2></div></section>
 <section class="spacer" style="justify-content:flex-end"><div class="w" style="text-align:right"><h2 style="margin-left:auto" data-reveal>${L({fr:"Notre ambition : <b>faire rayonner</b> le talent français dans l'IA, <b class='grad'>de Paris au monde.</b>",en:"Our ambition: <b>make French AI talent</b> shine, <b class='grad'>from Paris to the world.</b>"})}</h2></div></section>
-<section class="sec"><div class="w"><div class="stats">${FAT.stats.map(s=>`<div class="glass" data-reveal><b class="grad"><span data-count="${s.value}">0</span>${s.suffix}</b><span class="lbl">${t(s.key)}</span></div>`).join("")}</div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${t("next_event")}</h2><span class="lbl">${FAT.type(n.type)}</span></div>
-<div class="next glass glow" data-reveal><div class="ph"><img src="${img(n.photo,1000,800)}" alt=""></div><div class="c"><span class="lbl">${FAT.evDate(n)} · ${t("place_tbc")}</span><h3>${L(n.title)}</h3><p style="color:var(--soft)">${L(n.desc)}</p><div class="cd" id="cd"><div><b>--</b><span>${t("days")}</span></div><div><b>--</b><span>h</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>s</span></div></div><a class="btn" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></div></section>
+<div class="next glass glow" data-reveal><div class="ph"><img src="${img(n.photo,1000,800)}" alt=""><span class="hint">${L({fr:"Voir l'affiche",en:"See the poster"})} ↗</span>${poster(n)}</div><div class="c"><span class="lbl">${FAT.evDate(n)} · ${t("place_tbc")}</span><h3>${L(n.title)}</h3><p style="color:var(--soft)">${L(n.desc)}</p><div class="cd" id="cd"><div><b>--</b><span>${t("days")}</span></div><div><b>--</b><span>h</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>s</span></div></div><a class="btn" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Nos <span class='grad'>formats</span>",en:"Our <span class='grad'>formats</span>"})}</h2><a class="btn g" href="${FAT.link("events")}">${t("see_all")}</a></div>
 <div class="bento">${FAT.formats.map((f,i)=>`<div class="tile glass t${i+1}" data-reveal><div class="ph"><img src="${img(f.photo,900,700)}" alt=""></div><div class="c"><span class="lbl">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div></div>`).join("")}</div></div></section>
-<section class="sec"><div class="w"><div class="th"><h2>${t("upcoming")}</h2><span class="lbl">← →</span></div><div class="tl">${FAT.upcoming().map(evc).join("")}</div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${t("testimonials")}</h2></div><div class="quotes">${FAT.testimonials.map(x=>`<div class="glass" data-reveal><p>“${L(x.quote)}”</p><div class="who"><img src="${img(x.photo,100,100)}" alt=""><div><b>${x.name}</b><br><span style="color:var(--mute);font-size:14px">${L(x.role)}</span></div></div></div>`).join("")}</div></div></section>
 <section style="padding:40px 0 120px"><div class="w"><p class="lbl" style="margin-bottom:24px;text-align:center">${t("partners")}</p></div><div class="marq"><div>${[...FAT.partners,...FAT.partners].map(p=>`<span>${p}</span>`).join("")}</div></div></section>
 <section style="padding-bottom:120px"><div class="w">${join()}</div></section>`;},
@@ -233,43 +247,62 @@ contact(){return `<div class="w"><div class="phead"><span class="lbl">Contact</s
 <aside class="facts glass"><div><span>E-mail</span><b>${FAT.email}</b></div><div><span>${t("where")}</span><b>Paris, France</b></div><div><span>WhatsApp</span><a href="${FAT.whatsapp}" class="grad" style="font-weight:700">${t("cta_join_short")} ↗</a></div></aside></div></div><div style="height:80px"></div>`;}
 };
 
-/* ---------- Particle sphere morphing into an Eiffel tower ---------- */
+/* ---------- Particle bridge (the logo) morphing into an Eiffel tower ---------- */
 const cv=document.getElementById("gl"),ctx=cv.getContext("2d");
-const N=innerWidth<800?520:1000,R0=1;let W,H,DPR=Math.min(devicePixelRatio,2),scrollP=0,mx=0,my=0,ang=0;
-const sphere=[],tower=[];
-for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996;sphere.push([Math.cos(th)*r,y,Math.sin(th)*r]);}
+const N=innerWidth<800?800:1500;let W,H,DPR=Math.min(devicePixelRatio,2),scrollP=0,mx=0,my=0,ang=0,clock=0;
 const rnd=(()=>{let s=3;return()=>(s=(s*16807)%2147483647)/2147483647})();
+/* Bridge traced in the logo's own pixel space (1200px render), then normalised to about [-1,1] */
+const q2=(a,c,b,t)=>[(1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+const c3=(a,b,c,d,t)=>{const u=1-t;return [u**3*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t**3*d[0],u**3*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t**3*d[1]]};
+const cabL=t=>q2([440,312],[300,445],[150,497],t),cabR=t=>q2([492,312],[600,430],[700,488],t);
+const deck=t=>c3([150,500],[420,452],[800,478],[1130,545],t),wave=t=>c3([355,508],[560,498],[700,600],[1055,588],t);
+const yAt=(f,x)=>{let lo=0,hi=1;const inc=f(1)[0]>f(0)[0];for(let i=0;i<22;i++){const m=(lo+hi)/2;(f(m)[0]<x)===inc?lo=m:hi=m}return f(lo)[1]};
+const hangX=[195,235,275,315,355,395,535,575,615,655];
+const gens=[
+  [.12,()=>[437+rnd()*55,272+rnd()*196]],
+  [.11,()=>{const q=cabL(rnd());return [q[0],q[1]+rnd()*8]}],
+  [.08,()=>{const q=cabR(rnd());return [q[0],q[1]+rnd()*8]}],
+  [.10,()=>{const x=hangX[Math.floor(rnd()*hangX.length)],top=yAt(x<440?cabL:cabR,x);return [x+rnd()*4,top+rnd()*(yAt(deck,x)-top)]}],
+  [.33,()=>{const t=rnd(),q=deck(t);return [q[0],q[1]+rnd()*Math.max(5,24*(1-Math.abs(t-.45)*1.4))]}],
+  [.26,()=>{const t=rnd(),q=wave(t);return [q[0],q[1]+rnd()*Math.max(4,24*Math.sin(Math.PI*t))]}],
+];
+const bridge=[];for(const [w,g] of gens){const n=Math.round(N*w);for(let i=0;i<n;i++){const [x,y]=g();bridge.push([(x-640)/490,-(y-430)/490,(rnd()-.5)*.08]);}}
+while(bridge.length<N)bridge.push(bridge[Math.floor(rnd()*bridge.length)].slice());bridge.length=N;
+const tower=[];
 while(tower.length<N){const h=Math.pow(rnd(),.85),w=.04+.62*Math.pow(1-h,2.6),s=rnd()*4,e=Math.floor(s),u=s-e;
   if(h<.2){const d=(u-.5)/.32;if(Math.abs(d)<1&&h<.2*(1-d*d))continue;}
   const a=-w+2*w*u;const p=[[a,-w],[w,a],[-a,w],[-w,-a]][e];tower.push([p[0],(h-.5)*1.9,p[1]]);}
-tower.sort((a,b)=>a[1]-b[1]);const sIdx=[...sphere.keys()].sort((a,b)=>sphere[a][1]-sphere[b][1]);const tw=[];sIdx.forEach((si,k)=>tw[si]=tower[k]);
+tower.sort((a,b)=>a[1]-b[1]);const bIdx=[...bridge.keys()].sort((a,b)=>bridge[a][1]-bridge[b][1]);const tw=[];bIdx.forEach((bi,k)=>tw[bi]=tower[k]);
 let PAL;const readPal=()=>{const cs=getComputedStyle(document.documentElement);PAL=["--c1r","--c2r","--c3r"].map(v=>cs.getPropertyValue(v).split(",").map(Number));};readPal();addEventListener("themechange",readPal);
 const col=x=>{const t=(x+1)/2,[a,b]=t<.5?[PAL[0],PAL[1]]:[PAL[1],PAL[2]],u=t<.5?t*2:(t-.5)*2;return a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(",")};
-const pairs=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=sphere[i],b=sphere[j],d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<(N>600?.006:.012))pairs.push([i,j]);}
+const pairs=[];outer:for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=bridge[i],b=bridge[j];if((a[0]-b[0])**2+(a[1]-b[1])**2<.00045){pairs.push([i,j]);if(pairs.length>2800)break outer;}}
 function size(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px"}
 size();addEventListener("resize",size);
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function frame(){
   const home=FAT.route().name==="home";
-  const target=home?Math.min(1,Math.max(0,scrollY/(innerHeight*1.6))):0;
+  let target=0;
+  if(home){const sp=document.querySelector(".spacer"),from=sp?sp.offsetTop-innerHeight*.9:0;target=Math.min(1,Math.max(0,(scrollY-from)/(innerHeight*1.4)));}
   scrollP+=(target-scrollP)*.06;const p=scrollP<.5?2*scrollP*scrollP:1-Math.pow(-2*scrollP+2,2)/2;
-  ang+=reduce?0:.0025+.006*p;
+  if(!reduce){clock+=.01;ang+=.008*p;}
   ctx.clearRect(0,0,W,H);
-  const scale=Math.min(W,H)*(home?.34-.04*p:.28),cx=W*(home?.5-.22*p*(innerWidth>900?1:0):.78),cy=H*(home?.5+.04*p:.55);
-  const ry=ang+mx*.6,rx=-.15+my*.4,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
+  const sB=Math.min(W*.42,H*.85),sT=Math.min(W,H)*.3;
+  const scale=home?sB+(sT-sB)*p:Math.min(W*.2,H*.45),cx=W*(home?.5-.22*p*(innerWidth>900?1:0):.75),cy=H*(home?.42+.12*p:.55);
+  const ry=(1-p)*.2*Math.sin(clock*.5)+p*ang+mx*.5,rx=-.12+my*.3,cy1=Math.cos(ry),sy1=Math.sin(ry),cx1=Math.cos(rx),sx1=Math.sin(rx);
   const pr=new Array(N);
-  for(let i=0;i<N;i++){const a=sphere[i],b=tw[i];let x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p,z=a[2]+(b[2]-a[2])*p;
+  for(let i=0;i<N;i++){const a=bridge[i],b=tw[i];let x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p,z=a[2]+(b[2]-a[2])*p;
     let x2=x*cy1-z*sy1,z2=x*sy1+z*cy1;let y2=y*cx1-z2*sx1,z3=y*sx1+z2*cx1;const f=3/(3+z3);pr[i]=[cx+x2*scale*f,cy-y2*scale*f,z3,f,x2];}
   ctx.lineWidth=DPR*.6;
-  const la=(1-p)*.22*(home?1:.5);
+  const la=(1-p)*.26*(home?1:.5);
   if(la>.01){ctx.strokeStyle=`rgba(${PAL[1].join(",")},${la})`;ctx.beginPath();for(const[i,j]of pairs){ctx.moveTo(pr[i][0],pr[i][1]);ctx.lineTo(pr[j][0],pr[j][1]);}ctx.stroke();}
-  for(let i=0;i<N;i++){const q=pr[i],a=(.25+.75*(1-(q[2]+1)/2))*(home?1:.5);ctx.fillStyle=`rgba(${col(Math.max(-1,Math.min(1,q[4])))},${a})`;const s=DPR*(1+1.6*q[3]*(1-(q[2]+1)/2));ctx.fillRect(q[0]-s/2,q[1]-s/2,s,s);}
+  for(let i=0;i<N;i++){const q=pr[i],a=Math.min(1,(.3+.7*(1-(q[2]+1)/2))*(1+.5*(1-p)))*(home?1:.5);ctx.fillStyle=`rgba(${col(Math.max(-1,Math.min(1,q[4])))},${a})`;const s=DPR*(1.1+.5*(1-p)+1.5*q[3]*(1-(q[2]+1)/2));ctx.fillRect(q[0]-s/2,q[1]-s/2,s,s);}
   requestAnimationFrame(frame);
 }
 frame();
 
 let cdT;
+document.addEventListener("click",e=>{const ph=e.target.closest(".next .ph");if(ph)ph.classList.toggle("on")});
 FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){
   tilt();clearInterval(cdT);const el=document.getElementById("cd");
   if(el){const target=new Date(2026,11,15,10);const tick=()=>{let s=Math.max(0,(target-Date.now())/1000);if(Date.now()<FAT.today)s=(target-FAT.today)/1000;const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0"));el.querySelectorAll("b").forEach((b,i)=>b.textContent=v[i]);};tick();cdT=setInterval(tick,1000);}
