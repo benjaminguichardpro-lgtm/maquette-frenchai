@@ -86,6 +86,25 @@ nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
 .pc .kick{font:600 10px "Poppins";letter-spacing:.2em;text-transform:uppercase;color:#8fe6ff}
 .pc h4{font:900 clamp(26px,2.6vw,36px)/.92 "Poppins";letter-spacing:-.03em;text-transform:uppercase;margin:8px 0 10px}
 .pc .meta{font:500 11px/1.5 "Poppins";opacity:.9}
+/* event hover card */
+#pop{position:fixed;left:0;top:0;z-index:60;width:360px;max-height:calc(100vh - 24px);overflow:auto;border-radius:20px;background:rgba(var(--bgr),.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(var(--fgr),.14);box-shadow:0 40px 90px -30px rgba(0,0,0,.6),0 0 60px -24px rgba(var(--c1r),.55);opacity:0;transform:translateY(8px) scale(.98);transition:opacity .22s,transform .22s;pointer-events:none;text-align:left;color:var(--fg)}
+#pop.on{opacity:1;transform:none;pointer-events:auto}
+.pp-art{position:relative;height:190px;color:#fff;overflow:hidden}
+.pp-art>img{position:absolute;inset:0}
+.pp-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,15,.55),transparent 40%,rgba(29,77,255,.2) 60%,rgba(3,6,15,.92))}
+.pp-art .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px}
+.pp-art .lg{height:18px;width:auto;object-fit:contain;align-self:flex-start}
+.pp-art .kick{font:600 10px "Poppins";letter-spacing:.18em;text-transform:uppercase;color:#8fe6ff}
+.pp-art h4{font:900 26px/.95 "Poppins";letter-spacing:-.02em;text-transform:uppercase;margin-top:6px}
+.pp-b{padding:16px 18px 18px}
+.pp-s{color:var(--soft2);font-size:15px;line-height:1.45;margin-bottom:14px}
+.pp-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:12px 0;border-top:1px solid rgba(var(--fgr),.1);border-bottom:1px solid rgba(var(--fgr),.1)}
+.pp-f span{display:block;font:500 10px "Poppins";letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.pp-f b{font-weight:500;font-size:13px;line-height:1.35}
+.pp-p{list-style:none;margin:12px 0 0;padding:0;font-size:13px;color:var(--soft)}
+.pp-p li{display:flex;gap:10px;padding:3px 0}.pp-p b{color:var(--c3);font-weight:600;min-width:42px}
+.pp-a{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pp-n{font-size:12px;color:var(--mute);margin-top:10px}
 .next h3{font:700 clamp(32px,3.6vw,54px)/1 "Poppins";letter-spacing:-.03em;margin:16px 0}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}
 .cd div{padding:14px 6px;text-align:center;border-radius:14px;background:rgba(var(--fgr),.05);border:1px solid var(--edge)}
@@ -216,14 +235,14 @@ steps:FAT.steps.map((s,i)=>i===1?{title:s.title,text:{fr:"Ton prénom, ton parco
 const logo=k=>`<img class="lgd" src="../assets/logo/${k}-dark.png" alt="French AI Talents"><img class="lgl" src="../assets/logo/${k}-light.png" alt="French AI Talents">`;
 const header=()=>`<header><div class="hd glass"><a class="logo" href="#home">${logo("logo-h")}</a><nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav><div class="hr"><button class="tg" data-theme-toggle aria-label="${L({fr:"Changer de thème",en:"Toggle theme"})}"></button><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a><button class="burger" data-menu>☰</button></div></div></header>`;
 const footer=()=>`<footer><div class="w g"><div><div class="flogo">${logo("logo")}</div><p style="color:var(--mute);margin-top:10px;max-width:380px">${L(V.mission)}</p></div><div><p class="lbl" style="margin-bottom:12px">Navigation</p>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div><div><p class="lbl" style="margin-bottom:12px">${t("follow")}</p><a href="${FAT.socials.linkedin}">LinkedIn</a><a href="#">Instagram</a><a href="${FAT.socials.discord}">Discord</a></div><div><p class="lbl" style="margin-bottom:12px">Contact</p><a href="mailto:${FAT.email}">${FAT.email}</a><a href="#">${t("legal")}</a><a href="#">${t("privacy")}</a></div></div><div class="w" style="margin-top:50px;color:var(--mute);font-size:13px">© 2026 French AI Talents · ${t("made_in")}</div></footer>`;
-const evc=e=>`<a class="evc glass" data-type="${e.type}" href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${FAT.evPlace(e)}${e.attendees?` · ${e.attendees} ${t("participants")}`:""}</p></div></a>`;
+const evc=e=>`<a class="evc glass" data-type="${e.type}"${e.status==="upcoming"?` data-pop="${e.id}"`:""} href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${FAT.evPlace(e)}${e.attendees?` · ${e.attendees} ${t("participants")}`:""}</p></div></a>`;
 const join=()=>`<div class="join glass glow" data-reveal><div style="position:relative;z-index:2"><span class="lbl">${t("cta_free")}</span><h2 style="margin:16px 0 18px">${L({fr:"Entre dans <span class='grad'>l'orbite.</span>",en:"Enter <span class='grad'>the orbit.</span>"})}</h2><p style="color:var(--soft);max-width:520px;margin-bottom:28px">${L({fr:"200+ curieux de tous horizons, un seul point d'entrée : notre groupe WhatsApp. Annonces, inscriptions, entraide et vraies rencontres.",en:"200+ curious minds from every background, one entry point: our WhatsApp group. Announcements, sign-ups, mutual help and real-life meetups."})}</p><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div><div class="qr">${FAT.qr("#0A1633")}</div></div>`;
 const poster=n=>`<div class="poster" aria-hidden="true"><div class="pc"><img src="${img(n.photo2)}" alt=""><div class="in"><div class="top"><img src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><span>${L({fr:"Affiche provisoire",en:"Draft poster"})}</span></div><div><span class="kick">${FAT.type(n.type)} · Paris</span><h4>${L(n.title)}</h4><p class="meta">${FAT.evDate(n)}<br>${FAT.evPlace(n)} · ${t("free")}</p></div></div></div></div>`;
 const tilt=()=>document.querySelectorAll(".tile,.evc").forEach(el=>{el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`};el.onmouseleave=()=>el.style.transform=""});
 
 const views={
 home(){const n=FAT.next();return `
-<section class="hero"><div class="w"><div class="chip glass"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
+<section class="hero"><div class="w"><div class="chip glass" data-pop="${n.id}" data-pop-side="below"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
 <h1>${L({fr:"L'IA nous rassemble.<br><span class='grad'>L'entraide nous fait grandir.</span>",en:"AI brings us together.<br><span class='grad'>Mutual help makes us grow.</span>"})}</h1><p>${L({fr:"Ici, on mélange les parcours autour de l'IA. On s'entraide, on tisse un vrai réseau à Paris, et on porte ensemble la voix des talents français de l'IA.",en:"Here, all backgrounds meet around AI. We help each other, build a real network in Paris, and together we carry the voice of French AI talent."})}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${t("upcoming")}</h2><span class="lbl">← →</span></div><div class="tl">${FAT.upcoming().map(evc).join("")}</div></div></section>
 <section class="spacer"><div class="w"><span class="lbl">${t("mission")}</span><h2 style="margin-top:20px" data-reveal>${L({fr:"Des parcours qui se croisent, <b>des liens bien réels</b>, <b class='grad'>au cœur de Paris.</b>",en:"Backgrounds that cross paths, <b>real human connections</b>, <b class='grad'>in the heart of Paris.</b>"})}</h2></div></section>
@@ -335,6 +354,21 @@ function frame(){
 frame();
 
 let cdT;
+/* hover card with event details and direct sign-up link */
+const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)} · ${FAT.evDate(e)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[t("spots"),e.spots]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a"><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${L({fr:"S'inscrire",en:"Sign up"})} ↗</a><a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")} →</a></div><p class="pp-n">${t("register_note")}</p></div>`;
+const pop=document.createElement("div");pop.id="pop";document.body.appendChild(pop);
+const canHover=matchMedia("(hover:hover) and (pointer:fine)");
+let popT,popA=null;
+const placePop=a=>{const r=a.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,m=12,iw=innerWidth,ih=innerHeight;let x,y;
+  if(a.dataset.popSide==="below"){x=r.left+r.width/2-w/2;y=r.bottom+m;if(y+h>ih-m&&r.top-h-m>=m)y=r.top-h-m;}
+  else{x=r.right+m;if(x+w>iw-m)x=r.left-w-m;if(x<m)x=r.left+r.width/2-w/2;y=r.top+r.height/2-h/2;}
+  pop.style.left=Math.min(Math.max(m,x),iw-w-m)+"px";pop.style.top=Math.min(Math.max(m,y),ih-h-m)+"px";};
+const showPop=a=>{const e=FAT.event(a.dataset.pop);if(!e)return;if(popA!==a){pop.innerHTML=popHTML(e);popA=a;}placePop(a);pop.classList.add("on");};
+const hidePop=()=>{pop.classList.remove("on");popA=null;};
+document.addEventListener("mouseover",ev=>{if(!canHover.matches)return;const a=ev.target.closest("[data-pop]");if(a){clearTimeout(popT);popT=setTimeout(()=>showPop(a),popA?0:140);}else if(ev.target.closest("#pop"))clearTimeout(popT);});
+document.addEventListener("mouseout",ev=>{if(!canHover.matches)return;const from=ev.target.closest("[data-pop],#pop"),to=ev.relatedTarget&&ev.relatedTarget.closest?ev.relatedTarget.closest("[data-pop],#pop"):null;if(from&&from!==to){clearTimeout(popT);popT=setTimeout(hidePop,220);}});
+addEventListener("scroll",ev=>{if(popA&&ev.target!==pop){clearTimeout(popT);hidePop();}},true);
+addEventListener("hashchange",()=>{clearTimeout(popT);hidePop();});
 document.addEventListener("click",e=>{const ph=e.target.closest(".next .ph");if(ph)ph.classList.toggle("on")});
 FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){
   tilt();clearInterval(cdT);const el=document.getElementById("cd");
