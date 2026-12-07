@@ -11,8 +11,8 @@
 :root,[data-theme=dark]{--bg:#03060F;--bgr:3,6,15;--fg:#F4F7FF;--fgr:255,255,255;--soft:#c3cbe6;--soft2:#dde3f7;--mute:#8790b4;--c1:#1D4DFF;--c1r:29,77,255;--c2:#2E8BFF;--c2r:46,139,255;--c3:#3FDCFF;--c3r:63,220,255;--phop:.55;--glass:rgba(var(--fgr),.045);--edge:rgba(var(--fgr),.12);color-scheme:dark}
 [data-theme=light]{--bg:#F5F8FD;--bgr:245,248,253;--fg:#0A1633;--fgr:10,22,51;--soft:#3a4767;--soft2:#1f2b4a;--mute:#66708c;--c1:#0B2A80;--c1r:11,42,128;--c2:#1F5FD6;--c2r:31,95,214;--c3:#4A97E6;--c3r:74,151,230;--phop:.7;--glass:rgba(255,255,255,.62);--edge:rgba(10,22,51,.12);color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:hidden}
-body{background:var(--bg);color:var(--fg);font:400 17px/1.6 "Poppins",sans-serif;overflow-x:hidden}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 "Poppins",sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
 #gl{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -62,9 +62,13 @@ nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
 .mouse{width:24px;height:38px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
 .mouse:after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;border-radius:2px;background:var(--fg);transform:translateX(-50%);animation:wh 1.8s infinite}
 @keyframes wh{to{transform:translate(-50%,10px);opacity:0}}
-.spacer{height:100vh;display:flex;align-items:center}
-.spacer h2{font:300 clamp(36px,5vw,80px)/1.05 "Poppins";letter-spacing:-.03em;max-width:780px}
-.spacer h2 b{font-weight:700}
+/* stacked cards: each card sticks, the next one slides over it */
+.stack{padding:8vh 0 6vh}.stack .dwell{height:35vh}
+.sc{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.sc+.sc .scard{margin-top:44px}
+.scard{--p:0;width:100%;padding:clamp(34px,6vw,90px);border-radius:32px;background:rgba(var(--bgr),.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(var(--fgr),.13);box-shadow:0 -24px 80px -30px rgba(0,0,0,.55),0 0 80px -40px rgba(var(--c1r),.6);transform:scale(calc(1 - var(--p)*.06));transform-origin:50% 0;opacity:calc(1 - var(--p)*.6);will-change:transform,opacity}
+.scard h2{font:300 clamp(32px,4.6vw,76px)/1.05 "Poppins";letter-spacing:-.03em;max-width:980px;margin-top:22px}
+.scard h2 b{font-weight:700}
 .sec{padding:120px 0}
 .th{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
 .th h2{font:500 clamp(36px,5vw,76px)/1 "Poppins";letter-spacing:-.035em}
@@ -255,8 +259,11 @@ home(){const n=FAT.next();return `
 <section class="hero"><div class="w"><div class="chip glass"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
 <h1>${L({fr:"L'IA nous rassemble.<br><span class='grad'>L'entraide nous fait grandir.</span>",en:"AI brings us together.<br><span class='grad'>Mutual help makes us grow.</span>"})}</h1><p>${L({fr:"Ici, on mélange les parcours autour de l'IA. On s'entraide, on tisse un vrai réseau à Paris, et on porte ensemble la voix des talents français de l'IA.",en:"Here, all backgrounds meet around AI. We help each other, build a real network in Paris, and together we carry the voice of French AI talent."})}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Nos prochains <span class='grad'>événements</span>",en:"Our upcoming <span class='grad'>events</span>"})}</h2><span class="lbl">← →</span></div><div class="tl">${FAT.upcoming().map(evc).join("")}</div></div></section>
-<section class="spacer"><div class="w"><span class="lbl">${t("mission")}</span><h2 style="margin-top:20px" data-reveal>${L({fr:"Des parcours qui se croisent, <b>des liens bien réels</b>, <b class='grad'>au cœur de Paris.</b>",en:"Backgrounds that cross paths, <b>real human connections</b>, <b class='grad'>in the heart of Paris.</b>"})}</h2></div></section>
-<section class="spacer" style="justify-content:flex-end"><div class="w" style="text-align:right"><h2 style="margin-left:auto" data-reveal>${L({fr:"Notre ambition : <b>porter la voix</b> des talents français de l'IA, <b class='grad'>de Paris au monde.</b>",en:"Our ambition: <b>carry the voice</b> of French AI talent, <b class='grad'>from Paris to the world.</b>"})}</h2></div></section>
+<section class="stack"><div class="w">
+<div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Des parcours qui se croisent, <b>des liens bien réels</b>, <b class='grad'>au cœur de Paris.</b>",en:"Backgrounds that cross paths, <b>real human connections</b>, <b class='grad'>in the heart of Paris.</b>"})}</h2></div></div>
+<div class="sc"><div class="scard"><span class="lbl">02 · ${L({fr:"Notre ambition",en:"Our ambition"})}</span><h2>${L({fr:"<b>Porter la voix</b> des talents français de l'IA, <b class='grad'>de Paris au monde.</b>",en:"<b>Carry the voice</b> of French AI talent, <b class='grad'>from Paris to the world.</b>"})}</h2></div></div>
+<div class="dwell"></div>
+</div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${t("next_event")}</h2><span class="lbl">${FAT.type(n.type)}</span></div>
 <div class="next glass glow" data-reveal><div class="ph"><img src="${img(n.photo,1000,800)}" alt=""><span class="hint">${L({fr:"Voir l'affiche",en:"See the poster"})} ↗</span>${poster(n)}</div><div class="c"><span class="lbl">${FAT.evDate(n)} · ${t("place_tbc")}</span><h3>${L(n.title)}</h3><p style="color:var(--soft)">${L(n.desc)}</p><div class="cd" id="cd"><div><b>--</b><span>${t("days")}</span></div><div><b>--</b><span>h</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>s</span></div></div><a class="btn" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Nos <span class='grad'>formats</span>",en:"Our <span class='grad'>formats</span>"})}</h2><a class="btn g" href="${FAT.link("events")}">${t("see_all")}</a></div>
@@ -364,6 +371,9 @@ function frame(){
 frame();
 
 let cdT;
+/* stacked cards: a card recedes while the next one covers it */
+const stackFx=()=>{const sc=document.querySelectorAll(".stack .sc");sc.forEach((el,i)=>{const nx=sc[i+1];if(!nx)return;const p=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/innerHeight));el.firstElementChild.style.setProperty("--p",p.toFixed(3));});};
+addEventListener("scroll",stackFx,{passive:true});addEventListener("resize",stackFx);
 /* hover card with event details and direct sign-up link */
 const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)} · ${FAT.evDate(e)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[t("spots"),e.spots]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a"><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${L({fr:"S'inscrire",en:"Sign up"})} ↗</a><a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")} →</a></div><p class="pp-n">${t("register_note")}</p></div>`;
 const pop=document.createElement("div");pop.id="pop";document.body.appendChild(pop);
@@ -381,7 +391,7 @@ addEventListener("scroll",ev=>{if(popA&&ev.target!==pop){clearTimeout(popT);hide
 addEventListener("hashchange",()=>{clearTimeout(popT);hidePop();});
 document.addEventListener("click",e=>{const ph=e.target.closest(".next .ph");if(ph)ph.classList.toggle("on")});
 FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){
-  tilt();clearInterval(cdT);const el=document.getElementById("cd");
+  tilt();stackFx();clearInterval(cdT);const el=document.getElementById("cd");
   if(el){const target=new Date(2026,11,15,10);const tick=()=>{let s=Math.max(0,(target-Date.now())/1000);if(Date.now()<FAT.today)s=(target-FAT.today)/1000;const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0"));el.querySelectorAll("b").forEach((b,i)=>b.textContent=v[i]);};tick();cdT=setInterval(tick,1000);}
 }});
 </script>
