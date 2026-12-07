@@ -51,7 +51,7 @@ nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
 .btn.sm{padding:10px 18px;font-size:11px}
 .burger{display:none;background:rgba(var(--fgr),.08);border:0;color:var(--fg);width:40px;height:40px;border-radius:50%;cursor:pointer}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 0 80px;position:relative}
-.hero h1{font:800 clamp(40px,6.2vw,100px)/1.02 "Poppins";letter-spacing:-.04em;text-shadow:0 0 80px rgba(var(--c1r),.35)}
+.hero h1{font:800 clamp(34px,4.9vw,80px)/1.05 "Poppins";letter-spacing:-.04em;text-shadow:0 0 80px rgba(var(--c1r),.35)}
 .hero p{max-width:600px;margin:30px auto;color:var(--soft);font-size:19px}
 .chip{display:inline-flex;gap:10px;align-items:center;padding:8px 16px 8px 8px;border-radius:99px;font-size:13px;margin-bottom:30px}
 .chip b{color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2));padding:3px 10px;border-radius:99px;font:500 10px "Poppins";letter-spacing:.1em}
@@ -208,7 +208,7 @@ const tilt=()=>document.querySelectorAll(".tile,.evc").forEach(el=>{el.onmousemo
 const views={
 home(){const n=FAT.next();return `
 <section class="hero"><div class="w"><div class="chip glass"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
-<h1>${L({fr:"L'IA, on la vit<br><span class='grad'>ensemble, à Paris.</span>",en:"AI is better<br><span class='grad'>together, in Paris.</span>"})}</h1><p>${L(FAT.text.pitch)}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div></section>
+<h1>${L({fr:"L'IA nous rassemble.<br><span class='grad'>L'entraide nous fait grandir.</span>",en:"AI brings us together.<br><span class='grad'>Mutual help makes us grow.</span>"})}</h1><p>${L({fr:"Ici, on mélange les parcours autour de l'IA. On s'entraide, on tisse un vrai réseau à Paris, et on porte ensemble la voix des talents français de l'IA.",en:"Here, all backgrounds meet around AI. We help each other, build a real network in Paris, and together we carry the voice of French AI talent."})}</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${t("upcoming")}</h2><span class="lbl">← →</span></div><div class="tl">${FAT.upcoming().map(evc).join("")}</div></div></section>
 <section class="spacer"><div class="w"><span class="lbl">${t("mission")}</span><h2 style="margin-top:20px" data-reveal>${L({fr:"Un réseau de <b>200+ esprits</b> curieux, qui prend forme <b class='grad'>au cœur de Paris.</b>",en:"A network of <b>200+ curious minds</b>, taking shape <b class='grad'>in the heart of Paris.</b>"})}</h2></div></section>
 <section class="spacer" style="justify-content:flex-end"><div class="w" style="text-align:right"><h2 style="margin-left:auto" data-reveal>${L({fr:"Notre ambition : <b>faire rayonner</b> le talent français dans l'IA, <b class='grad'>de Paris au monde.</b>",en:"Our ambition: <b>make French AI talent</b> shine, <b class='grad'>from Paris to the world.</b>"})}</h2></div></section>
