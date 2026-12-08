@@ -40,8 +40,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);fo
 </style>
 <header><div class="w">
 <p style="font-weight:600;color:var(--ink);margin:0 0 12px">French AI Talents · Refonte du site</p>
-<h1>10 directions artistiques pour le nouveau site</h1>
-<p>Dix univers volontairement opposés, avec les mêmes contenus : accueil, agenda et calendrier, fiche événement, podcast, l'asso et l'équipe, rejoindre, contact. Chaque maquette est cliquable, bilingue FR / EN et adaptée au mobile. Photos, logos partenaires et chiffres sont provisoires.</p>
+<h1>11 directions artistiques pour le nouveau site</h1>
+<p>Onze univers volontairement opposés, avec les mêmes contenus : accueil, agenda et calendrier, fiche événement, podcast, l'asso et l'équipe, rejoindre, contact. Chaque maquette est cliquable, bilingue FR / EN et adaptée au mobile. Photos, logos partenaires et chiffres sont provisoires.</p>
 <div class="how"><span><b>1</b>Ouvre chaque maquette et navigue dedans</span><span><b>2</b>Teste l'aperçu mobile</span><span><b>3</b>Note tes 3 préférées et ce que tu aimes dans les autres</span></div>
 </div></header>
 <main class="w"><div class="grid" id="grid"></div></main>
@@ -59,6 +59,7 @@ const M=[
  ["m08-maison","La Maison","L'élégance d'une maison de couture : grands titres fins, invitation au cercle. Nouveau logo, Poppins et ses bleus, en mode clair ou sombre.",["Luxe","Logo officiel","Clair / sombre"],["#FFFFFF","#0A1633","#1F5FD6","#04060D","#3D8BFF"]],
  ["m09-carnet","Le Carnet","Un carnet de bord : polaroids, scotch, post-it, écriture manuscrite et to-do. Chaleureux et humain.",["Scrapbook","Manuscrit","Chaleureux"],["#FBF7EE","#2C53C9","#E0433A","#FFE066","#A8E6CF"]],
  ["m10-orbit","Orbite","Un réseau de particules en 3D qui se transforme en Tour Eiffel au scroll. Verre dépoli et dégradé bleu du nouveau logo, en Poppins, en mode sombre ou clair.",["Futuriste","Logo officiel","Clair / sombre"],["#03060F","#1D4DFF","#3FDCFF","#F5F8FD","#0B2A80"]],
+ ["m11-orbit-v2","Orbite v2","Orbite retravaillée : premier écran mission + carrousel d'événements, vrais logos partenaires, bloc « Restez informés », barre d'onglets mobile et contenus sans chiffres inventés.",["Futuriste","Vrais contenus","Mobile d'abord"],["#03060F","#1D4DFF","#3FDCFF","#F5F8FD","#0B2A80"]],
 ];
 const g=document.getElementById("grid");
 g.innerHTML=M.map(([dir,name,desc,tags,sw],i)=>`<article class="card"><div class="prev"><span class="num">${String(i+1).padStart(2,"0")}</span><iframe loading="lazy" src="${dir}/index.html#home" title="${name}" tabindex="-1"></iframe><a href="${dir}/index.html" aria-label="${name}"></a></div>
